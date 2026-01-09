@@ -10,11 +10,11 @@ export const siteConfig = {
     },
     {
       label: "Govt",
-      href: "/docs",
+      href: "/govt",
     },
     {
       label: "Public Sector",
-      href: "/pricing",
+      href: "/psu",
     },
     {
       label: "Blog",
