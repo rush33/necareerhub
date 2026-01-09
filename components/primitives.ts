@@ -87,3 +87,7 @@ export const explainerTitle = tv({
 export const explainerDescription = tv({
   base: "text-sm text-default-600 leading-relaxed",
 });
+
+export const jobPoints = tv({
+  base: "my-3 text-lg font-semibold lg:mt-4",
+});
