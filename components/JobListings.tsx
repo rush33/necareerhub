@@ -44,7 +44,7 @@ const JobListings = ({ title }: JobListingProps) => {
   );
 
   return (
-    <section id="jobs" className="w-full py-16 ">
+    <section id="alljobs" className="w-full py-16 ">
       <div className="max-w-5xl mx-auto px-2 lg:px-8">
         <div className="mb-8">
           <h2 className="text-2xl font-semibold text-foreground">{title}</h2>

@@ -23,13 +23,12 @@ const Hero = () => {
 
       <div className="flex gap-3">
         <Link
-          isExternal
           className={buttonStyles({
             color: "primary",
             radius: "full",
-            variant: "shadow",
+            variant: "solid",
           })}
-          href={siteConfig.links.docs}
+          href={"#alljobs"}
         >
           Browse Latest Jobs
         </Link>
