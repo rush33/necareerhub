@@ -1,7 +1,7 @@
 export type JobCategory = "GOVT" | "PSU" | "Banking";
 
 export interface JobCardProps {
-id: string,
+  id: string,
   title: string;
   organization: string;
   category: JobCategory;
@@ -9,4 +9,8 @@ id: string,
   lastUpdated: string;
   logoSrc?: string;
   onSave?: () => void;
+}
+
+export interface JobListingProps {
+  title: string,
 }

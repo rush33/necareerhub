@@ -3,6 +3,7 @@ import JobCard from "./JobCard";
 import type { JobCardProps } from "@/types/job";
 import { Kbd } from "@heroui/kbd";
 import { SearchIcon } from "./icons";
+import { JobListingProps } from "@/types/job";
 
 export const jobs: JobCardProps[] = [
   {
@@ -25,7 +26,7 @@ export const jobs: JobCardProps[] = [
   },
 ];
 
-const JobListings = () => {
+const JobListings = ({ title }: JobListingProps) => {
   const searchInput = (
     <Input
       aria-label="Search"
@@ -33,7 +34,6 @@ const JobListings = () => {
         inputWrapper: "bg-default-100",
         input: "text-sm",
       }}
-      
       labelPlacement="outside"
       placeholder="Search for jobs..."
       startContent={
@@ -47,9 +47,7 @@ const JobListings = () => {
     <section id="jobs" className="w-full py-16 ">
       <div className="max-w-5xl mx-auto px-2 lg:px-8">
         <div className="mb-8">
-          <h2 className="text-2xl font-semibold text-foreground">
-            Latest Government & PSU Jobs
-          </h2>
+          <h2 className="text-2xl font-semibold text-foreground">{title}</h2>
           <p className="text-sm text-default-600 mt-1">
             Fetched from official notifications
           </p>
