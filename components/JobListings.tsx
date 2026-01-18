@@ -1,32 +1,9 @@
 import { Input } from "@heroui/input";
 import JobCard from "./JobCard";
-import type { JobCardProps } from "@/types/job";
-import { Kbd } from "@heroui/kbd";
 import { SearchIcon } from "./icons";
 import { JobListingProps } from "@/types/job";
 
-export const jobs: JobCardProps[] = [
-  {
-    id: "aai-je-2026",
-    title: "Junior Engineer (Civil)",
-    organization: "Airports Authority of India",
-    category: "PSU",
-    lastDate: "25 Jan 2026",
-    lastUpdated: "2 days ago",
-    logoSrc: "/AAI.png",
-  },
-  {
-    id: "ongc-apprentice-2026",
-    title: "Graduate Apprentice",
-    organization: "ONGC",
-    category: "PSU",
-    lastDate: "30 Jan 2026",
-    lastUpdated: "1 day ago",
-    logoSrc: "/ONGC.png",
-  },
-];
-
-const JobListings = ({ title }: JobListingProps) => {
+const JobListings = ({ title, jobs }: JobListingProps) => {
   const searchInput = (
     <Input
       aria-label="Search"
@@ -43,6 +20,15 @@ const JobListings = ({ title }: JobListingProps) => {
     />
   );
 
+  if (jobs.length === 0) {
+    return (
+      <section>
+        <h2>{title}</h2>
+        <p>No jobs available right now.</p>
+      </section>
+    );
+  }
+
   return (
     <section id="alljobs" className="w-full py-16 ">
       <div className="max-w-5xl mx-auto px-2 lg:px-8">
@@ -57,7 +43,7 @@ const JobListings = ({ title }: JobListingProps) => {
         {/* <NavbarItem className="hidden lg:flex"></NavbarItem> */}
 
         {jobs.map((job) => (
-          <JobCard key={job.id} {...job} onSave={() => {}} />
+          <JobCard key={job.id} {...job} />
         ))}
       </div>
     </section>

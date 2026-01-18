@@ -4,16 +4,16 @@ import { Button } from "@heroui/button";
 import { Avatar } from "@heroui/avatar";
 import { JobCardProps } from "@/types/job";
 import { BookmarkIcon } from "@heroicons/react/24/outline";
+import { formatDate, timeAgo } from "@/utils/formatDate";
 
 const JobCard = ({
   id,
   title,
   category,
   lastDate,
-  organization,
-  lastUpdated,
-  logoSrc,
-  onSave,
+  createdAt,
+  departmentLogo,
+  departmentName,
 }: JobCardProps) => {
   return (
     <Link href={`/job/${id}`}>
@@ -24,7 +24,7 @@ const JobCard = ({
 
             <div className="flex flex-wrap items-center gap-2 mt-2">
               <p className="text-sm text-default-600">
-                Posted by: {organization}
+                Posted by: {departmentName}
               </p>
               <Chip size="sm" variant="flat">
                 {category}
@@ -32,12 +32,12 @@ const JobCard = ({
             </div>
 
             <span className="block mt-2 text-sm text-danger-600 font-medium">
-              Last date: {lastDate}
+              Last date: {formatDate(lastDate)}
             </span>
           </div>
 
           <Avatar
-            src={logoSrc}
+            src={departmentLogo}
             alt="Airports Authority of India"
             radius="sm"
             className="shrink-0 w-14 h-14 sm:w-20 sm:h-20"
@@ -49,7 +49,9 @@ const JobCard = ({
         </div>
 
         <div className="flex items-center justify-between mt-4">
-          <span className="text-xs text-default-500">{lastUpdated}</span>
+          <span className="text-xs text-default-500">
+            Updated {timeAgo(createdAt)}
+          </span>
 
           <Button
             size="sm"
