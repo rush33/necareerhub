@@ -3,8 +3,8 @@ import { Chip } from "@heroui/chip";
 import { Button } from "@heroui/button";
 import { Avatar } from "@heroui/avatar";
 import { JobCardProps } from "@/types/job";
-import { BookmarkIcon } from "@heroicons/react/24/outline";
-import { formatDate, timeAgo } from "@/utils/formatDate";
+import { BookmarkIcon, ArrowRightIcon } from "@heroicons/react/24/outline";
+import { formatDate } from "@/utils/formatDate";
 
 const JobCard = ({
   id,
@@ -17,8 +17,18 @@ const JobCard = ({
 }: JobCardProps) => {
   return (
     <Link href={`/job/${id}`}>
-      <div className="border border-default-200 rounded-xl my-6 lg:mx-14 p-4 sm:p-5 bg-content1 hover:bg-content2 cursor-pointer transition-colors">
+      <div className="flex items-center justify-between border border-default-200 rounded-xl my-6 lg:mx-14 p-4 sm:p-5 bg-content1 hover:bg-content2 cursor-pointer transition-colors">
         <div className="flex items-start justify-between gap-4">
+          <Avatar
+            src={departmentLogo}
+            alt="Airports Authority of India"
+            radius="sm"
+            className="shrink-0 w-14 h-14 sm:w-20 sm:h-20"
+            classNames={{
+              base: "bg-content2",
+              img: "object-fill",
+            }}
+          />
           <div className="flex-1">
             <h3 className="text-lg font-semibold text-foreground">{title}</h3>
 
@@ -35,30 +45,17 @@ const JobCard = ({
               Last date: {formatDate(lastDate)}
             </span>
           </div>
-
-          <Avatar
-            src={departmentLogo}
-            alt="Airports Authority of India"
-            radius="sm"
-            className="shrink-0 w-14 h-14 sm:w-20 sm:h-20"
-            classNames={{
-              base: "bg-content2",
-              img: "object-fill",
-            }}
-          />
         </div>
 
-        <div className="flex items-center justify-between mt-4">
-          <span className="text-xs text-default-500">
-            Updated {timeAgo(createdAt)}
-          </span>
+        <div className="flex flex-col items-center justify-end mt-4">
+          
 
           <Button
             size="sm"
             variant="light"
-            startContent={<BookmarkIcon className="h-4 w-4" />}
+            endContent={<ArrowRightIcon className="h-3 w-3" />}
           >
-            Save
+            View details
           </Button>
         </div>
       </div>
