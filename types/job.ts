@@ -1,3 +1,7 @@
+export type FetchJobWithIdParams = {
+  id: string;
+};
+
 export type JobCategory = "GOVT" | "PSU" | "Banking";
 
 export interface JobCardProps {
@@ -14,4 +18,34 @@ export interface JobCardProps {
 export interface JobListingProps {
   title: string;
   jobs: JobCardProps[];
+}
+
+export interface JobDetails {
+  id: string;
+  title: string;
+  advertisementUrl: string;
+  category: string;
+  overview: string;
+  description: string;
+  applyUrl: string;
+  sourceWebsite: string;
+  lastDate: string;
+  keywords: string[];
+  createdAt: string;
+  departmentName: string;
+  departmentLogo: string;
+}
+
+export interface JobDetailsProps {
+  job: JobDetails;
+}
+
+export interface JobHeaderProps {
+  title: string;
+  category: string;
+  overview: string;
+  lastDate: string;
+  createdAt: string;
+  departmentName: string;
+  departmentLogo: string;
 }

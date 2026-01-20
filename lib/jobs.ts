@@ -1,5 +1,5 @@
 import { createClient } from "@/utils/supabase/server";
-import { JobCardProps } from "@/types/job";
+import { FetchJobWithIdParams, JobCardProps, JobDetails } from "@/types/job";
 
 export async function fetchAllJobs(): Promise<JobCardProps[]> {
   const supabase = await createClient();
@@ -43,4 +43,56 @@ export async function fetchAllJobs(): Promise<JobCardProps[]> {
   });
 
   return cleanJobs;
+}
+
+export async function fetchJobById({
+  id,
+}: FetchJobWithIdParams): Promise<JobDetails | null> {
+  const supabase = await createClient();
+
+  const { data, error } = await supabase
+    .from("jobs")
+    .select(
+      `id,
+      title,
+      category,
+      overview,
+      description,
+      last_date,
+      apply_url,
+      advertisement_url,
+      source_website,
+      keywords,
+      created_at,
+      is_active,
+      departments (
+        name,
+        image_url
+      )`,
+    )
+    .eq("id", id)
+    .single();
+
+  if (error) {
+    console.error("Error fetching job:", error);
+    return null;
+  }
+
+  if (!data) return null;
+
+  return {
+    id: data.id,
+    title: data.title,
+    advertisementUrl: data.advertisement_url,
+    category: data.category,
+    overview: data.overview,
+    description: data.description,
+    lastDate: data.last_date,
+    applyUrl: data.apply_url,
+    sourceWebsite: data.source_website,
+    keywords: data.keywords ?? [],
+    createdAt: data.created_at,
+    departmentName: data.departments?.name ?? "",
+    departmentLogo: data.departments?.image_url ?? "",
+  };
 }
