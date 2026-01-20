@@ -17,7 +17,7 @@ const JobCard = ({
 }: JobCardProps) => {
   return (
     <Link href={`/job/${id}`}>
-      <div className="flex items-center justify-between border border-default-200 rounded-xl my-6 lg:mx-14 p-4 sm:p-5 bg-content1 hover:bg-content2 cursor-pointer transition-colors">
+      <div className="flex items-center justify-between border border-default-200 rounded-xl my-2 p-4 sm:p-5 bg-content1 hover:bg-content2 cursor-pointer transition-colors">
         <div className="flex items-start justify-between gap-4">
           <Avatar
             src={departmentLogo}
@@ -48,8 +48,6 @@ const JobCard = ({
         </div>
 
         <div className="flex flex-col items-center justify-end mt-4">
-          
-
           <Button
             size="sm"
             variant="light"
