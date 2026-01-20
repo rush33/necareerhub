@@ -8,7 +8,7 @@ export default async function Home() {
   return (
     <>
       <Hero />
-      <JobListings title="Latest Government & PSU Jobs" jobs={jobs} />
+      <JobListings jobs={jobs} />
     </>
   );
 }

@@ -16,7 +16,6 @@ export interface JobCardProps {
 }
 
 export interface JobListingProps {
-  title: string;
   jobs: JobCardProps[];
 }
 
