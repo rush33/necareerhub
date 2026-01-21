@@ -9,14 +9,6 @@ export const siteConfig = {
       href: "/",
     },
     {
-      label: "Govt",
-      href: "/govt",
-    },
-    {
-      label: "Public Sector",
-      href: "/psu",
-    },
-    {
       label: "Blog",
       href: "/blog",
     },
@@ -29,14 +21,6 @@ export const siteConfig = {
     {
       label: "All Jobs",
       href: "/",
-    },
-    {
-      label: "Govt",
-      href: "/docs",
-    },
-    {
-      label: "Public Sector",
-      href: "/pricing",
     },
     {
       label: "Blog",
