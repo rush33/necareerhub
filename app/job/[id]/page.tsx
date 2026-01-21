@@ -4,8 +4,8 @@ import {
   ExclamationTriangleIcon,
   ArrowLeftIcon,
 } from "@heroicons/react/24/outline";
-import JobDetails from "@/components/JobDetails";
-import { title } from "@/components/primitives";
+import JobDetails from "@/components/jobs/JobDetails";
+import { title } from "@/components/heroui/primitives";
 import { fetchJobById } from "@/lib/jobs";
 
 export default async function JobDetailPage({

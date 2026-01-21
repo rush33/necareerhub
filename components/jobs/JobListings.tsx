@@ -7,11 +7,9 @@ import {
 } from "@heroui/dropdown";
 import { useState, useMemo } from "react";
 import { Checkbox, CheckboxGroup } from "@heroui/checkbox";
-import { Select, SelectItem } from "@heroui/select";
 import { Button } from "@heroui/button";
 import { Card, CardBody } from "@heroui/card";
 import { Divider } from "@heroui/divider";
-import { Chip } from "@heroui/chip";
 import JobCard from "./JobCard";
 import { JobListingProps } from "@/types/job";
 import {

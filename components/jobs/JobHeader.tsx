@@ -1,6 +1,5 @@
 import { Avatar } from "@heroui/avatar";
 import { Chip } from "@heroui/chip";
-import { jobPoints } from "./primitives";
 import { JobHeaderProps } from "@/types/job";
 import { formatDate, timeAgo } from "@/utils/formatDate";
 

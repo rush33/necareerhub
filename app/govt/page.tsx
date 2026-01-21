@@ -1,4 +1,4 @@
-import JobListings from "@/components/JobListings";
+import JobListings from "@/components/jobs/JobListings";
 import React from "react";
 
 const GovtPage = () => {

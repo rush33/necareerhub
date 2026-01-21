@@ -7,7 +7,7 @@ import { Providers } from "./providers";
 
 import { siteConfig } from "@/config/site";
 import { fontSans } from "@/config/fonts";
-import { Navbar } from "@/components/navbar";
+import { Navbar } from "@/components/heroui/navbar";
 
 export const metadata: Metadata = {
   title: {
@@ -54,7 +54,9 @@ export default function RootLayout({
                 href="https://heroui.com?utm_source=next-app-template"
                 title="heroui.com homepage"
               >
-                <span className="text-default-600">Developed and maintained by</span>
+                <span className="text-default-600">
+                  Developed and maintained by
+                </span>
                 <p className="text-primary">Rushad Ahmed</p>
               </Link>
             </footer>

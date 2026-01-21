@@ -6,7 +6,7 @@ import {
   explainerTitle,
   subtitle,
   title,
-} from "@/components/primitives";
+} from "@/components/heroui/primitives";
 
 export default function AboutPage() {
   return (

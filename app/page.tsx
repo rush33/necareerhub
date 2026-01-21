@@ -1,5 +1,5 @@
-import Hero from "@/components/Hero";
-import JobListings from "@/components/JobListings";
+import Hero from "@/components/hero/Hero";
+import JobListings from "@/components/jobs/JobListings";
 import { fetchAllJobs } from "@/lib/jobs";
 
 export default async function Home() {

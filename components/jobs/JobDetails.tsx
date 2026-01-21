@@ -2,9 +2,9 @@
 
 import React from "react";
 import { Button } from "@heroui/button";
-import JobHeader from "@/components/JobHeader";
-import JobSection from "@/components/JobSection";
-import { jobPoints } from "@/components/primitives";
+import JobHeader from "@/components/jobs/JobHeader";
+import JobSection from "@/components/jobs/JobSection";
+import { jobPoints } from "@/components/heroui/primitives";
 import {
   ArrowLeftIcon,
   ArrowTopRightOnSquareIcon,

@@ -1,8 +1,8 @@
 import { Link } from "@heroui/link";
 import { button as buttonStyles } from "@heroui/theme";
 import { siteConfig } from "@/config/site";
-import { title, subtitle } from "@/components/primitives";
-import { GithubIcon } from "@/components/icons";
+import { title, subtitle } from "@/components/heroui/primitives";
+import { GithubIcon } from "@/components/heroui/icons";
 import { Button } from "@heroui/button";
 import { MagnifyingGlassIcon } from "@heroicons/react/24/outline";
 import { Input } from "@heroui/input";
