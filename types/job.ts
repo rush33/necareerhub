@@ -10,7 +10,6 @@ export interface JobCardProps {
   category: string;
   lastDate: string;
   keywords: string[];
-  createdAt: string;
   departmentName: string;
   departmentLogo: string;
 }
@@ -33,6 +32,9 @@ export interface JobDetails {
   createdAt: string;
   departmentName: string;
   departmentLogo: string;
+  minQualification: string;
+  subCategory: string;
+  state: string;
 }
 
 export interface JobDetailsProps {
@@ -47,4 +49,5 @@ export interface JobHeaderProps {
   createdAt: string;
   departmentName: string;
   departmentLogo: string;
+  minQualification: string;
 }

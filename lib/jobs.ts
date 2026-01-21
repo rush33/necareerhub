@@ -36,7 +36,6 @@ export async function fetchAllJobs(): Promise<JobCardProps[]> {
       category: job.category,
       lastDate: job.last_date,
       keywords: job.keywords || [],
-      createdAt: job.created_at,
       departmentName: job.departments.name ?? "",
       departmentLogo: job.departments.image_url ?? "",
     };
@@ -65,6 +64,9 @@ export async function fetchJobById({
       keywords,
       created_at,
       is_active,
+      sub_category,
+      min_qualification,
+      state,
       departments (
         name,
         image_url
@@ -94,5 +96,8 @@ export async function fetchJobById({
     createdAt: data.created_at,
     departmentName: data.departments?.name ?? "",
     departmentLogo: data.departments?.image_url ?? "",
+    minQualification: data.min_qualification,
+    state: data.state,
+    subCategory: data.sub_category,
   };
 }

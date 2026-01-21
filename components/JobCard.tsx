@@ -11,7 +11,6 @@ const JobCard = ({
   title,
   category,
   lastDate,
-  createdAt,
   departmentLogo,
   departmentName,
 }: JobCardProps) => {

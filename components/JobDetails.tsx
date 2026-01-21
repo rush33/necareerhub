@@ -35,6 +35,7 @@ const JobDetails = ({ job }: JobDetailsProps) => {
             departmentName={job.departmentName}
             lastDate={job.lastDate}
             overview={job.overview}
+            minQualification={job.minQualification}
           />
 
           <JobSection>

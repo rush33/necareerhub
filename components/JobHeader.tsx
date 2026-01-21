@@ -12,6 +12,7 @@ export default function JobHeader({
   departmentLogo,
   createdAt,
   category,
+  minQualification,
 }: JobHeaderProps) {
   return (
     <div className="border border-default-200 rounded-xl p-4 bg-content1">
@@ -32,6 +33,9 @@ export default function JobHeader({
             </span>
             <span className="text-sm text-default-600">
               • Posted {timeAgo(createdAt)}
+            </span>
+            <span className="text-sm text-default-600">
+              • Eligibility: {minQualification}
             </span>
           </div>
         </div>
