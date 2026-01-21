@@ -181,7 +181,7 @@ const JobListings = ({ jobs }: JobListingProps) => {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-0.5 sm:px-6 lg:px-8">
         {/* Page Header */}
 
         <div className="mt-10 grid grid-cols-1 lg:grid-cols-4 gap-8">
@@ -295,7 +295,7 @@ const JobListings = ({ jobs }: JobListingProps) => {
                   <Divider />
 
                   <div className="pt-2 flex gap-2">
-                    <Button fullWidth color="primary" variant="flat">
+                    <Button fullWidth color="primary" variant="ghost">
                       Apply Filters
                     </Button>
                     {activeFiltersCount > 0 && (

@@ -16,7 +16,7 @@ const JobCard = ({
 }: JobCardProps) => {
   return (
     <Link href={`/job/${id}`}>
-      <div className="flex items-center justify-between border border-default-200 rounded-xl my-2 p-4 sm:p-5 bg-content1 hover:bg-content2 cursor-pointer transition-colors">
+      <div className="hidden md:flex items-center justify-between border border-default-200 rounded-xl my-2 p-4 sm:p-5 pb-1 bg-content1 hover:bg-content2 cursor-pointer transition-colors">
         <div className="flex items-start justify-between gap-4">
           <Avatar
             src={departmentLogo}
@@ -46,15 +46,49 @@ const JobCard = ({
           </div>
         </div>
 
-        <div className="flex flex-col items-center justify-end mt-4">
-          <Button
-            size="sm"
-            variant="light"
-            endContent={<ArrowRightIcon className="h-3 w-3" />}
-          >
-            View details
-          </Button>
+        <Button
+          size="sm"
+          variant="light"
+          endContent={<ArrowRightIcon className="h-3 w-3" />}
+        >
+          View details
+        </Button>
+      </div>
+
+      {/* Mobile version */}
+      <div className="flex md:hidden flex-col border border-default-200 rounded-xl my-2 p-4 pb-1 bg-content1 hover:bg-content2 cursor-pointer transition-colors">
+        <div className="flex items-start gap-3">
+          <Avatar
+            src={departmentLogo}
+            alt="Airports Authority of India"
+            radius="sm"
+            className="shrink-0 w-12 h-12"
+            classNames={{
+              base: "bg-content2",
+              img: "object-fill",
+            }}
+          />
+          <div className="flex-1 min-w-0">
+            <h3 className="text-base font-semibold text-foreground">{title}</h3>
+            <p className="text-xs text-default-600 mt-1">{departmentName}</p>
+          </div>
         </div>
+        <div className="flex items-center justify-between gap-2 mt-3">
+          <Chip size="sm" variant="flat">
+            {category}
+          </Chip>
+          <Chip size="sm" color="danger" variant="bordered">
+            Last Date: {formatDate(lastDate)}
+          </Chip>
+        </div>
+        <Button
+          size="sm"
+          variant="light"
+          endContent={<ArrowRightIcon className="h-3 w-3" />}
+          className="mt-1 font-medium text-default-600"
+        >
+          View details
+        </Button>
       </div>
     </Link>
   );
