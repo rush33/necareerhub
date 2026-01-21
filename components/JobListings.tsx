@@ -14,7 +14,12 @@ import { Divider } from "@heroui/divider";
 import { Chip } from "@heroui/chip";
 import JobCard from "./JobCard";
 import { JobListingProps } from "@/types/job";
-import { FunnelIcon, XMarkIcon } from "@heroicons/react/24/outline";
+import {
+  FunnelIcon,
+  MagnifyingGlassIcon,
+  XMarkIcon,
+} from "@heroicons/react/24/outline";
+import { Input } from "@heroui/input";
 
 const STATES = [
   "All India",
@@ -114,23 +119,72 @@ const JobListings = ({ jobs }: JobListingProps) => {
 
   return (
     <section id="alljobs" className="w-full pb-16">
+      <div className="relative mx-auto w-full max-w-3xl mt-6 lg:mt-0">
+        <div
+          className="
+            absolute -inset-0.5 rounded-2xl blur-xl opacity-75
+            bg-gradient-to-r 
+            from-blue-400/40 via-violet-500/40 to-blue-400/40
+            dark:from-blue-600/60 dark:via-violet-600/60 dark:to-blue-600/60
+            transition-all duration-500
+          "
+        />
+        <div
+          className="
+            absolute -inset-0.5 rounded-[30px] blur-xl opacity-30
+            bg-gradient-to-r 
+            from-blue-600 via-purple-600 to-blue-600
+            animate-pulse
+            "
+        />
+
+        <div
+          className="
+            relative flex items-center gap-2 rounded-2xl p-2
+            bg-white dark:bg-neutral-900/90
+            border border-white/20 dark:border-white/10
+           backdrop-blur-md
+          "
+        >
+          <Input
+            aria-label="Search jobs"
+            placeholder="Search for jobs (e.g. RRB NTPC, Assam Police)..."
+            startContent={
+              <MagnifyingGlassIcon className="h-6 w-6 text-gray-400 dark:text-gray-500" />
+            }
+            type="search"
+            classNames={{
+              base: "flex-1 h-full",
+              mainWrapper: "h-full",
+              inputWrapper: [
+                "h-full",
+                "bg-transparent",
+                "dark:bg-transparent",
+                "border-none",
+                "shadow-none",
+                "px-2",
+                "data-[hover=true]:bg-transparent",
+                "data-[focus=true]:bg-transparent",
+              ].join(" "),
+              input:
+                "text-base md:text-lg text-gray-900 dark:text-white placeholder:text-gray-400",
+            }}
+          />
+
+          <Button
+            color="primary"
+            size="lg"
+            className="rounded-xl px-8 font-semibold shadow-lg shadow-blue-500/20"
+          >
+            Find Jobs
+          </Button>
+        </div>
+      </div>
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Page Header */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between mb-6 gap-4">
-          <div className="flex items-center gap-2">
-            <span className="text-sm text-default-600">
-              {filteredJobs.length} job{filteredJobs.length !== 1 ? "s" : ""}{" "}
-              found
-            </span>
-            {activeFiltersCount > 0 && (
-              <Chip size="sm" variant="flat" color="primary">
-                {activeFiltersCount} filter{activeFiltersCount !== 1 ? "s" : ""}
-              </Chip>
-            )}
-          </div>
-        </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+        <div className="mt-10 grid grid-cols-1 lg:grid-cols-4 gap-8">
           {/* LEFT COLUMN: Filters Sidebar */}
           <aside
             className={`${
@@ -159,7 +213,7 @@ const JobListings = ({ jobs }: JobListingProps) => {
                     )}
                   </div>
 
-                  <Divider  />
+                  <Divider />
 
                   {/* State Filter - Dropdown */}
                   <div>
