@@ -11,7 +11,7 @@ const Hero = () => {
   return (
     <section
       id="hero"
-      className="flex flex-col items-center justify-center gap-2 py-4 md:py-10 overflow-visible"
+      className="flex flex-col items-center justify-center gap-2 py-4 md:py-8 overflow-visible"
     >
       <div className="w-full max-w-5xl px-4 sm:px-4 text-center z-10">
         <h1 className={title()}>

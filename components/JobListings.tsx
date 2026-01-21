@@ -119,7 +119,7 @@ const JobListings = ({ jobs }: JobListingProps) => {
 
   return (
     <section id="alljobs" className="w-full pb-16">
-      <div className="relative mx-auto w-full max-w-3xl mt-6 lg:mt-0">
+      <div className="relative mx-auto w-full max-w-3xl mt-6 lg:mt-0 md:mt-0">
         <div
           className="
             absolute -inset-0.5 rounded-2xl blur-xl opacity-75
