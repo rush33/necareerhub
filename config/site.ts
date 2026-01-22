@@ -1,8 +1,9 @@
 export type SiteConfig = typeof siteConfig;
 
 export const siteConfig = {
-  name: "Next.js + HeroUI",
-  description: "Make beautiful websites regardless of your design experience.",
+  name: "NE Careers",
+  description:
+    "Find verified government and PSU jobs across North East India with NECareers. Browse Assam and NE state job notifications by category, qualification, and deadline.",
   navItems: [
     {
       label: "All Jobs",
