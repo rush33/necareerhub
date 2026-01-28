@@ -1,8 +1,8 @@
-import { createClient } from "@/utils/supabase/server";
+import { createServerSupabaseClient } from "@/utils/supabase/server";
 import { FetchJobWithIdParams, JobCardProps, JobDetails } from "@/types/job";
 
 export async function fetchAllJobs(): Promise<JobCardProps[]> {
-  const supabase = await createClient();
+  const supabase = await createServerSupabaseClient();
 
   const { data, error } = await supabase
     .from("jobs")
@@ -47,7 +47,7 @@ export async function fetchAllJobs(): Promise<JobCardProps[]> {
 export async function fetchJobById({
   id,
 }: FetchJobWithIdParams): Promise<JobDetails | null> {
-  const supabase = await createClient();
+  const supabase = await createServerSupabaseClient();
 
   const { data, error } = await supabase
     .from("jobs")
