@@ -16,14 +16,16 @@ import Link from "next/link";
 const JobDetails = ({ job }: JobDetailsProps) => {
   return (
     <>
-      <Button
-        variant="light"
-        startContent={<ArrowLeftIcon className="h-4 w-4" />}
-        className="mb-4"
-        onPress={() => window.history.back()}
-      >
-        Back
-      </Button>
+      <div className="hidden md:flex">
+        <Button
+          variant="light"
+          startContent={<ArrowLeftIcon className="h-4 w-4" />}
+          className="mb-4"
+          onPress={() => window.history.back()}
+        >
+          Back
+        </Button>
+      </div>
       <div className="max-w-7xl mx-auto pb-24 grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* MAIN CONTENT */}
         <div className="lg:col-span-2 space-y-6">

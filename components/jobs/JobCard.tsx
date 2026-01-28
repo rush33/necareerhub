@@ -21,10 +21,10 @@ const JobCard = ({
           <Avatar
             src={departmentLogo}
             alt="Airports Authority of India"
-            radius="sm"
-            className="shrink-0 w-14 h-14 sm:w-20 sm:h-20"
+            radius="full"
+            className="shrink-0 w-14 h-14 sm:w-20 sm:h-20 "
             classNames={{
-              base: "bg-content2",
+              base: "bg-white",
               img: "object-fill",
             }}
           />
