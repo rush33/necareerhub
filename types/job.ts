@@ -51,3 +51,10 @@ export interface JobHeaderProps {
   departmentLogo: string;
   minQualification: string;
 }
+
+export type JobSearchParams = {
+  q?: string;
+  state?: string;
+  category?: string;
+  qualification?: string;
+};

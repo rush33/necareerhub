@@ -1,3 +1,5 @@
+export const revalidate = 300;
+
 import Link from "next/link";
 import { button as buttonStyles } from "@heroui/theme";
 import {
@@ -6,7 +8,7 @@ import {
 } from "@heroicons/react/24/outline";
 import JobDetails from "@/components/jobs/JobDetails";
 import { title } from "@/components/heroui/primitives";
-import { fetchJobById } from "@/lib/jobs";
+import { fetchJobById } from "@/lib/jobs/jobs";
 
 export default async function JobDetailPage({
   params,
