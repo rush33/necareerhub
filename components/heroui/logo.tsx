@@ -22,7 +22,7 @@ const Logo = () => {
         className="hidden dark:block"
         priority
       />
-      <p className="font-bold text-inherit">NE Careers</p>
+      <p className="font-bold text-inherit">NE CareerX</p>
     </NextLink>
   );
 };

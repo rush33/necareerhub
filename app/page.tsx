@@ -1,6 +1,6 @@
 export const revalidate = 60;
 import Hero from "@/components/hero/Hero";
-import JobListings from "@/components/jobs/JobListings";
+import JobsLayout from "@/components/jobs/JobsLayout";
 import { fetchJobs } from "@/lib/jobs/jobs";
 import { PageProps } from "@/types/page";
 
@@ -17,7 +17,7 @@ export default async function Home({ searchParams }: PageProps) {
   return (
     <>
       <Hero />
-      <JobListings jobs={jobs} />
+      <JobsLayout jobs={jobs} />
     </>
   );
 }
