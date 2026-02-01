@@ -33,12 +33,19 @@ export async function queryJobs(
     query = query.or([`title.ilike.%${s}%`, `keywords.cs.{${s}}`].join(","));
   }
 
-  if (params.state) {
+  if (params.state && params.state !== "all") {
     query = query.eq("state", params.state.toLowerCase());
   }
 
   if (params.category) {
-    query = query.eq("sub_category", params.category.toLowerCase());
+    const categories = Array.isArray(params.category)
+      ? params.category
+      : params.category.split(",");
+
+    query = query.overlaps(
+      "sub_category",
+      categories.map((c) => c.toLowerCase()),
+    );
   }
 
   if (params.qualification) {

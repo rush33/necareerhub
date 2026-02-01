@@ -1,0 +1,9 @@
+export const QUALIFICATIONS = [
+  { label: "10th Pass", value: "10th_pass" },
+  { label: "12th Pass", value: "12th_pass" },
+  { label: "Graduate", value: "graduate" },
+  { label: "Engneering", value: "engineering" },
+  { label: "Post Graduate", value: "post_graduate" },
+  { label: "Diploma", value: "diploma" },
+  { label: "ITI", value: "iti" },
+];

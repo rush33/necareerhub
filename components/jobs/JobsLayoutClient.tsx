@@ -5,8 +5,7 @@ import { Button } from "@heroui/button";
 import { FunnelIcon } from "@heroicons/react/24/outline";
 
 import JobsSearchbar from "../heroui/JobsSearchbar";
-
-import JobsFilters from "./JobsFilters";
+import JobsFilters from "../filters/JobsFilters";
 
 export default function JobsLayoutClient({
   children,
