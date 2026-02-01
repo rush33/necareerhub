@@ -1,6 +1,6 @@
 "use client";
 
-import JobsSearchbar from "../heroui/PrimarySearchbar";
+import JobsSearchbar from "../heroui/JobsSearchbar";
 import { useState } from "react";
 import JobsListings from "./JobsListings";
 import { JobListingProps } from "@/types/job";
