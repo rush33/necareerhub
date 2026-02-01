@@ -10,12 +10,9 @@ import {
 import JobDetails from "@/components/jobs/JobDetails";
 import { title } from "@/components/heroui/primitives";
 import { fetchJobById } from "@/lib/jobs/jobs";
+import { JobPageProps } from "@/types/page";
 
-export default async function JobDetailPage({
-  params,
-}: {
-  params: { id: string };
-}) {
+export default async function JobDetailPage({ params }: JobPageProps) {
   const { id } = await params;
   const job = await fetchJobById({ id });
 

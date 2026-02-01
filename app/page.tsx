@@ -2,9 +2,9 @@ export const revalidate = 60;
 import Hero from "@/components/hero/Hero";
 import JobsLayout from "@/components/jobs/JobsLayout";
 import { fetchJobs } from "@/lib/jobs/jobs";
-import { PageProps } from "@/types/page";
+import { HomePageProps } from "@/types/page";
 
-export default async function Home({ searchParams }: PageProps) {
+export default async function Home({ searchParams }: HomePageProps) {
   const sp = await searchParams;
 
   const jobs = await fetchJobs({
