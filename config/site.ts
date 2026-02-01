@@ -1,9 +1,9 @@
 export type SiteConfig = typeof siteConfig;
 
 export const siteConfig = {
-  name: "NE Careers",
+  name: "NE Career Hub",
   description:
-    "Find verified government and PSU jobs across North East India with NECareers. Browse Assam and NE state job notifications by category, qualification, and deadline.",
+    "Find verified government and Publis Sector jobs across North East India with NE Career Hub. Browse Assam and other NE state job notifications by category, qualification, and deadline.",
   navItems: [
     {
       label: "All Jobs",
