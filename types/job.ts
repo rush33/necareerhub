@@ -52,9 +52,20 @@ export interface JobHeaderProps {
   minQualification: string;
 }
 
+export type HomePageProps = {
+  searchParams: Promise<JobSearchParams>;
+};
+
+export type JobsLayoutProps = {
+  searchParams: JobSearchParams;
+};
 export type JobSearchParams = {
   q?: string;
   state?: string;
   category?: string;
   qualification?: string;
+};
+
+export type JobPageProps = {
+  params: Promise<{ id: string }>;
 };
