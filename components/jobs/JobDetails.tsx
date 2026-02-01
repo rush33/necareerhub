@@ -1,26 +1,26 @@
 "use client";
 
-import React from "react";
+import Link from "next/link";
 import { Button } from "@heroui/button";
-import JobHeader from "@/components/jobs/JobHeader";
-import JobSection from "@/components/jobs/JobSection";
-import { jobPoints } from "@/components/heroui/primitives";
 import {
   ArrowLeftIcon,
   ArrowTopRightOnSquareIcon,
   BookmarkIcon,
 } from "@heroicons/react/24/outline";
+
+import JobHeader from "@/components/jobs/JobHeader";
+import JobSection from "@/components/jobs/JobSection";
+import { jobPoints } from "@/components/heroui/primitives";
 import { JobDetailsProps } from "@/types/job";
-import Link from "next/link";
 
 const JobDetails = ({ job }: JobDetailsProps) => {
   return (
     <>
       <div className="hidden md:flex">
         <Button
-          variant="light"
-          startContent={<ArrowLeftIcon className="h-4 w-4" />}
           className="mb-4"
+          startContent={<ArrowLeftIcon className="h-4 w-4" />}
+          variant="light"
           onPress={() => window.history.back()}
         >
           Back
@@ -30,14 +30,14 @@ const JobDetails = ({ job }: JobDetailsProps) => {
         {/* MAIN CONTENT */}
         <div className="lg:col-span-2 space-y-6">
           <JobHeader
-            title={job.title}
             category={job.category}
             createdAt={job.createdAt}
             departmentLogo={job.departmentLogo}
             departmentName={job.departmentName}
             lastDate={job.lastDate}
-            overview={job.overview}
             minQualification={job.minQualification}
+            overview={job.overview}
+            title={job.title}
           />
 
           <JobSection>
@@ -83,29 +83,29 @@ const JobDetails = ({ job }: JobDetailsProps) => {
             <div className="flex flex-wrap gap-3">
               <Button
                 as={Link}
+                endContent={<ArrowTopRightOnSquareIcon className="h-4 w-4" />}
                 href={job.advertisementUrl}
                 target="_blank"
                 variant="bordered"
-                endContent={<ArrowTopRightOnSquareIcon className="h-4 w-4" />}
               >
                 View Advertisement
               </Button>
               <Button
                 as={Link}
-                href={job.applyUrl}
-                target="_blank"
                 color="primary"
                 endContent={<ArrowTopRightOnSquareIcon className="h-4 w-4" />}
+                href={job.applyUrl}
+                target="_blank"
               >
                 Apply Online
               </Button>
             </div>
 
             <Button
-              variant="light"
-              size="lg"
               fullWidth
+              size="lg"
               startContent={<BookmarkIcon className="h-4 w-4" />}
+              variant="light"
             >
               Save Job
             </Button>
@@ -116,27 +116,27 @@ const JobDetails = ({ job }: JobDetailsProps) => {
         <div className="fixed bottom-0 left-0 right-0 z-50 lg:hidden">
           <div className="border-t border-default-200 bg-content1 px-3 py-2">
             <div className="flex items-center gap-2">
-              <Button isIconOnly variant="light" aria-label="Save Job">
+              <Button isIconOnly aria-label="Save Job" variant="light">
                 <BookmarkIcon className="h-4 w-4" />
               </Button>
               <Button
                 as={Link}
+                className="flex-1"
+                endContent={<ArrowTopRightOnSquareIcon className="h-3 w-3" />}
                 href={job.advertisementUrl}
                 target="_blank"
                 variant="bordered"
-                className="flex-1"
-                endContent={<ArrowTopRightOnSquareIcon className="h-3 w-3" />}
               >
                 View Advertisement
               </Button>
 
               <Button
                 as={Link}
+                className="flex-1"
+                color="primary"
+                endContent={<ArrowTopRightOnSquareIcon className="h-3 w-3" />}
                 href={job.applyUrl}
                 target="_blank"
-                color="primary"
-                className="flex-1"
-                endContent={<ArrowTopRightOnSquareIcon className="h-3 w-3" />}
               >
                 Apply
               </Button>

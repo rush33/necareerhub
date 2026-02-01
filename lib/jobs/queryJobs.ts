@@ -1,6 +1,7 @@
+import { SupabaseClient } from "@supabase/supabase-js";
+
 import { Database } from "@/database.types";
 import { JobSearchParams } from "@/types/job";
-import { SupabaseClient } from "@supabase/supabase-js";
 
 export async function queryJobs(
   supabase: SupabaseClient<Database>,
@@ -28,6 +29,7 @@ export async function queryJobs(
 
   if (params.q) {
     const s = params.q.toLowerCase();
+
     query = query.or([`title.ilike.%${s}%`, `keywords.cs.{${s}}`].join(","));
   }
 

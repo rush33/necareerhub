@@ -33,9 +33,9 @@ const JobsFilters = () => {
 
             {/* State Filter - Dropdown */}
             <div>
-              <label className="text-small font-bold text-default-600 mb-2 block">
+              {/* <label className="text-small font-bold text-default-600 mb-2 block">
                 State
-              </label>
+              </label> */}
               {/* <Dropdown>
                 <DropdownTrigger>
                   <Button variant="bordered" className="w-full justify-between">
@@ -124,8 +124,6 @@ const JobsFilters = () => {
           </CardBody>
         </Card>
       </div>
-
-     
     </>
   );
 };

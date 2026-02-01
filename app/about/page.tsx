@@ -4,7 +4,6 @@ import {
   explainerIndex,
   explainerItem,
   explainerTitle,
-  subtitle,
   title,
 } from "@/components/heroui/primitives";
 

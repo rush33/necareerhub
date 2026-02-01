@@ -1,10 +1,6 @@
 import { createServerSupabaseClient } from "@/utils/supabase/server";
-import {
-  FetchJobWithIdParams,
-  JobCardProps,
-  JobDetails,
-  JobSearchParams,
-} from "@/types/job";
+import { FetchJobWithIdParams, JobDetails, JobSearchParams } from "@/types/job";
+
 import { queryJobs } from "./queryJobs";
 import { mapJobDetails, mapToJobCard } from "./mappers";
 
@@ -15,7 +11,9 @@ export async function fetchJobs(params: JobSearchParams) {
   const { data, error } = await query;
 
   if (error) {
+    /* eslint-disable no-console */
     console.error(error);
+
     return [];
   }
 
@@ -56,6 +54,7 @@ export async function fetchJobById({
 
   if (error) {
     console.error("Error fetching job:", error);
+
     return null;
   }
 

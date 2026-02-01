@@ -6,6 +6,7 @@ import {
   ExclamationTriangleIcon,
   ArrowLeftIcon,
 } from "@heroicons/react/24/outline";
+
 import JobDetails from "@/components/jobs/JobDetails";
 import { title } from "@/components/heroui/primitives";
 import { fetchJobById } from "@/lib/jobs/jobs";
@@ -30,12 +31,12 @@ export default async function JobDetailPage({
         </p>
 
         <Link
-          href="/"
           className={buttonStyles({
             color: "primary",
             radius: "full",
             variant: "solid",
           })}
+          href="/"
         >
           <ArrowLeftIcon className="h-4 w-4" />
           Go back to home

@@ -10,12 +10,13 @@ import {
 import { Button } from "@heroui/button";
 import { Link } from "@heroui/link";
 import { link as linkStyles } from "@heroui/theme";
+import { UserCircleIcon } from "@heroicons/react/24/outline";
 import NextLink from "next/link";
 import clsx from "clsx";
-import Logo from "@/components/heroui/logo";
+
 import { siteConfig } from "@/config/site";
 import { ThemeSwitch } from "@/components/heroui/theme-switch";
-import { UserCircleIcon } from "@heroicons/react/24/outline";
+import Logo from "@/components/heroui/logo";
 
 export const Navbar = () => {
   return (

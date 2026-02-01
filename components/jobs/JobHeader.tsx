@@ -1,5 +1,6 @@
 import { Avatar } from "@heroui/avatar";
 import { Chip } from "@heroui/chip";
+
 import { JobHeaderProps } from "@/types/job";
 import { formatDate, timeAgo } from "@/utils/formatDate";
 
@@ -40,14 +41,14 @@ export default function JobHeader({
         </div>
 
         <Avatar
-          src={departmentLogo}
           alt="AAI"
-          radius="sm"
           className="w-16 h-16"
           classNames={{
             base: "bg-content2",
             img: "object-fill",
           }}
+          radius="sm"
+          src={departmentLogo}
         />
       </div>
 

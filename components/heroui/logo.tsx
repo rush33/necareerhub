@@ -7,20 +7,20 @@ const Logo = () => {
   return (
     <NextLink className="flex items-center gap-1" href="/">
       <Image
-        src="/logo-light.png"
-        alt="NE Careers"
-        width={30}
-        height={30}
-        className="block dark:hidden"
         priority
+        alt="NE Careers"
+        className="block dark:hidden"
+        height={30}
+        src="/logo-light.png"
+        width={30}
       />
       <Image
-        src="/logo-dark.png"
-        alt="NE Careers"
-        width={30}
-        height={30}
-        className="hidden dark:block"
         priority
+        alt="NE Careers"
+        className="hidden dark:block"
+        height={30}
+        src="/logo-dark.png"
+        width={30}
       />
       <p className="font-bold text-inherit">NE CareerX</p>
     </NextLink>
