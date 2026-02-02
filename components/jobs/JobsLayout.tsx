@@ -9,13 +9,7 @@ import JobsResult from "./JobsResult";
 export default function JobsLayout({ searchParams }: JobsLayoutProps) {
   return (
     <JobsLayoutClient>
-      <Suspense
-        fallback={
-          <main className="lg:col-span-3">
-            <JobListingsSkeleton />
-          </main>
-        }
-      >
+      <Suspense fallback={<JobListingsSkeleton />}>
         <JobsResult searchParams={searchParams} />
       </Suspense>
     </JobsLayoutClient>

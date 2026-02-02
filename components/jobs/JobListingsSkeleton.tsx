@@ -2,7 +2,7 @@ import { Skeleton } from "@heroui/skeleton";
 
 export default function JobListingsSkeleton() {
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-4 lg:col-span-3">
       {Array.from({ length: 3 }).map((_, i) => (
         <div key={i} className="min-w-0">
           {/* Desktop Skeleton */}
