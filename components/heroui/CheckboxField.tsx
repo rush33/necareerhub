@@ -1,14 +1,6 @@
 import { Checkbox, CheckboxGroup } from "@heroui/checkbox";
 
-export type CheckboxFieldProps = {
-  label: string;
-  handleChange: (values: string[]) => void;
-  options: {
-    label: string;
-    value: string;
-  }[];
-  values: string[];
-};
+import { CheckboxFieldProps } from "@/types/inputfields";
 
 const CheckboxField = ({
   label,
