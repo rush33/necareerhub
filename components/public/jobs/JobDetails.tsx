@@ -8,8 +8,8 @@ import {
   BookmarkIcon,
 } from "@heroicons/react/24/outline";
 
-import JobHeader from "@/components/jobs/JobHeader";
-import JobSection from "@/components/jobs/JobSection";
+import JobHeader from "@/components/public/jobs/JobHeader";
+import JobSection from "@/components/public/jobs/JobSection";
 import { jobPoints } from "@/components/heroui/primitives";
 import { JobDetailsProps } from "@/types/job";
 

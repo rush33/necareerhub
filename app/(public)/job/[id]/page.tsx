@@ -7,10 +7,10 @@ import {
   ArrowLeftIcon,
 } from "@heroicons/react/24/outline";
 
-import JobDetails from "@/components/jobs/JobDetails";
+import JobDetails from "@/components/public/jobs/JobDetails";
 import { title } from "@/components/heroui/primitives";
 import { fetchJobById } from "@/lib/jobs/jobs";
-import { JobPageProps } from "@/types/page";
+import { JobPageProps } from "@/types/job";
 
 export default async function JobDetailPage({ params }: JobPageProps) {
   const { id } = await params;

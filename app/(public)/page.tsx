@@ -1,6 +1,6 @@
 export const revalidate = 60;
-import Hero from "@/components/hero/Hero";
-import JobsLayout from "@/components/jobs/JobsLayout";
+import Hero from "@/components/public/hero/Hero";
+import JobsLayout from "@/components/public/jobs/JobsLayout";
 import { HomePageProps } from "@/types/job";
 
 export default async function Home({ searchParams }: HomePageProps) {

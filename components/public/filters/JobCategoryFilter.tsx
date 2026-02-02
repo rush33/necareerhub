@@ -4,7 +4,7 @@ import { startTransition } from "react";
 
 import { JOB_CATEGORIES } from "@/lib/constants/jobCategories";
 
-import CheckboxField from "../heroui/CheckboxField";
+import CheckboxField from "../../heroui/CheckboxField";
 
 const JobCategoryFilter = () => {
   const router = useRouter();
