@@ -4,7 +4,7 @@ import { MagnifyingGlassIcon } from "@heroicons/react/24/outline";
 import { Button } from "@heroui/button";
 import { Input } from "@heroui/input";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 
 const MIN_SEARCH_LENGTH = 3;
 
@@ -18,36 +18,6 @@ const JobsSearchbar = () => {
   // prevents duplicate submissions
   const lastSubmittedRef = useRef<string | null>(initialValue);
 
-  // 🔁 Debounced typing → URL sync
-  useEffect(() => {
-    const trimmed = value.trim();
-
-    // reset search if empty or too short
-    if (trimmed.length === 0 || trimmed.length < MIN_SEARCH_LENGTH) {
-      const params = new URLSearchParams(searchParams.toString());
-
-      params.delete("q");
-
-      router.push(`/?${params.toString()}`, { scroll: false });
-      lastSubmittedRef.current = null;
-
-      return;
-    }
-
-    const timer = setTimeout(() => {
-      if (trimmed === lastSubmittedRef.current) return;
-
-      const params = new URLSearchParams(searchParams.toString());
-
-      params.set("q", trimmed);
-
-      router.push(`/?${params.toString()}`, { scroll: false });
-      lastSubmittedRef.current = trimmed;
-    }, 300);
-
-    return () => clearTimeout(timer);
-  }, [value]);
-
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
 
@@ -60,9 +30,24 @@ const JobsSearchbar = () => {
     const params = new URLSearchParams(searchParams.toString());
 
     params.set("q", trimmed);
+    params.delete("page"); // reset pagination if needed
 
     router.push(`/?${params.toString()}`, { scroll: false });
     lastSubmittedRef.current = trimmed;
+  }
+
+  function handleClearIfEmpty(nextValue: string) {
+    setValue(nextValue);
+
+    if (nextValue.trim().length === 0 && lastSubmittedRef.current) {
+      const params = new URLSearchParams(searchParams.toString());
+
+      params.delete("q");
+      params.delete("page");
+
+      router.push(`/?${params.toString()}`, { scroll: false });
+      lastSubmittedRef.current = null;
+    }
   }
 
   return (
@@ -90,7 +75,7 @@ const JobsSearchbar = () => {
           }
           type="search"
           value={value}
-          onValueChange={setValue}
+          onValueChange={handleClearIfEmpty}
         />
 
         <Button
