@@ -16,3 +16,23 @@ export type CheckboxFieldProps = {
   options: keyValueOptions;
   values: string[];
 };
+
+export type SelectOption = {
+  key: string;
+  label: string;
+};
+
+export type SearchableSelectProps = {
+  label: string;
+  placeholder?: string;
+  options: SelectOption[];
+  helperText?: string;
+  helperLinkText?: string;
+  helperLinkHref?: string;
+  isRequired?: boolean;
+};
+
+export type JobSectionType = {
+  title: string;
+  hint?: string;
+};
