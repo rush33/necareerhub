@@ -53,7 +53,7 @@ export async function fetchJobById({
     .single();
 
   if (error) {
-    console.error("Error fetching job:", error);
+    console.log("Error fetching job:", error.message);
 
     return null;
   }
