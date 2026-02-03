@@ -12,7 +12,7 @@ const JobsListings = ({ jobs }: JobListingProps) => {
         {jobs.length > 0 ? (
           jobs.map((job) => (
             <div key={job.id} className="w-full">
-              <JobCard {...job} />
+              <JobCard key={job.id} {...job} />
             </div>
           ))
         ) : (
