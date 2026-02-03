@@ -92,6 +92,12 @@ const JobsFilters = () => {
 
             <Divider />
 
+            <label
+              className="text-small font-bold text-default-600 mb-2 block"
+              htmlFor="qualification-filter"
+            >
+              Minimum Qualification
+            </label>
             <QualificationFilter />
           </CardBody>
         </Card>
