@@ -4,10 +4,12 @@ export type keyValueOptions = {
 }[];
 
 export type DropdownFieldTypes = {
+  title: string;
   selectedLabel: string;
   selectedState: string;
   options: keyValueOptions;
   onSelect: (key: string) => void;
+  isDisabled: boolean;
 };
 
 export type CheckboxFieldProps = {
@@ -15,6 +17,7 @@ export type CheckboxFieldProps = {
   handleChange: (values: string[]) => void;
   options: keyValueOptions;
   values: string[];
+  isDisabled: boolean;
 };
 
 export type SelectOption = {

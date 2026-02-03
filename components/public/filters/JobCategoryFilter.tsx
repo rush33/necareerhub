@@ -1,6 +1,6 @@
 "use client";
 import { useSearchParams, useRouter } from "next/navigation";
-import { startTransition } from "react";
+import { useTransition } from "react";
 
 import { JOB_CATEGORIES } from "@/lib/constants/jobCategories";
 
@@ -9,6 +9,7 @@ import CheckboxField from "../../heroui/CheckboxField";
 const JobCategoryFilter = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const [isPending, startTransition] = useTransition();
 
   // Read from URL
   const selectedCategories = searchParams.get("category")
@@ -35,6 +36,7 @@ const JobCategoryFilter = () => {
   return (
     <CheckboxField
       handleChange={onChange}
+      isDisabled={isPending}
       label="Job Category"
       options={JOB_CATEGORIES}
       values={selectedCategories}

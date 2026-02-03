@@ -9,21 +9,28 @@ import {
 import { DropdownFieldTypes } from "@/types/inputfields";
 
 const DropdownField = ({
+  title,
   selectedLabel,
   selectedState,
   options,
   onSelect,
+  isDisabled,
 }: DropdownFieldTypes) => {
   return (
     <Dropdown>
       <DropdownTrigger>
-        <Button className="w-full justify-between" variant="bordered">
+        <Button
+          className="w-full justify-between"
+          isDisabled={isDisabled}
+          variant="bordered"
+        >
           {selectedLabel}
         </Button>
       </DropdownTrigger>
 
       <DropdownMenu
-        aria-label="Select state"
+        aria-label={title}
+        disabledKeys={isDisabled ? options.map((o) => o.value) : []}
         selectedKeys={[selectedState]}
         selectionMode="single"
         onAction={(key) => onSelect(String(key))}

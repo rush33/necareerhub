@@ -7,6 +7,7 @@ const CheckboxField = ({
   values,
   handleChange,
   options,
+  isDisabled,
 }: CheckboxFieldProps) => {
   return (
     <CheckboxGroup
@@ -14,6 +15,7 @@ const CheckboxField = ({
         label: "text-small font-bold text-default-600 mb-2",
       }}
       color="primary"
+      isDisabled={isDisabled}
       label={label}
       value={values}
       onChange={handleChange}

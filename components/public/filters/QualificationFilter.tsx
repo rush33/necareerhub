@@ -1,30 +1,32 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
-import { startTransition } from "react";
+import { useTransition } from "react";
 
 import { QUALIFICATIONS } from "@/lib/constants/qualifications";
-
-import CheckboxField from "../../heroui/CheckboxField";
+import DropdownField from "@/components/heroui/DropdownField";
 
 const QualificationFilter = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const [isPending, startTransition] = useTransition();
 
-  const selectedQualifications =
-    searchParams.get("qualification") &&
-    searchParams.get("qualification") !== "all"
-      ? [searchParams.get("qualification")!]
-      : [];
+  // 1. Get single string value (default to "all")
+  const selectedQual = searchParams.get("qualification") ?? "all";
 
-  const onChange = (values: string[]) => {
+  // 2. Find the correct label to display on the button
+  const selectedLabel =
+    QUALIFICATIONS.find((q) => q.value === selectedQual)?.label ??
+    "Minimum Qualification";
+
+  // 3. Update handler to accept a single string key
+  const onSelect = (key: string) => {
     const params = new URLSearchParams(searchParams.toString());
 
-    if (values.length === 0 || values[0] === "all") {
+    if (key === "all") {
       params.delete("qualification");
     } else {
-      // enforce single select
-      params.set("qualification", values[values.length - 1]);
+      params.set("qualification", key);
     }
 
     params.delete("page");
@@ -35,11 +37,13 @@ const QualificationFilter = () => {
   };
 
   return (
-    <CheckboxField
-      handleChange={onChange}
-      label="Minimum Qualification"
+    <DropdownField
+      isDisabled={isPending}
       options={QUALIFICATIONS}
-      values={selectedQualifications}
+      selectedLabel={selectedLabel}
+      selectedState={selectedQual}
+      title="Select qualification"
+      onSelect={onSelect}
     />
   );
 };
