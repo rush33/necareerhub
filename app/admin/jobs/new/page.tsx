@@ -1,16 +1,26 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "@heroui/button";
-import { Input } from "@heroui/input";
-import { Chip } from "@heroui/chip";
 
-import SearchableSelect from "@/components/heroui/SearchableSelect";
+import PageHeader from "@/components/admin/CreateJobForm/PageHeader";
+import JobDetailsSection from "@/components/admin/CreateJobForm/JobDetailsSection";
+import JobClassificationSection from "@/components/admin/CreateJobForm/JobClassificationSection";
+import ApplyUrlsSection from "@/components/admin/CreateJobForm/ApplyUrlsSection";
+import JobNotificationSection from "@/components/admin/CreateJobForm/JobNotificationSection";
+import FormFooter from "@/components/admin/CreateJobForm/FormFooter";
 import { JOB_TEMPLATE } from "@/lib/constants/jobTemplate";
-import TiptapEditor from "@/components/admin/TiptapEditor";
+import { JOB_CATEGORIES } from "@/lib/constants/jobCategories";
+import { QUALIFICATIONS } from "@/lib/constants/qualifications";
+import { STATE_OPTIONS } from "@/lib/constants/states";
+import { postTypeOptions } from "@/lib/constants/postType";
 
 export default function CreateJobPage() {
   const [content, setContent] = useState(JOB_TEMPLATE);
+  const [selectedState, setSelectedState] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("");
+  const [selectedQualification, setSelectedQualification] = useState("");
+  const [selectedPostType, setSelectedPostType] = useState("");
+  const [applyUrls, setApplyUrls] = useState([{ id: "1", label: "", url: "" }]);
 
   const departmentOptions = [
     { key: "ssc", label: "Staff Selection Commission" },
@@ -20,79 +30,35 @@ export default function CreateJobPage() {
   ];
 
   return (
-    <div className="space-y-10 pb-24">
-      <div className="flex items-start justify-between">
-        <div>
-          <Button size="sm" variant="light">
-            ← Back
-          </Button>
+    <div className="space-y-10">
+      <PageHeader />
 
-          <div className="flex items-center gap-x-2">
-            <h1 className="mt-2 text-3xl font-bold">Create Job</h1>
-            <Chip color="warning" size="sm" variant="flat">
-              Draft
-            </Chip>
-          </div>
-        </div>
-      </div>
+      <JobDetailsSection departmentOptions={departmentOptions} />
 
-      {/* Job Metadata */}
-      <div className="rounded-2xl border border-divider bg-background p-6 space-y-4">
-        <h2 className="text-xl font-semibold">Job Details</h2>
+      <JobClassificationSection
+        categoryOptions={JOB_CATEGORIES}
+        postTypeOptions={postTypeOptions}
+        qualificationOptions={QUALIFICATIONS}
+        selectedCategory={selectedCategory}
+        selectedPostType={selectedPostType}
+        selectedQualification={selectedQualification}
+        selectedState={selectedState}
+        stateOptions={STATE_OPTIONS}
+        onCategorySelect={setSelectedCategory}
+        onPostTypeSelect={setSelectedPostType}
+        onQualificationSelect={setSelectedQualification}
+        onStateSelect={setSelectedState}
+      />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <Input isRequired label="Job Title" />
-          <SearchableSelect
-            isRequired
-            helperLinkHref="/admin/departments/new"
-            helperLinkText="Add a new department"
-            helperText="Can’t find the department?"
-            label="Department"
-            options={departmentOptions}
-            placeholder="Search department"
-          />
-          <Input isRequired label="State" />
-          {/* <DropdownField
-            options={STATE_OPTIONS}
-            selectedLabel="Select State"
-            selectedState=""
-            onSelect={() => {}}
-          /> */}
-          <Input isRequired label="Post Type" />
-          <Input isRequired label="Application Fee" type="number" />
-          <Input isRequired label="Last Date" type="date" />
-          <Input isRequired label="Minimum Qualification" />
-          <Input label="Source Website" />
-        </div>
-      </div>
+      <ApplyUrlsSection entries={applyUrls} onEntriesChange={setApplyUrls} />
 
-      {/* Content Sections */}
-      <div className="rounded-2xl border border-divider bg-background p-6 space-y-4">
-        <div className="flex justify-between items-center">
-          <h2 className="text-xl font-semibold">Job Notification Details</h2>
-          <button
-            className="text-xs text-primary hover:underline"
-            onClick={() => setContent(JOB_TEMPLATE)}
-          >
-            Reset
-          </button>
-        </div>
+      <JobNotificationSection
+        content={content}
+        onContentChange={setContent}
+        onReset={() => setContent(JOB_TEMPLATE)}
+      />
 
-        <TiptapEditor
-          content={content}
-          placeholder="Start typing the job details..."
-          onChange={setContent}
-        />
-      </div>
-
-      {/* Sticky Footer */}
-      <div className="border-t border-divider bg-background">
-        <div className="mx-auto max-w-7xl px-6 py-4 flex justify-end gap-3">
-          <Button variant="light">Save Draft</Button>
-          <Button variant="bordered">Preview</Button>
-          <Button color="primary">Publish</Button>
-        </div>
-      </div>
+      <FormFooter />
     </div>
   );
 }
