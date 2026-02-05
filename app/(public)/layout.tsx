@@ -16,11 +16,7 @@ export default function PublicLayout({
       </main>
 
       <footer className="flex items-center justify-center py-3">
-        <Link
-          isExternal
-          href="https://heroui.com"
-          className="flex items-center gap-1"
-        >
+        <Link isExternal className="flex items-center gap-1" href="#">
           <span className="text-default-600">Developed and maintained by</span>
           <span className="text-primary">Rushad Ahmed</span>
         </Link>
