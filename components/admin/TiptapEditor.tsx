@@ -2,6 +2,7 @@
 
 import { useEditor, EditorContent } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
+import Underline from "@tiptap/extension-underline";
 import TableRow from "@tiptap/extension-table-row";
 import TableCell from "@tiptap/extension-table-cell";
 import TableHeader from "@tiptap/extension-table-header";
@@ -13,6 +14,7 @@ import { Table } from "@tiptap/extension-table";
 const Icons = {
   Bold: () => <span className="font-bold text-lg">B</span>,
   Italic: () => <span className="italic text-lg serif">I</span>,
+  Underline: () => <span className="underline text-lg">U</span>,
   List: () => <span>• List</span>,
   Table: () => <span>Table</span>,
   Merge: () => <span className="text-xs">Merge</span>,
@@ -40,6 +42,13 @@ const Toolbar = ({ editor }: { editor: any }) => {
           onPress={() => editor.chain().focus().toggleItalic().run()}
         >
           <Icons.Italic />
+        </Button>
+        <Button
+          isIconOnly
+          color={editor.isActive("underline") ? "primary" : "default"}
+          onPress={() => editor.chain().focus().toggleUnderline().run()}
+        >
+          <Icons.Underline />
         </Button>
       </ButtonGroup>
 
@@ -132,6 +141,7 @@ export default function TiptapEditor({ content, onChange }: TiptapEditorProps) {
           class: "w-full border-collapse border border-divider my-4",
         },
       }),
+      Underline,
       TableRow,
       TableHeader.configure({
         HTMLAttributes: {
