@@ -1,9 +1,49 @@
 import "@/styles/globals.css";
 import clsx from "clsx";
+import { Metadata } from "next";
 
 import { fontSans } from "@/config/fonts";
+import { siteConfig } from "@/config/site";
 
 import { Providers } from "./providers";
+
+export const metadata: Metadata = {
+  title: {
+    default: siteConfig.name,
+    template: `%s | ${siteConfig.name}`,
+  },
+  description: siteConfig.description,
+  keywords: [
+    "Government Jobs",
+    "Assam Jobs",
+    "Government Jobs meghalaya",
+    "Government Jobs arunachal",
+    "Government Jobs nagaland",
+    "Government Jobs manipur",
+    "Government Jobs tripura",
+    "Government Jobs sikkim",
+    "Government Jobs mizoram",
+    "NE Career Hub",
+  ],
+  authors: [
+    {
+      name: "NE Career Hub",
+      url: siteConfig.url,
+    },
+  ],
+  creator: "NE Career Hub",
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: siteConfig.url,
+    title: siteConfig.name,
+    description: siteConfig.description,
+    siteName: siteConfig.name,
+  },
+  icons: {
+    icon: "/favicon.ico",
+  },
+};
 
 export default function RootLayout({
   children,
