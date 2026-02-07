@@ -1,6 +1,10 @@
 import Sidebar from "@/components/admin/Sidebar";
 import Topbar from "@/components/admin/Topbar";
 
+export const metadata = {
+  title: "Admin",
+};
+
 export default function AdminLayout({
   children,
 }: {
