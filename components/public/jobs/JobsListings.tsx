@@ -17,9 +17,7 @@ const JobsListings = ({ jobs }: JobListingProps) => {
           ))
         ) : (
           <div className="text-center py-8">
-            <p className="text-default-500">
-              No jobs match your selected filters.
-            </p>
+            <p className="text-default-500">No jobs found.</p>
           </div>
         )}
       </div>
