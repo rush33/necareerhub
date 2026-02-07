@@ -20,7 +20,7 @@ const JobCard = ({
       <div className="hidden md:flex items-center justify-between border border-default-200 rounded-xl my-2 p-4 sm:p-5 pb-1 bg-content1 hover:bg-content2 cursor-pointer transition-colors">
         <div className="flex items-start justify-between gap-4">
           <Avatar
-            alt="Airports Authority of India"
+            alt={departmentName}
             className="shrink-0 w-14 h-14 sm:w-20 sm:h-20 "
             classNames={{
               base: "bg-white",

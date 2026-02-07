@@ -41,7 +41,7 @@ export default function JobHeader({
         </div>
 
         <Avatar
-          alt="AAI"
+          alt={departmentName}
           className="w-16 h-16"
           classNames={{
             base: "bg-content2",
