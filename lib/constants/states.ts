@@ -1,4 +1,6 @@
-export const STATE_OPTIONS = [
+import { LabelValueOptions } from "@/types/inputfields";
+
+export const STATE_OPTIONS: LabelValueOptions = [
   { label: "All India", value: "all" },
   { label: "Assam", value: "assam" },
   { label: "Arunachal Pradesh", value: "arunachal" },

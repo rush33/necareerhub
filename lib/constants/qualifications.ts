@@ -1,4 +1,6 @@
-export const QUALIFICATIONS = [
+import { LabelValueOptions } from "@/types/inputfields";
+
+export const QUALIFICATIONS: LabelValueOptions = [
   { label: "Any", value: "all" },
   { label: "8th Pass", value: "8th_pass" },
   { label: "10th Pass", value: "10th_pass" },

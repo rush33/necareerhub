@@ -5,7 +5,7 @@ import { Avatar } from "@heroui/avatar";
 import { ArrowRightIcon } from "@heroicons/react/24/outline";
 
 import { JobCardProps } from "@/types/job";
-import { formatDate } from "@/utils/formatDate";
+import { formatDate } from "@/utils/helpers";
 
 const JobCard = ({
   id,

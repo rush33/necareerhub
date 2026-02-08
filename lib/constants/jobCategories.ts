@@ -1,4 +1,6 @@
-export const JOB_CATEGORIES = [
+import { LabelValueOptions } from "@/types/inputfields";
+
+export const JOB_CATEGORIES: LabelValueOptions = [
   { label: "UPSC/SSC", value: "upsc_ssc" },
   // { label: "Central Govt", value: "central" },
   // { label: "State Govt", value: "state" },

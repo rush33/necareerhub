@@ -2,7 +2,7 @@ import { Avatar } from "@heroui/avatar";
 import { Chip } from "@heroui/chip";
 
 import { JobHeaderProps } from "@/types/job";
-import { formatDate, timeAgo } from "@/utils/formatDate";
+import { formatDate, timeAgo } from "@/utils/helpers";
 
 export default function JobHeader({
   title,

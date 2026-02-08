@@ -32,3 +32,15 @@ export function timeAgo(dateString: string): string {
 
   return "Just now";
 }
+
+export const normalizeUrl = (value: unknown) => {
+  if (typeof value !== "string") return value;
+  if (!value) return value;
+
+  // already has protocol
+  if (/^https?:\/\//i.test(value)) {
+    return value;
+  }
+
+  return `https://${value}`;
+};

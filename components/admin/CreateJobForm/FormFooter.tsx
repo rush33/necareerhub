@@ -6,7 +6,9 @@ export default function FormFooter() {
       <div className="mx-auto max-w-7xl px-6 py-4 flex justify-end gap-3">
         <Button variant="light">Save Draft</Button>
         <Button variant="bordered">Preview</Button>
-        <Button color="primary">Publish</Button>
+        <Button color="primary" type="submit">
+          Publish
+        </Button>
       </div>
     </div>
   );

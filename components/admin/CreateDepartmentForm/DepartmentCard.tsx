@@ -4,9 +4,10 @@ import React from "react";
 
 import { DepartmentCardProps } from "@/types/department";
 
-const DepartmentCard = ({ name, image_url }: DepartmentCardProps) => {
+const DepartmentCard = ({ id, name, image_url }: DepartmentCardProps) => {
   return (
     <Link
+      key={id}
       className="group relative rounded-2xl border border-divider bg-background p-6 transition hover:border-primary"
       href="#"
     >

@@ -1,43 +1,23 @@
+"use client";
 import { Tooltip } from "@heroui/tooltip";
+import { useState } from "react";
 
 import DropdownField from "@/components/heroui/DropdownField";
+import { STATE_OPTIONS } from "@/lib/constants/states";
+import { QUALIFICATIONS } from "@/lib/constants/qualifications";
+import { JOB_CATEGORIES } from "@/lib/constants/jobCategories";
+import { POST_TYPE } from "@/lib/constants/postType";
+import { LabelValueOptions } from "@/types/inputfields";
 
-interface ClassificationOption {
-  label: string;
-  value: string;
-}
+export default function JobClassificationSection() {
+  const [selectedState, setSelectedState] = useState<string>("");
+  const [selectedCategory, setSelectedCategory] = useState<string>("");
+  const [selectedPost, setSelectedPost] = useState<string>("");
+  const [selectedQualification, setSelectedQualification] =
+    useState<string>("");
 
-interface JobClassificationSectionProps {
-  stateOptions: ClassificationOption[];
-  selectedState: string;
-  onStateSelect: (value: string) => void;
-  categoryOptions: ClassificationOption[];
-  selectedCategory: string;
-  onCategorySelect: (value: string) => void;
-  postTypeOptions: ClassificationOption[];
-  selectedPostType: string;
-  onPostTypeSelect: (value: string) => void;
-  qualificationOptions: ClassificationOption[];
-  selectedQualification: string;
-  onQualificationSelect: (value: string) => void;
-}
-
-export default function JobClassificationSection({
-  stateOptions,
-  selectedState,
-  onStateSelect,
-  categoryOptions,
-  selectedCategory,
-  onCategorySelect,
-  postTypeOptions,
-  selectedPostType,
-  onPostTypeSelect,
-  qualificationOptions,
-  selectedQualification,
-  onQualificationSelect,
-}: JobClassificationSectionProps) {
   const getSelectedLabel = (
-    options: ClassificationOption[],
+    options: LabelValueOptions,
     selectedValue: string,
     placeholder: string,
   ) => {
@@ -47,71 +27,67 @@ export default function JobClassificationSection({
   };
 
   return (
-    <div className="rounded-2xl border border-divider bg-background p-6 space-y-4">
+    <div className="rounded-2xl border border-divider bg-background p-6 space-y-4 mb-6">
       <h2 className="text-xl font-semibold">Job Classification</h2>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="flex flex-col gap-y-2">
-          <label
-            className="text-sm font-medium text-foreground"
-            htmlFor="state-select"
-          >
-            State *
-          </label>
+          <span className="text-sm font-medium text-foreground">State *</span>
           <DropdownField
             isDisabled={false}
-            options={stateOptions}
+            options={STATE_OPTIONS}
             selectedLabel={getSelectedLabel(
-              stateOptions,
+              STATE_OPTIONS,
               selectedState,
               "Select State",
             )}
             selectedState={selectedState}
             title="State"
-            onSelect={onStateSelect}
+            onSelectionChange={setSelectedState}
           />
+          <input name="state" type="hidden" value={selectedState ?? ""} />
         </div>
 
         <div className="flex flex-col gap-y-2">
-          <label
-            className="text-sm font-medium text-foreground"
-            htmlFor="category-select"
-          >
+          <span className="text-sm font-medium text-foreground">
             Sub-category *
-          </label>
+          </span>
           <DropdownField
             isDisabled={false}
-            options={categoryOptions}
+            options={JOB_CATEGORIES}
             selectedLabel={getSelectedLabel(
-              categoryOptions,
+              JOB_CATEGORIES,
               selectedCategory,
               "Select Sub-category",
             )}
             selectedState={selectedCategory}
             title="Sub-category"
-            onSelect={onCategorySelect}
+            onSelectionChange={setSelectedCategory}
+          />
+          <input
+            name="sub_category"
+            type="hidden"
+            value={selectedCategory ?? ""}
           />
         </div>
 
         <div className="flex flex-col gap-y-2">
-          <label
-            className="text-sm font-medium text-foreground"
-            htmlFor="post-type-select"
-          >
+          <span className="text-sm font-medium text-foreground">
             Post Type *
-          </label>
+          </span>
           <DropdownField
             isDisabled={false}
-            options={postTypeOptions}
+            options={POST_TYPE}
             selectedLabel={getSelectedLabel(
-              postTypeOptions,
-              selectedPostType,
+              POST_TYPE,
+              selectedPost,
               "Select Post Type",
             )}
-            selectedState={selectedPostType}
+            selectedState={selectedPost}
             title="Post Type"
-            onSelect={onPostTypeSelect}
+            onSelectionChange={setSelectedPost}
           />
+          <input name="category" type="hidden" value={selectedPost ?? ""} />
         </div>
 
         <Tooltip
@@ -119,23 +95,25 @@ export default function JobClassificationSection({
           content="Mention Post Name when there are multiple apply links, skip if only one"
         >
           <div className="flex flex-col gap-y-2">
-            <label
-              className="text-sm font-medium text-foreground"
-              htmlFor="qualification-select"
-            >
+            <span className="text-sm font-medium text-foreground">
               Minimum Qualification *
-            </label>
+            </span>
             <DropdownField
               isDisabled={false}
-              options={qualificationOptions}
+              options={QUALIFICATIONS}
               selectedLabel={getSelectedLabel(
-                qualificationOptions,
+                QUALIFICATIONS,
                 selectedQualification,
                 "Select Qualification",
               )}
               selectedState={selectedQualification}
               title="Minimum Qualification"
-              onSelect={onQualificationSelect}
+              onSelectionChange={setSelectedQualification}
+            />
+            <input
+              name="min_qualification"
+              type="hidden"
+              value={selectedQualification ?? ""}
             />
           </div>
         </Tooltip>

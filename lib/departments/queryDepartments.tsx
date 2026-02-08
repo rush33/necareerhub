@@ -7,6 +7,7 @@ export async function queryDepartments(supabase: SupabaseClient<Database>) {
     .from("departments")
     .select(
       `
+      id,
       name,
       image_url
     `,

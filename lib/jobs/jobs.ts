@@ -43,6 +43,7 @@ export async function fetchJobById({
       sub_category,
       min_qualification,
       state,
+      application_fee,
       departments (
         name,
         image_url

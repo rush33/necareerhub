@@ -1,4 +1,4 @@
-export type keyValueOptions = {
+export type LabelValueOptions = {
   label: string;
   value: string;
 }[];
@@ -7,15 +7,15 @@ export type DropdownFieldTypes = {
   title: string;
   selectedLabel: string;
   selectedState: string;
-  options: keyValueOptions;
-  onSelect: (key: string) => void;
+  options: LabelValueOptions;
+  onSelectionChange: (key: string) => void;
   isDisabled: boolean;
 };
 
 export type CheckboxFieldProps = {
   label: string;
   handleChange: (values: string[]) => void;
-  options: keyValueOptions;
+  options: LabelValueOptions;
   values: string[];
   isDisabled: boolean;
 };
@@ -33,6 +33,8 @@ export type SearchableSelectProps = {
   helperLinkText?: string;
   helperLinkHref?: string;
   isRequired?: boolean;
+  selectedKey: string | null;
+  onSelectionChange: (key: string | null) => void;
 };
 
 export type JobSectionType = {

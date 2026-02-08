@@ -13,7 +13,7 @@ const DropdownField = ({
   selectedLabel,
   selectedState,
   options,
-  onSelect,
+  onSelectionChange,
   isDisabled,
 }: DropdownFieldTypes) => {
   return (
@@ -33,7 +33,7 @@ const DropdownField = ({
         disabledKeys={isDisabled ? options.map((o) => o.value) : []}
         selectedKeys={[selectedState]}
         selectionMode="single"
-        onAction={(key) => onSelect(String(key))}
+        onAction={(key) => onSelectionChange(String(key))}
       >
         {options.map((state) => (
           <DropdownItem key={state.value}>{state.label}</DropdownItem>

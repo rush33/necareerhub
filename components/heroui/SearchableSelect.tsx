@@ -13,6 +13,8 @@ export default function SearchableSelect({
   helperLinkText,
   helperLinkHref,
   isRequired,
+  selectedKey,
+  onSelectionChange,
 }: SearchableSelectProps) {
   return (
     <div className="space-y-1">
@@ -20,7 +22,16 @@ export default function SearchableSelect({
         isRequired={isRequired}
         label={label}
         placeholder={placeholder}
+        selectedKey={selectedKey ?? null}
         variant="flat"
+        onClear={() => {
+          onSelectionChange(null);
+        }}
+        onSelectionChange={(key) => {
+          if (key) {
+            onSelectionChange(String(key));
+          }
+        }}
       >
         {options.map((option) => (
           <AutocompleteItem key={option.key}>{option.label}</AutocompleteItem>
