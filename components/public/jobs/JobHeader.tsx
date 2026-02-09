@@ -2,7 +2,8 @@ import { Avatar } from "@heroui/avatar";
 import { Chip } from "@heroui/chip";
 
 import { JobHeaderProps } from "@/types/job";
-import { formatDate, timeAgo } from "@/utils/helpers";
+import { formatDate, getLabelFromValue, timeAgo } from "@/utils/helpers";
+import { POST_TYPE } from "@/lib/constants/postType";
 
 export default function JobHeader({
   title,
@@ -23,7 +24,7 @@ export default function JobHeader({
           <div className="flex flex-wrap items-center gap-2 mt-3">
             <p className="text-default-600 mt-1">{departmentName}</p>
             <Chip size="sm" variant="flat">
-              {category}
+              {getLabelFromValue(POST_TYPE, category)}
             </Chip>
           </div>
 

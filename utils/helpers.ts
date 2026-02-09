@@ -1,3 +1,5 @@
+import { LabelValueOptions } from "@/types/inputfields";
+
 export function formatDate(dateString: string): string {
   const formatted = new Date(dateString).toLocaleDateString("en-GB", {
     day: "2-digit",
@@ -44,3 +46,6 @@ export const normalizeUrl = (value: unknown) => {
 
   return `https://${value}`;
 };
+
+export const getLabelFromValue = (options: LabelValueOptions, value?: string) =>
+  options.find((o) => o.value === value)?.label ?? value;

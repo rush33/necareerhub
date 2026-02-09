@@ -5,7 +5,8 @@ import { Avatar } from "@heroui/avatar";
 import { ArrowRightIcon } from "@heroicons/react/24/outline";
 
 import { JobCardProps } from "@/types/job";
-import { formatDate } from "@/utils/helpers";
+import { formatDate, getLabelFromValue } from "@/utils/helpers";
+import { POST_TYPE } from "@/lib/constants/postType";
 
 const JobCard = ({
   id,
@@ -37,7 +38,7 @@ const JobCard = ({
                 Posted by: {departmentName}
               </p>
               <Chip size="sm" variant="flat">
-                {category}
+                {getLabelFromValue(POST_TYPE, category)}
               </Chip>
             </div>
 
@@ -71,16 +72,18 @@ const JobCard = ({
           />
           <div className="flex-1 min-w-0">
             <h3 className="text-base font-semibold text-foreground">{title}</h3>
-            <p className="text-xs text-default-600 mt-1">{departmentName}</p>
+            {/* <p className="text-xs text-default-600 mt-1">
+              Posted by: {departmentName}
+            </p> */}
           </div>
         </div>
         <div className="flex items-center justify-between gap-2 mt-3">
           <Chip size="sm" variant="flat">
-            {category}
+            {getLabelFromValue(POST_TYPE, category)}
           </Chip>
-          <Chip color="danger" size="sm" variant="bordered">
+          <span className="text-xs text-danger-600 font-medium">
             Last Date: {formatDate(lastDate)}
-          </Chip>
+          </span>
         </div>
         <Button
           className="mt-1 font-medium text-default-600"
