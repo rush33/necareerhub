@@ -29,6 +29,7 @@ export async function createJobPosting(formData: FormData) {
   };
 
   const parsed = JobPostingSchema.safeParse(rawData);
+
   console.log("final job", parsed);
 
   console.log("final job", parsed.data);
@@ -73,5 +74,6 @@ export async function createJobPosting(formData: FormData) {
 
   // if (error) throw error;
   console.log("✅ Job created:", job.title);
+
   return { success: true };
 }

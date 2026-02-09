@@ -35,6 +35,7 @@ export default async function DepartmentsPage() {
             {departments.map((dept, index) => (
               <DepartmentCard
                 key={index}
+                id={dept.id}
                 image_url={dept.image_url}
                 name={dept.name}
               />
