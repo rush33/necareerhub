@@ -2,7 +2,7 @@
 "use server";
 
 import { JobPostingSchema } from "@/lib/jobs/schemas";
-import { supabaseAdmin } from "@/utils/supabase/admin";
+import { supabaseAdmin } from "@/lib/supabase/admin";
 
 export async function createJobPosting(formData: FormData) {
   console.log("entered server action");
