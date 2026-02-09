@@ -44,7 +44,6 @@ export async function queryJobs(
       .filter(Boolean);
 
     query = query.in("sub_category", categories);
-    console.log(query);
   }
 
   if (params.qualification) {
