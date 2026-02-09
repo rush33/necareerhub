@@ -39,7 +39,7 @@ export default function StateFilter() {
       selectedLabel={selectedLabel}
       selectedState={selectedState}
       title="Select state"
-      onSelect={onSelect}
+      onSelectionChange={onSelect}
     />
   );
 }

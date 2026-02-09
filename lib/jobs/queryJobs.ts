@@ -38,14 +38,7 @@ export async function queryJobs(
   }
 
   if (params.category) {
-    const categories = Array.isArray(params.category)
-      ? params.category
-      : params.category.split(",");
-
-    query = query.overlaps(
-      "sub_category",
-      categories.map((c) => c.toLowerCase()),
-    );
+    query = query.eq("sub_category", params.category.toLowerCase());
   }
 
   if (params.qualification) {

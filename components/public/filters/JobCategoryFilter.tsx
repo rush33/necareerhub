@@ -3,8 +3,8 @@ import { useSearchParams, useRouter } from "next/navigation";
 import { useTransition } from "react";
 
 import { JOB_CATEGORIES } from "@/lib/constants/jobCategories";
+import CheckboxField from "@/components/heroui/CheckboxField";
 
-import CheckboxField from "../../heroui/CheckboxField";
 
 const JobCategoryFilter = () => {
   const router = useRouter();

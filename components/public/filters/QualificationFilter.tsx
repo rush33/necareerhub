@@ -43,7 +43,7 @@ const QualificationFilter = () => {
       selectedLabel={selectedLabel}
       selectedState={selectedQual}
       title="Select qualification"
-      onSelect={onSelect}
+      onSelectionChange={onSelect}
     />
   );
 };
