@@ -38,7 +38,13 @@ export async function queryJobs(
   }
 
   if (params.category) {
-    query = query.eq("sub_category", params.category.toLowerCase());
+    const categories = params.category
+      .split(",")
+      .map((c) => c.trim().toLowerCase())
+      .filter(Boolean);
+
+    query = query.in("sub_category", categories);
+    console.log(query);
   }
 
   if (params.qualification) {
