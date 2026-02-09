@@ -43,6 +43,7 @@ export async function fetchJobById({
       sub_category,
       min_qualification,
       state,
+      application_fee,
       departments (
         name,
         image_url
@@ -53,7 +54,7 @@ export async function fetchJobById({
     .single();
 
   if (error) {
-    console.error("Error fetching job:", error);
+    console.log("Error fetching job:", error.message);
 
     return null;
   }

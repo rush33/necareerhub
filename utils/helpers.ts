@@ -1,0 +1,51 @@
+import { LabelValueOptions } from "@/types/inputfields";
+
+export function formatDate(dateString: string): string {
+  const formatted = new Date(dateString).toLocaleDateString("en-GB", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  });
+
+  return formatted.replace(/(\d{2} \w{3}) (\d{4})/, "$1, $2");
+}
+
+export function timeAgo(dateString: string): string {
+  const now = new Date();
+  const past = new Date(dateString);
+
+  const diffInMs = now.getTime() - past.getTime();
+  const diffInSeconds = Math.floor(diffInMs / 1000);
+  const diffInMinutes = Math.floor(diffInSeconds / 60);
+  const diffInHours = Math.floor(diffInMinutes / 60);
+  const diffInDays = Math.floor(diffInHours / 24);
+
+  if (diffInDays > 0) {
+    return `${diffInDays} day${diffInDays > 1 ? "s" : ""} ago`;
+  }
+
+  if (diffInHours > 0) {
+    return `${diffInHours} hour${diffInHours > 1 ? "s" : ""} ago`;
+  }
+
+  if (diffInMinutes > 0) {
+    return `${diffInMinutes} minute${diffInMinutes > 1 ? "s" : ""} ago`;
+  }
+
+  return "Just now";
+}
+
+export const normalizeUrl = (value: unknown) => {
+  if (typeof value !== "string") return value;
+  if (!value) return value;
+
+  // already has protocol
+  if (/^https?:\/\//i.test(value)) {
+    return value;
+  }
+
+  return `https://${value}`;
+};
+
+export const getLabelFromValue = (options: LabelValueOptions, value?: string) =>
+  options.find((o) => o.value === value)?.label ?? value;

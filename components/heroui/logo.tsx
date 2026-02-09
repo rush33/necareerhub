@@ -8,7 +8,7 @@ const Logo = () => {
     <NextLink className="flex items-center gap-1" href="/">
       <Image
         priority
-        alt="NE Careers"
+        alt="NE Career Hub logo"
         className="block dark:hidden"
         height={30}
         src="/logo-light.png"
@@ -16,13 +16,13 @@ const Logo = () => {
       />
       <Image
         priority
-        alt="NE Careers"
+        alt="NE Career Hub logo"
         className="hidden dark:block"
         height={30}
         src="/logo-dark.png"
         width={30}
       />
-      <p className="font-bold text-inherit">NE CareerX</p>
+      <p className="font-bold text-inherit">NE Career Hub</p>
     </NextLink>
   );
 };
