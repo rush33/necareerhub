@@ -25,7 +25,7 @@ const JobsListings = ({ jobs }: JobListingProps) => {
       {jobs.length > 0 && (
         <div className="flex justify-center mt-8">
           <Button color="primary" variant="solid">
-            View All Jobs
+            View More Jobs
           </Button>
         </div>
       )}
