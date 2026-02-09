@@ -9,9 +9,9 @@ import {
 } from "@heroicons/react/24/outline";
 
 import JobHeader from "@/components/public/jobs/JobHeader";
-import JobSection from "@/components/public/jobs/JobSection";
-import { jobPoints } from "@/components/heroui/primitives";
 import { JobDetailsProps } from "@/types/job";
+
+import JobDescription from "./JobDescription";
 
 const JobDetails = ({ job }: JobDetailsProps) => {
   return (
@@ -40,37 +40,7 @@ const JobDetails = ({ job }: JobDetailsProps) => {
             title={job.title}
           />
 
-          <JobSection>
-            {job.description}
-            <h3 className={jobPoints()}>No of posts</h3>
-            379 posts 20 to 27 Years as on 01 Oct 2026 (Candidates born between
-            01 Oct 1999 and 30 Sep 2006, both days inclusive).
-            <h3 className={jobPoints()}>Age Limit</h3>
-            <p>
-              20 to 27 Years as on 01 Oct 2026 (Candidates born between 01 Oct
-              1999 and 30 Sep 2006, both days inclusive).
-            </p>
-            <h3 className={jobPoints()}>Eligibility Criteria</h3>
-            <ul className="list-disc pl-5 space-y-1">
-              <li>Bachelor’s Degree in Civil Engineering</li>
-              <li>Age Limit: Maximum 30 years</li>
-              <li>Indian National</li>
-            </ul>
-            <h3 className={jobPoints()}>Selection Process</h3>
-            <ul className="list-disc pl-5 space-y-1">
-              <li>Written Examination</li>
-              <li>Document Verification</li>
-            </ul>
-            <h3 className={jobPoints()}>Salary & Benefits</h3>
-            <p className="font-medium">
-              Pay Scale: ₹35,400 – ₹1,12,400 (Level 6)
-            </p>
-            <ul className="list-disc pl-5 space-y-1 mt-2">
-              <li>DA, HRA</li>
-              <li>Medical Benefits</li>
-              <li>Pension Scheme</li>
-            </ul>
-          </JobSection>
+          <JobDescription content={job.description} />
         </div>
 
         {/* ACTION SIDEBAR */}
@@ -84,11 +54,11 @@ const JobDetails = ({ job }: JobDetailsProps) => {
               <Button
                 as={Link}
                 endContent={<ArrowTopRightOnSquareIcon className="h-4 w-4" />}
-                href={job.advertisementUrl}
+                href={job.advertisementUrl[0]?.url}
                 target="_blank"
                 variant="bordered"
               >
-                View Advertisement
+                {job.advertisementUrl[0]?.label ?? "View Advertisement"}
               </Button>
               <Button
                 as={Link}
@@ -123,11 +93,11 @@ const JobDetails = ({ job }: JobDetailsProps) => {
                 as={Link}
                 className="flex-1"
                 endContent={<ArrowTopRightOnSquareIcon className="h-3 w-3" />}
-                href={job.advertisementUrl}
+                href={job.advertisementUrl[0]?.url}
                 target="_blank"
                 variant="bordered"
               >
-                View Advertisement
+                {job.advertisementUrl[0]?.label ?? "View Advertisement"}
               </Button>
 
               <Button

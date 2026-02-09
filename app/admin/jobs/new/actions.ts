@@ -44,6 +44,7 @@ export async function createJobPosting(formData: FormData) {
 
   // DB insert here
   const job = parsed.data;
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { error } = await supabaseAdmin.from("jobs").insert({
     title: job.title,
     department_id: job.department_id,

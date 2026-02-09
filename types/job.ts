@@ -18,10 +18,14 @@ export interface JobListingProps {
   jobs: JobCardProps[];
 }
 
+export interface Advertisements {
+  label: string;
+  url: string;
+}
 export interface JobDetails {
   id: string;
   title: string;
-  advertisementUrl: string;
+  advertisementUrl: Advertisements[];
   category: string;
   overview: string;
   description: string;
