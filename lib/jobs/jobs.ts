@@ -1,4 +1,4 @@
-import { createServerSupabaseClient } from "@/utils/supabase/server";
+import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { FetchJobWithIdParams, JobDetails, JobSearchParams } from "@/types/job";
 
 import { queryJobs } from "./queryJobs";

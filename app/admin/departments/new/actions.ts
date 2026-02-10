@@ -4,7 +4,7 @@ import slugify from "slugify";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
-import { supabaseAdmin } from "@/utils/supabase/admin";
+import { supabaseAdmin } from "@/lib/supabase/admin";
 
 export async function createDepartment(formData: FormData) {
   const name = formData.get("name") as string;

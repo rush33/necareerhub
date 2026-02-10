@@ -25,3 +25,5 @@ export const JOB_CATEGORIES: LabelValueOptions = [
   { label: "Clerical & Support Staff", value: "clerical" },
   { label: "Non Technical", value: "non_technical" },
 ];
+
+export const ALLOWED_CATEGORY_VALUES = JOB_CATEGORIES.map((c) => c.value);
