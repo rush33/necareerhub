@@ -10,14 +10,22 @@ import {
 import { Button } from "@heroui/button";
 import { Link } from "@heroui/link";
 import { link as linkStyles } from "@heroui/theme";
-import { UserCircleIcon } from "@heroicons/react/24/outline";
 import NextLink from "next/link";
 import clsx from "clsx";
+import { redirect } from "next/navigation";
 
 import { siteConfig } from "@/config/site";
 import { ThemeSwitch } from "@/components/heroui/theme-switch";
 import Logo from "@/components/heroui/logo";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
+
+export async function logout() {
+  "use server";
+  const supabase = await createServerSupabaseClient();
+
+  await supabase.auth.signOut();
+  redirect("/");
+}
 
 export const Navbar = async () => {
   const supabase = await createServerSupabaseClient();
@@ -29,10 +37,12 @@ export const Navbar = async () => {
 
   return (
     <HeroUINavbar maxWidth="xl" position="sticky">
+      {/* LEFT - Brand & Desktop Nav */}
       <NavbarContent className="basis-1/5 sm:basis-full" justify="start">
         <NavbarBrand as="li" className="gap-3 max-w-fit">
           <Logo />
         </NavbarBrand>
+
         <ul className="hidden lg:flex gap-4 justify-start ml-2">
           {siteConfig.navItems.map((item) => (
             <NavbarItem key={item.href}>
@@ -41,7 +51,6 @@ export const Navbar = async () => {
                   linkStyles({ color: "foreground" }),
                   "data-[active=true]:text-primary data-[active=true]:font-medium",
                 )}
-                color="foreground"
                 href={item.href}
               >
                 {item.label}
@@ -51,6 +60,7 @@ export const Navbar = async () => {
         </ul>
       </NavbarContent>
 
+      {/* RIGHT - Desktop Actions */}
       <NavbarContent
         className="hidden sm:flex basis-1/5 sm:basis-full"
         justify="end"
@@ -58,57 +68,92 @@ export const Navbar = async () => {
         <NavbarItem className="hidden sm:flex gap-2">
           <ThemeSwitch />
         </NavbarItem>
-        {/* <NavbarItem className="hidden lg:flex">{searchInput}</NavbarItem> */}
+
         <NavbarItem className="hidden md:flex">
           {isAuthenticated ? (
-            <Button
-              as={NextLink}
-              className="text-sm font-normal"
-              href="/profile"
-              startContent={<UserCircleIcon className="h-5 w-5" />}
-              variant="flat"
-            >
-              Profile
-            </Button>
+            <form action={logout}>
+              <Button
+                className="w-full text-left"
+                color="danger"
+                type="submit"
+                variant="flat"
+              >
+                Log Out
+              </Button>
+            </form>
           ) : (
             <Button
               as={NextLink}
               className="text-sm font-medium"
-              color="secondary"
+              color="success"
               href="/login"
               variant="shadow"
             >
-              Sign up for job alerts!
+              Sign up 🔔
             </Button>
           )}
         </NavbarItem>
       </NavbarContent>
 
+      {/* MOBILE - Top Bar Actions */}
       <NavbarContent className="sm:hidden basis-1 pl-4" justify="end">
-        <ThemeSwitch />
+        {/* If NOT authenticated, show Sign Up button here */}
+        {!isAuthenticated && (
+          <Button
+            as={NextLink}
+            className="text-sm font-medium"
+            color="success"
+            href="/login"
+            size="sm"
+            variant="shadow"
+          >
+            Sign up
+          </Button>
+        )}
         <NavbarMenuToggle />
       </NavbarContent>
 
+      {/* MOBILE - Hamburger Menu Content */}
       <NavbarMenu>
-        {/* {searchInput} */}
         <div className="mx-4 mt-2 flex flex-col gap-2">
-          {siteConfig.navMenuItems.map((item, index) => (
-            <NavbarMenuItem key={`${item}-${index}`}>
+          {/* 1. Theme Switch */}
+          <NavbarMenuItem>
+            <div className="flex items-center justify-between w-full">
+              <span className="text-lg text-default-500">Theme</span>
+              <ThemeSwitch />
+            </div>
+          </NavbarMenuItem>
+
+          {/* 2. Standard Nav Links */}
+          {siteConfig.navMenuItems.map((item) => (
+            <NavbarMenuItem key={item.href}>
               <Link
-                color={
-                  index === 0
-                    ? "primary"
-                    : index === siteConfig.navMenuItems.length - 1
-                      ? "danger"
-                      : "foreground"
-                }
-                href="#"
+                as={NextLink}
+                color={"foreground"}
+                href={item.href}
                 size="lg"
               >
                 {item.label}
               </Link>
             </NavbarMenuItem>
           ))}
+
+          {/* 3. Logout - Only visible when Authenticated */}
+          {isAuthenticated && (
+            <NavbarMenuItem>
+              <form action={logout} className="w-full">
+                <Button
+                  className={clsx(
+                    linkStyles({ color: "danger", size: "lg" }),
+                    "w-full text-left",
+                  )}
+                  type="submit"
+                >
+                  Logout
+                </Button>
+              </form>
+            </NavbarMenuItem>
+          )}
         </div>
       </NavbarMenu>
     </HeroUINavbar>
