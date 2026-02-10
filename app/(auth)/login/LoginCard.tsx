@@ -26,7 +26,7 @@ export default function LoginCard() {
     const { error } = await supabase.auth.signInWithOtp({
       email,
       options: {
-        emailRedirectTo: `${location.origin}/auth/callback`,
+        emailRedirectTo: `${location.origin}/confirm`,
       },
     });
 
@@ -42,7 +42,11 @@ export default function LoginCard() {
     const { error } = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {
-        redirectTo: `${location.origin}/auth/callback`,
+        redirectTo: `${location.origin}/confirm`,
+        queryParams: {
+          // Forces the account picker to show every time (optional but helpful for testing)
+          prompt: "select_account",
+        },
       },
     });
 
@@ -58,11 +62,11 @@ export default function LoginCard() {
     >
       <CardBody className="gap-4 p-6 sm:p-8">
         <div>
-          <h2 className="text-xl font-semibold text-white sm:text-2xl">
+          <h2 className="hidden md:block text-xl font-semibold text-white sm:text-2xl">
             Welcome to NE Career Hub
           </h2>
           <p className="mt-1 text-sm text-white/60">
-            Continue with Google or email link
+            Sign in with Google or email link
           </p>
         </div>
 
