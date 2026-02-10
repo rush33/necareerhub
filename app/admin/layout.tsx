@@ -28,7 +28,7 @@ export default async function AdminLayout({
     .single();
 
   if (!profile || profile.role !== "admin") {
-    redirect("/jobs");
+    redirect("/");
   }
 
   return (
