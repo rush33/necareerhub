@@ -17,8 +17,16 @@ import clsx from "clsx";
 import { siteConfig } from "@/config/site";
 import { ThemeSwitch } from "@/components/heroui/theme-switch";
 import Logo from "@/components/heroui/logo";
+import { createServerSupabaseClient } from "@/lib/supabase/server";
 
-export const Navbar = () => {
+export const Navbar = async () => {
+  const supabase = await createServerSupabaseClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  const isAuthenticated = Boolean(user);
+
   return (
     <HeroUINavbar maxWidth="xl" position="sticky">
       <NavbarContent className="basis-1/5 sm:basis-full" justify="start">
@@ -52,13 +60,27 @@ export const Navbar = () => {
         </NavbarItem>
         {/* <NavbarItem className="hidden lg:flex">{searchInput}</NavbarItem> */}
         <NavbarItem className="hidden md:flex">
-          <Button
-            className="text-sm font-normal text-default-600 bg-default-100"
-            startContent={<UserCircleIcon className="h-5 w-5" />}
-            variant="flat"
-          >
-            Profile
-          </Button>
+          {isAuthenticated ? (
+            <Button
+              as={NextLink}
+              className="text-sm font-normal"
+              href="/profile"
+              startContent={<UserCircleIcon className="h-5 w-5" />}
+              variant="flat"
+            >
+              Profile
+            </Button>
+          ) : (
+            <Button
+              as={NextLink}
+              className="text-sm font-medium"
+              color="secondary"
+              href="/login"
+              variant="shadow"
+            >
+              Sign up for job alerts!
+            </Button>
+          )}
         </NavbarItem>
       </NavbarContent>
 
