@@ -32,13 +32,5 @@ export const siteConfig = {
       label: "About",
       href: "/about",
     },
-    {
-      label: "Profile",
-      href: "/profile",
-    },
-    {
-      label: "Logout",
-      href: "/logout",
-    },
   ],
 };
