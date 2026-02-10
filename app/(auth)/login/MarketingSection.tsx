@@ -2,7 +2,7 @@ import Image from "next/image";
 
 const MarketingSection = () => {
   return (
-    <section className="space-y-4 md:space-y-6">
+    <section className="px-2 space-y-4 md:space-y-6">
       {/* Logo - centered on mobile, left on desktop */}
       <div className="flex items-center justify-center gap-2 md:justify-start">
         <Image
@@ -16,7 +16,7 @@ const MarketingSection = () => {
       </div>
 
       {/* Content - centered on mobile, left-aligned on desktop */}
-      <div className="pt-12 text-center md:pt-0 md:text-left">
+      <div className="pt-16 text-center md:pt-0">
         {/* Heading */}
         <h1 className="text-2xl font-bold leading-snug md:text-4xl md:leading-tight">
           Never miss a{" "}
