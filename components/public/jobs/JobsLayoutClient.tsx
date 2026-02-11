@@ -23,6 +23,7 @@ export default function JobsLayoutClient({
         {/* Filter Toggle for Mobile */}
         <div className="lg:hidden mt-6 mb-4">
           <Button
+            className="bg-content1 border border-default-100 "
             radius="lg"
             startContent={<AdjustmentsHorizontalIcon className="w-5 h-5" />}
             variant="bordered"
