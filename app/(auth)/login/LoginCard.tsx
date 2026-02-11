@@ -86,7 +86,7 @@ export default function LoginCard() {
           <div className="h-px flex-1 bg-white/10" />
         </div>
 
-        <form onSubmit={handleMagicLink} className="space-y-4">
+        <form className="space-y-4" onSubmit={handleMagicLink}>
           <Input
             classNames={{
               inputWrapper:
@@ -101,11 +101,11 @@ export default function LoginCard() {
           />
 
           <Button
+            className="w-full"
             color="secondary"
             isDisabled={!isValidEmail}
             isLoading={loading}
             type="submit"
-            className="w-full"
           >
             Send Magic Link →
           </Button>
