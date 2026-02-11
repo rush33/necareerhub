@@ -32,7 +32,7 @@ export default function JobHeader({
       </div>
 
       <div className="flex flex-wrap items-center gap-2 mt-2">
-        <p className="text-default-700 text-xs">Posted by: {departmentName}</p>
+        <p className="text-default-700 text-sm">Posted by: {departmentName}</p>
         <Chip size="sm" variant="flat">
           {getLabelFromValue(POST_TYPE, category)}
         </Chip>
@@ -65,7 +65,9 @@ export default function JobHeader({
         </Chip>
       </div>
 
-      <p className="mt-2 text-[13px] md:text-sm !text-gray-700 dark:!text-white">{overview}</p>
+      <p className="mt-2 text-[13px] md:text-sm !text-gray-700 dark:!text-white">
+        {overview}
+      </p>
     </Card>
   );
 }
