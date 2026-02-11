@@ -67,7 +67,7 @@ const JobsSearchbar = () => {
             inputWrapper:
               "h-full bg-transparent border-none shadow-none px-2 data-[hover=true]:bg-transparent data-[focus=true]:bg-transparent",
             input:
-              "text-base md:text-lg text-gray-900 dark:text-white placeholder:text-gray-400",
+              "text-xs md:text-sm text-gray-900 dark:text-white placeholder:text-gray-400",
           }}
           placeholder="Search for jobs (e.g. RRB NTPC, Assam Police)..."
           startContent={

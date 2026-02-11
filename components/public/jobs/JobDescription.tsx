@@ -1,3 +1,4 @@
+import { Card } from "@heroui/card";
 import React from "react";
 
 interface JobDescriptionProps {
@@ -6,7 +7,10 @@ interface JobDescriptionProps {
 
 export default function JobDescription({ content }: JobDescriptionProps) {
   return (
-    <div className="border border-default-200 rounded-xl p-4 bg-content1">
+    <Card
+      className="border border-default-100 rounded-xl p-4 bg-content1"
+      shadow="none"
+    >
       <div className="text-default-700 leading-relaxed">
         <article
           className="
@@ -76,6 +80,6 @@ prose-td:leading-snug  /* Tighter line height for text inside cells */
           dangerouslySetInnerHTML={{ __html: content }}
         />
       </div>
-    </div>
+    </Card>
   );
 }
