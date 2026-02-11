@@ -79,7 +79,7 @@ const JobsSearchbar = () => {
         />
 
         <Button
-          className="rounded-xl px-8 font-semibold shadow-lg shadow-blue-500/20"
+          className="px-4 md:px-8 rounded-xl font-semibold shadow-lg shadow-blue-500/20"
           color="primary"
           size="lg"
           type="submit"
