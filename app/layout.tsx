@@ -41,6 +41,13 @@ export const metadata: Metadata = {
     title: siteConfig.name,
     description: siteConfig.description,
     siteName: siteConfig.name,
+    images: [
+      {
+        url: "https://bawriuwufiehjzgdfyev.supabase.co/storage/v1/object/public/necareers/Logo%20with%20label.png",
+        width: 1200,
+        height: 630,
+      },
+    ],
   },
   icons: {
     icon: "/favicon.ico",
