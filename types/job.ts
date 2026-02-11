@@ -37,6 +37,7 @@ export interface JobDetails {
   departmentName: string;
   departmentLogo: string;
   minQualification: string;
+  applicationFee: number;
   subCategory: string;
   state: string;
 }
@@ -53,7 +54,7 @@ export interface JobHeaderProps {
   createdAt: string;
   departmentName: string;
   departmentLogo: string;
-  minQualification: string;
+  applicationFee: number;
 }
 
 export type HomePageProps = {

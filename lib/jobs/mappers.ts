@@ -30,5 +30,6 @@ export function mapJobDetails(data: any): JobDetails {
     minQualification: data.min_qualification,
     state: data.state,
     subCategory: data.sub_category,
+    applicationFee: data.application_fee,
   };
 }

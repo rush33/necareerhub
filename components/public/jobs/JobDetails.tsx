@@ -7,6 +7,7 @@ import {
   ArrowTopRightOnSquareIcon,
   BookmarkIcon,
 } from "@heroicons/react/24/outline";
+import { Card } from "@heroui/card";
 
 import JobHeader from "@/components/public/jobs/JobHeader";
 import { JobDetailsProps } from "@/types/job";
@@ -30,12 +31,12 @@ const JobDetails = ({ job }: JobDetailsProps) => {
         {/* MAIN CONTENT */}
         <div className="lg:col-span-2 space-y-6">
           <JobHeader
+            applicationFee={job.applicationFee}
             category={job.category}
             createdAt={job.createdAt}
             departmentLogo={job.departmentLogo}
             departmentName={job.departmentName}
             lastDate={job.lastDate}
-            minQualification={job.minQualification}
             overview={job.overview}
             title={job.title}
           />
@@ -45,7 +46,7 @@ const JobDetails = ({ job }: JobDetailsProps) => {
 
         {/* ACTION SIDEBAR */}
         <aside className="hidden lg:block sticky top-24 h-fit">
-          <div className="border border-default-200 rounded-xl p-6 bg-content1 space-y-4">
+          <Card className="border border-default-200 rounded-xl p-6 bg-content1 space-y-4">
             <h3 className="text-lg font-semibold lg">Important Links</h3>
             {/* <Button color="primary" size="lg" fullWidth>
             Apply Now
@@ -73,13 +74,14 @@ const JobDetails = ({ job }: JobDetailsProps) => {
 
             <Button
               fullWidth
+              className="text-sm"
               size="lg"
               startContent={<BookmarkIcon className="h-4 w-4" />}
               variant="light"
             >
               Save Job
             </Button>
-          </div>
+          </Card>
         </aside>
 
         {/* MOBILE STICKY ACTION BAR */}
