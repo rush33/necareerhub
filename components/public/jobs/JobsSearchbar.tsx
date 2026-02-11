@@ -67,7 +67,7 @@ const JobsSearchbar = () => {
             inputWrapper:
               "h-full bg-transparent border-none shadow-none px-2 data-[hover=true]:bg-transparent data-[focus=true]:bg-transparent",
             input:
-              "text-base md:text-lg text-gray-900 dark:text-white placeholder:text-gray-400",
+              "text-xs md:text-sm text-gray-900 dark:text-white placeholder:text-gray-400",
           }}
           placeholder="Search for jobs (e.g. RRB NTPC, Assam Police)..."
           startContent={
@@ -79,7 +79,7 @@ const JobsSearchbar = () => {
         />
 
         <Button
-          className="rounded-xl px-8 font-semibold shadow-lg shadow-blue-500/20"
+          className="px-4 md:px-8 rounded-xl font-semibold shadow-lg shadow-blue-500/20"
           color="primary"
           size="lg"
           type="submit"

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Button } from "@heroui/button";
-import { FunnelIcon } from "@heroicons/react/24/outline";
+import { AdjustmentsHorizontalIcon } from "@heroicons/react/24/outline";
 
 import JobsFilters from "../filters/JobsFilters";
 
@@ -20,7 +20,20 @@ export default function JobsLayoutClient({
       <JobsSearchbar />
 
       <div className="max-w-7xl mx-auto px-0.5 sm:px-6 lg:px-8">
-        <div className="mt-10 grid grid-cols-1 lg:grid-cols-4 gap-8">
+        {/* Filter Toggle for Mobile */}
+        <div className="lg:hidden mt-6 mb-4">
+          <Button
+            className="bg-content1 border border-default-100 "
+            radius="lg"
+            startContent={<AdjustmentsHorizontalIcon className="w-5 h-5" />}
+            variant="bordered"
+            onPress={() => setShowMobileFilters((v) => !v)}
+          >
+            {showMobileFilters ? "Hide Filters" : "Filters"}
+          </Button>
+        </div>
+
+        <div className="md:mt-10 grid grid-cols-1 lg:grid-cols-4 gap-8">
           <aside
             className={`${
               showMobileFilters ? "block" : "hidden"
@@ -28,18 +41,6 @@ export default function JobsLayoutClient({
           >
             <JobsFilters />
           </aside>
-
-          {/* Filter Toggle for Mobile */}
-          <div className="lg:hidden mb-4">
-            <Button
-              fullWidth
-              startContent={<FunnelIcon className="w-4 h-4" />}
-              variant="bordered"
-              onPress={() => setShowMobileFilters((v) => !v)}
-            >
-              {showMobileFilters ? "Hide Filters" : "Show Filters"}
-            </Button>
-          </div>
 
           {/* Server-rendered jobs go here */}
           {children}

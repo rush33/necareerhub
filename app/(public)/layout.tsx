@@ -1,6 +1,5 @@
-import { Link } from "@heroui/link";
-
 import { Navbar } from "@/components/heroui/navbar";
+import Footer from "@/components/heroui/Footer";
 
 export default function PublicLayout({
   children,
@@ -9,18 +8,19 @@ export default function PublicLayout({
 }) {
   return (
     <div className="relative flex min-h-screen flex-col">
-      <Navbar />
+      {/* Background glow effects - subtle for homepage */}
+      <div className="fixed inset-0 bg-[radial-gradient(circle_at_20%_30%,rgba(168,85,247,0.15),transparent_50%)]" />
+      <div className="fixed inset-0 bg-[radial-gradient(circle_at_80%_70%,rgba(59,130,246,0.1),transparent_50%)]" />
 
-      <main className="container mx-auto max-w-7xl px-6 pt-6 flex-grow">
-        {children}
-      </main>
+      {/* Content */}
+      <div className="relative z-10 flex min-h-screen flex-col">
+        <Navbar />
 
-      <footer className="flex items-center justify-center py-3">
-        <Link isExternal className="flex items-center gap-1" href="#">
-          <span className="text-default-600">Developed and maintained by</span>
-          <span className="text-primary">Rushad Ahmed</span>
-        </Link>
-      </footer>
+        <main className="container mx-auto max-w-7xl px-6 pt-6 flex-grow">
+          {children}
+        </main>
+      </div>
+      <Footer />
     </div>
   );
 }

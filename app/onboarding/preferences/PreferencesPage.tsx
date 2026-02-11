@@ -6,7 +6,10 @@ import { Button } from "@heroui/button";
 import { Progress } from "@heroui/progress";
 import { Checkbox } from "@heroui/checkbox";
 
-import { JOB_CATEGORIES } from "@/lib/constants/jobCategories";
+import {
+  JOB_CATEGORIES,
+  MAX_CATEGORIES_FOR_ALERTS,
+} from "@/lib/constants/jobCategories";
 import { PreferencesPageProps } from "@/types/onboarding";
 
 import { savePreferences } from "./actions";
@@ -16,12 +19,11 @@ export default function PreferencesPage({ userName }: PreferencesPageProps) {
   const [error, setError] = useState("");
   const [isPending, startTransition] = useTransition();
 
-  const MAX_CATEGORIES = 3;
   const isValid = selectedCategories.length > 0;
 
   function handleChange(value: string, isChecked: boolean) {
     if (isChecked) {
-      if (selectedCategories.length >= MAX_CATEGORIES) return;
+      if (selectedCategories.length >= MAX_CATEGORIES_FOR_ALERTS) return;
       setSelectedCategories((prev) => [...prev, value]);
     } else {
       setSelectedCategories((prev) => prev.filter((cat) => cat !== value));
@@ -80,10 +82,11 @@ export default function PreferencesPage({ userName }: PreferencesPageProps) {
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <p className="text-xs text-white/60">
-                  Select up to {MAX_CATEGORIES} categories
+                  Select up to {MAX_CATEGORIES_FOR_ALERTS} categories
                 </p>
                 <span className="text-xs text-white/60">
-                  {selectedCategories.length}/{MAX_CATEGORIES} selected
+                  {selectedCategories.length}/{MAX_CATEGORIES_FOR_ALERTS}{" "}
+                  selected
                 </span>
               </div>
 
@@ -96,7 +99,7 @@ export default function PreferencesPage({ userName }: PreferencesPageProps) {
                   const isDisabled =
                     isPending ||
                     (!isSelected &&
-                      selectedCategories.length >= MAX_CATEGORIES);
+                      selectedCategories.length >= MAX_CATEGORIES_FOR_ALERTS);
 
                   return (
                     <div
@@ -139,17 +142,6 @@ export default function PreferencesPage({ userName }: PreferencesPageProps) {
             )}
 
             <div className="flex gap-3">
-              <Button
-                className="flex-1 border-white/10 text-white"
-                isDisabled={isPending}
-                size="md"
-                type="button"
-                variant="bordered"
-                onPress={() => (window.location.href = "/onboarding/profile")}
-              >
-                Back
-              </Button>
-
               <Button
                 className="flex-1"
                 color="secondary"

@@ -6,6 +6,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 
 import { fontSans } from "@/config/fonts";
 import { siteConfig } from "@/config/site";
+import ScrollToTop from "@/components/heroui/Scroll";
 
 import { Providers } from "./providers";
 export const metadata: Metadata = {
@@ -60,6 +61,7 @@ export default function RootLayout({
         )}
       >
         <Providers themeProps={{ attribute: "class", defaultTheme: "dark" }}>
+          <ScrollToTop />
           {children}
           <Analytics />
           <SpeedInsights />

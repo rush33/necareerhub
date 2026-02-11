@@ -1,9 +1,11 @@
 import { Avatar } from "@heroui/avatar";
 import { Chip } from "@heroui/chip";
+import { Card } from "@heroui/card";
 
 import { JobHeaderProps } from "@/types/job";
-import { formatDate, getLabelFromValue, timeAgo } from "@/utils/helpers";
+import { formatDate, getLabelFromValue } from "@/utils/helpers";
 import { POST_TYPE } from "@/lib/constants/postType";
+import { Calender, PaymentCard } from "@/components/heroui/icons";
 
 export default function JobHeader({
   title,
@@ -11,49 +13,61 @@ export default function JobHeader({
   lastDate,
   departmentName,
   departmentLogo,
-  createdAt,
   category,
-  minQualification,
+  applicationFee,
 }: JobHeaderProps) {
   return (
-    <div className="border border-default-200 rounded-xl p-4 bg-content1">
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-semibold">{title}</h1>
-
-          <div className="flex flex-wrap items-center gap-2 mt-3">
-            <p className="text-default-600 mt-1">{departmentName}</p>
-            <Chip size="sm" variant="flat">
-              {getLabelFromValue(POST_TYPE, category)}
-            </Chip>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2 mt-3">
-            <span className="text-sm text-danger-600 font-medium">
-              Last Date: {formatDate(lastDate)}
-            </span>
-            <span className="text-sm text-default-600">
-              • Posted {timeAgo(createdAt)}
-            </span>
-            <span className="text-sm text-default-600">
-              • Eligibility: {minQualification}
-            </span>
-          </div>
-        </div>
-
+    <Card
+      className="border border-default-100 rounded-xl p-4 bg-content1"
+      shadow="none"
+    >
+      <div className="flex justify-between gap-4">
+        <h1 className="flex-1 text-lg md:text-2xl font-semibold">{title}</h1>
         <Avatar
           alt={departmentName}
           className="w-16 h-16"
-          classNames={{
-            base: "bg-content2",
-            img: "object-fill",
-          }}
-          radius="sm"
+          radius="full"
           src={departmentLogo}
         />
       </div>
 
-      <p className="mt-4">{overview}</p>
-    </div>
+      <div className="flex flex-wrap items-center gap-2 mt-2">
+        <p className="text-default-700 text-sm">Posted by: {departmentName}</p>
+        <Chip size="sm" variant="flat">
+          {getLabelFromValue(POST_TYPE, category)}
+        </Chip>
+      </div>
+
+      <div className="flex flex-wrap gap-3 mt-4 mb-2">
+        <Chip
+          className="md:h-8 md:px-2 md:text-sm"
+          color="danger"
+          size="sm"
+          startContent={<Calender />}
+          variant="flat"
+        >
+          <span className="font-medium">Ends: {formatDate(lastDate)}</span>
+        </Chip>
+
+        <Chip
+          className="md:h-8 md:px-3 md:text-sm"
+          color="success"
+          size="sm"
+          startContent={<PaymentCard />}
+          variant="flat"
+        >
+          <span className="font-medium">
+            Fee:{" "}
+            {applicationFee === 0
+              ? "Free for ST/SC"
+              : `₹${applicationFee} onwards`}
+          </span>
+        </Chip>
+      </div>
+
+      <p className="mt-2 text-[13px] md:text-sm !text-gray-700 dark:!text-white">
+        {overview}
+      </p>
+    </Card>
   );
 }

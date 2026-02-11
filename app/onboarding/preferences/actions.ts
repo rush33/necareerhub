@@ -3,9 +3,10 @@
 import { redirect } from "next/navigation";
 
 import { createServerSupabaseClient } from "@/lib/supabase/server";
-import { ALLOWED_CATEGORY_VALUES } from "@/lib/constants/jobCategories";
-
-const MAX_CATEGORIES = 3;
+import {
+  ALLOWED_CATEGORY_VALUES,
+  MAX_CATEGORIES_FOR_ALERTS,
+} from "@/lib/constants/jobCategories";
 
 export async function savePreferences(formData: FormData) {
   const categories = formData.getAll("categories") as string[];
@@ -15,8 +16,10 @@ export async function savePreferences(formData: FormData) {
     throw new Error("Please select at least one category");
   }
 
-  if (categories.length > MAX_CATEGORIES) {
-    throw new Error(`You can select up to ${MAX_CATEGORIES} categories`);
+  if (categories.length > MAX_CATEGORIES_FOR_ALERTS) {
+    throw new Error(
+      `You can select up to ${MAX_CATEGORIES_FOR_ALERTS} categories`,
+    );
   }
 
   const invalidCategories = categories.filter(

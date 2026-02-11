@@ -27,3 +27,5 @@ export const JOB_CATEGORIES: LabelValueOptions = [
 ];
 
 export const ALLOWED_CATEGORY_VALUES = JOB_CATEGORIES.map((c) => c.value);
+
+export const MAX_CATEGORIES_FOR_ALERTS = 5;

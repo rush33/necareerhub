@@ -3,6 +3,7 @@ import { Chip } from "@heroui/chip";
 import { Button } from "@heroui/button";
 import { Avatar } from "@heroui/avatar";
 import { ArrowRightIcon } from "@heroicons/react/24/outline";
+import { Card } from "@heroui/card";
 
 import { JobCardProps } from "@/types/job";
 import { formatDate, getLabelFromValue } from "@/utils/helpers";
@@ -16,85 +17,70 @@ const JobCard = ({
   departmentLogo,
   departmentName,
 }: JobCardProps) => {
+  const categoryLabel = getLabelFromValue(POST_TYPE, category);
+  const formattedDate = formatDate(lastDate);
+
   return (
-    <Link href={`/job/${id}`}>
-      <div className="hidden md:flex items-center justify-between border border-default-200 rounded-xl my-2 p-4 sm:p-5 pb-1 bg-content1 hover:bg-content2 cursor-pointer transition-colors">
-        <div className="flex items-start justify-between gap-4">
-          <Avatar
-            alt={departmentName}
-            className="shrink-0 w-14 h-14 sm:w-20 sm:h-20 "
-            classNames={{
-              base: "bg-white",
-              img: "object-fill",
-            }}
-            radius="full"
-            src={departmentLogo}
-          />
-          <div className="flex-1">
-            <h3 className="text-lg font-semibold text-foreground">{title}</h3>
+    <Card
+      isBlurred
+      as={Link}
+      className="flex flex-col md:flex-row md:items-center md:justify-between border border-default-200 rounded-xl my-2 p-4 sm:p-5 pb-1 bg-content1 hover:bg-content2 cursor-pointer transition-colors"
+      href={`/job/${id}`}
+      prefetch={true}
+      shadow="none"
+    >
+      <div className="flex items-start gap-3 md:gap-4">
+        <Avatar
+          alt={departmentName}
+          className="shrink-0 w-12 h-12 md:w-14 md:h-14 sm:md:w-20 sm:md:h-20"
+          classNames={{
+            base: "bg-content2 md:bg-white",
+            img: "object-fill",
+          }}
+          radius="full"
+          src={departmentLogo}
+        />
 
-            <div className="flex flex-wrap items-center gap-2 mt-2">
-              <p className="text-sm text-default-600">
-                Posted by: {departmentName}
-              </p>
-              <Chip size="sm" variant="flat">
-                {getLabelFromValue(POST_TYPE, category)}
-              </Chip>
-            </div>
+        <div className="flex-1 min-w-0">
+          <h3 className="text-base md:text-lg font-semibold text-foreground">
+            {title}
+          </h3>
 
-            <span className="block mt-2 text-sm text-danger-600 font-medium">
-              Last date: {formatDate(lastDate)}
-            </span>
-          </div>
-        </div>
-
-        <Button
-          endContent={<ArrowRightIcon className="h-3 w-3" />}
-          size="sm"
-          variant="light"
-        >
-          View details
-        </Button>
-      </div>
-
-      {/* Mobile version */}
-      <div className="flex md:hidden flex-col border border-default-200 rounded-xl my-2 p-4 pb-1 bg-content1 hover:bg-content2 cursor-pointer transition-colors">
-        <div className="flex items-start gap-3">
-          <Avatar
-            alt="Airports Authority of India"
-            className="shrink-0 w-12 h-12"
-            classNames={{
-              base: "bg-content2",
-              img: "object-fill",
-            }}
-            radius="sm"
-            src={departmentLogo}
-          />
-          <div className="flex-1 min-w-0">
-            <h3 className="text-base font-semibold text-foreground">{title}</h3>
-            {/* <p className="text-xs text-default-600 mt-1">
+          <div className="hidden md:flex flex-wrap items-center gap-2 mt-2">
+            <p className="text-sm text-default-600">
               Posted by: {departmentName}
-            </p> */}
+            </p>
+            <Chip size="sm" variant="flat">
+              {categoryLabel}
+            </Chip>
           </div>
-        </div>
-        <div className="flex items-center justify-between gap-2 mt-3">
-          <Chip size="sm" variant="flat">
-            {getLabelFromValue(POST_TYPE, category)}
-          </Chip>
-          <span className="text-xs text-danger-600 font-medium">
-            Last Date: {formatDate(lastDate)}
+
+          <span className="hidden md:block mt-2 text-sm text-danger-600 font-medium">
+            Last date: {formattedDate}
           </span>
         </div>
-        <Button
-          className="mt-1 font-medium text-default-600"
-          endContent={<ArrowRightIcon className="h-3 w-3" />}
-          size="sm"
-          variant="light"
-        >
-          View details
-        </Button>
       </div>
-    </Link>
+
+      {/* Mobile metadata */}
+      <div className="flex md:hidden items-center justify-between gap-2 mt-3">
+        <Chip size="sm" variant="flat">
+          {categoryLabel}
+        </Chip>
+        <span className="text-xs text-danger-600 font-medium">
+          Last Date: {formattedDate}
+        </span>
+      </div>
+
+      <Button
+        as="div"
+        className="mt-1 md:mt-0 font-medium text-default-600 md:font-normal pointer-events-none"
+        endContent={<ArrowRightIcon className="h-3 w-3" />}
+        size="sm"
+        variant="light"
+      >
+        View details
+      </Button>
+    </Card>
   );
 };
 
