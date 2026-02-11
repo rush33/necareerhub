@@ -1,6 +1,5 @@
-import { Link } from "@heroui/link";
-
 import { Navbar } from "@/components/heroui/navbar";
+import Footer from "@/components/heroui/Footer";
 
 export default function PublicLayout({
   children,
@@ -20,16 +19,8 @@ export default function PublicLayout({
         <main className="container mx-auto max-w-7xl px-6 pt-6 flex-grow">
           {children}
         </main>
-
-        <footer className="flex items-center justify-center py-3">
-          <Link isExternal className="flex items-center gap-1" href="#">
-            <span className="text-default-600">
-              Developed and maintained by
-            </span>
-            <span className="text-primary">Rushad Ahmed</span>
-          </Link>
-        </footer>
       </div>
+      <Footer />
     </div>
   );
 }
