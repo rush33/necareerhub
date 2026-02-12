@@ -66,7 +66,7 @@ export default function LoginCard() {
             Welcome to NE Career Hub
           </h2>
           <p className="mt-1 text-sm text-white/60">
-            Sign in with Google or email link
+            Create account with Google or email link
           </p>
         </div>
 
