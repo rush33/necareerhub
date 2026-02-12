@@ -9,11 +9,13 @@ import { link as linkStyles } from "@heroui/theme";
 import NextLink from "next/link";
 import clsx from "clsx";
 import { redirect } from "next/navigation";
+import { BellIcon } from "@heroicons/react/24/outline";
 
 import { siteConfig } from "@/config/site";
 import { ThemeSwitch } from "@/components/heroui/theme-switch";
 import Logo from "@/components/heroui/logo";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
+
 import { NavbarProfileDropdown } from "./NavbarDropdown";
 
 export async function logout() {
@@ -74,14 +76,12 @@ export const Navbar = async () => {
           ) : (
             <Button
               as={NextLink}
-              className="font-medium"
-              color="success"
+              className="font-medium bg-violet-500 dark:text-white"
+              endContent={<BellIcon className="w-4 h-4" />}
               href="/login"
               size="sm"
               variant="shadow"
-            >
-              Sign in 🔔
-            </Button>
+            />
           )}
         </NavbarItem>
       </NavbarContent>
@@ -95,13 +95,13 @@ export const Navbar = async () => {
             <ThemeSwitch />
             <Button
               as={NextLink}
-              className="font-medium"
-              color="success"
+              className="font-medium bg-violet-500 dark:text-white"
+              endContent={<BellIcon className="w-4 h-4" />}
               href="/login"
               size="sm"
               variant="shadow"
             >
-              Sign in 🔔
+              Sign in
             </Button>
           </>
         )}
