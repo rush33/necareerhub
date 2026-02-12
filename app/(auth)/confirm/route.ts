@@ -24,7 +24,7 @@ export async function GET(request: NextRequest) {
     const { error } = await supabase.auth.exchangeCodeForSession(code);
 
     if (error) {
-      return NextResponse.redirect(`${origin}/auth/auth-code-error`);
+      return NextResponse.redirect(`${origin}/auth-code-error`);
     }
   } else if (token_hash && type) {
     const { error } = await supabase.auth.verifyOtp({
@@ -33,24 +33,15 @@ export async function GET(request: NextRequest) {
     });
 
     if (error) {
-      return NextResponse.redirect(`${origin}/auth/auth-code-error`);
+      return NextResponse.redirect(`${origin}/auth-code-error`);
     }
   } else {
-    return NextResponse.redirect(`${origin}/auth/auth-code-error`);
+    return NextResponse.redirect(`${origin}/auth-code-error`);
   }
 
   /**
-   * STEP 2: Fetch authenticated user
-   * Session cookie is now set
+   * STEP 2: Check name & redirect to profile if !exists
    */
-  // const {
-  //   data: { user },
-  //   error: userError,
-  // } = await supabase.auth.getUser();
-
-  // if (!user || userError) {
-  //   return NextResponse.redirect(`${origin}/auth/auth-code-error`);
-  // }
 
   const {
     data: { user },
@@ -62,35 +53,9 @@ export async function GET(request: NextRequest) {
   if (!existingName) {
     return NextResponse.redirect(`${origin}/onboarding/profile`);
   }
-  /**
-   * STEP 3: Ensure profile exists (idempotent)
-   */
-  // if (!user.email) {
-  //   throw new Error("Authenticated user has no email");
-  // }
-
-  // const { error: profileError } = await supabase.from("profiles").upsert({
-  //   id: user.id,
-  //   email: user.email,
-  //   name: user.user_metadata?.full_name ?? user.user_metadata?.name ?? null,
-  //   // avatar_url: user.user_metadata?.avatar_url
-  // });
-
-  // if (profileError) {
-  //   console.error("Profile Upsert Error:", profileError);
-  //   // We don't stop login for this, but it's good to know
-  // }
 
   /**
-   * STEP 4: Ensure preferences row exists
-   */
-  // await supabase.from("user_preferences").upsert(
-  //   { user_id: user.id },
-  //   { onConflict: "user_id", ignoreDuplicates: true }, // Don't overwrite if exists
-  // );
-
-  /**
-   * STEP 5: Decide onboarding vs app entry
+   * STEP 3: Decide onboarding vs app entry
    */
   const { data: prefs } = await supabase
     .from("user_preferences")
@@ -107,7 +72,7 @@ export async function GET(request: NextRequest) {
   }
 
   /**
-   * STEP 6: User is fully set up
+   * STEP 4: User is fully set up
    */
   return NextResponse.redirect(`${origin}${next}`);
 }
