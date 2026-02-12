@@ -29,7 +29,7 @@ export default function JobsLayoutClient({
             variant="bordered"
             onPress={() => setShowMobileFilters((v) => !v)}
           >
-            {showMobileFilters ? "Hide Filters" : "Filters"}
+            {showMobileFilters ? "Hide Filters" : "Job Filters"}
           </Button>
         </div>
 
