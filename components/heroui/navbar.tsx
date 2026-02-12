@@ -14,6 +14,7 @@ import { siteConfig } from "@/config/site";
 import { ThemeSwitch } from "@/components/heroui/theme-switch";
 import Logo from "@/components/heroui/logo";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
+
 import { NavbarProfileDropdown } from "./NavbarDropdown";
 
 export async function logout() {
