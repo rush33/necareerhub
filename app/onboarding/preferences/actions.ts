@@ -53,6 +53,7 @@ export async function savePreferences(formData: FormData) {
   });
 
   if (error) {
+    // eslint-disable-next-line no-console
     console.log(error);
     throw new Error("Failed to save preferences");
   }

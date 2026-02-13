@@ -33,8 +33,8 @@ export default function Sidebar() {
     // This pins the sidebar to the viewport height and sticks it to the top
     <aside className="w-64 bg-transparent border-r border-divider h-screen sticky top-0 px-4 py-6 flex flex-col z-50 backdrop-blur-md">
       <Card
-        shadow="none"
         className="bg-transparent backdrop-blur-md border-none"
+        shadow="none"
       >
         {/* Logo - Stays fixed at top */}
         <div className="mb-10 px-2 flex-shrink-0">
