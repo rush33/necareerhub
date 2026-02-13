@@ -26,7 +26,6 @@ const JobCard = ({
       as={Link}
       className="flex flex-col md:flex-row md:items-center md:justify-between border border-default-200 rounded-xl my-2 p-4 sm:p-5 pb-1 bg-content1 hover:bg-content2 cursor-pointer transition-colors"
       href={`/job/${id}`}
-      prefetch={true}
       shadow="none"
     >
       <div className="flex items-start gap-3 md:gap-4">
