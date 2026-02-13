@@ -9,16 +9,15 @@ import { generateExcerpt } from "@/lib/seo/seo";
 
 export async function generateMetadata({
   params,
-}: {
-  params: { slug: string };
-}): Promise<Metadata> {
-  const blog = await getBlogBySlug(params.slug);
+}: BlogPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const blog = await getBlogBySlug(slug);
 
   if (!blog) return { title: "Blog Not Found" };
 
   const description = generateExcerpt(blog.content);
 
-  const url = `https://necareerhub.vercel.app/blog/${params.slug}`;
+  const url = `https://necareerhub.vercel.app/blog/${slug}`;
   const image = `${url}/opengraph-image`;
 
   return {
