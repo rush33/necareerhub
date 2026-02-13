@@ -6,9 +6,7 @@ import { mapToDepartmentCard, mapToSelectDepartment } from "./mappers";
 export async function fetchDepartments() {
   const supabase = await createServerSupabaseClient();
 
-  const query = await queryDepartments(supabase);
-
-  const { data, error } = await query;
+  const { data, error } = await queryDepartments(supabase);
 
   if (error) {
     /* eslint-disable no-console */
@@ -23,8 +21,7 @@ export async function fetchDepartments() {
 export async function fetchDepartmentOptions() {
   const supabase = await createServerSupabaseClient();
 
-  const query = await queryDepartments(supabase);
-  const { data, error } = await query;
+  const { data, error } = await queryDepartments(supabase);
 
   if (error) {
     console.error(error);

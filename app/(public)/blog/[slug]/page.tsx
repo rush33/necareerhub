@@ -1,0 +1,97 @@
+import { Avatar } from "@heroui/avatar";
+import { Metadata } from "next";
+
+import { getBlogBySlug } from "@/lib/blogs/blogs";
+import { BlogPageProps } from "@/types/blog";
+import { formatDate } from "@/utils/helpers";
+import NotFound from "@/components/public/not-found/NotFound";
+import { generateExcerpt } from "@/lib/seo/seo";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: { slug: string };
+}): Promise<Metadata> {
+  const blog = await getBlogBySlug(params.slug);
+
+  if (!blog) return { title: "Blog Not Found" };
+
+  const description = generateExcerpt(blog.content);
+
+  const url = `https://necareerhub.vercel.app/blog/${params.slug}`;
+  const image = `${url}/opengraph-image`;
+
+  return {
+    title: blog.title,
+    description,
+
+    openGraph: {
+      title: blog.title,
+      description,
+      url,
+      type: "article",
+      images: [{ url }],
+    },
+
+    twitter: {
+      card: "summary_large_image",
+      title: blog.title,
+      description,
+      images: [image],
+    },
+  };
+}
+
+export default async function BlogPage({ params }: BlogPageProps) {
+  const { slug } = await params;
+  const blog = await getBlogBySlug(slug);
+
+  if (!blog) return <NotFound label="Blog" />;
+
+  return (
+    <article className="md:py-10 ">
+      {/* HERO HEADER */}
+      <header className="mx-auto max-w-3xl px-4">
+        <h1 className="text-2xl font-bold tracking-tight sm:text-4xl md:text-4xl">
+          {blog.title}
+        </h1>
+
+        <div className="mt-6 flex items-center gap-4">
+          <Avatar
+            className="flex-shrink-0"
+            name={blog.author.name ?? "Author Picture"}
+            size="sm"
+            src={blog.author.avatar ?? ""}
+          />
+          <div className="flex flex-col text-left">
+            <span className="font-semibold text-foreground text-sm">
+              {blog.author.name}
+            </span>
+            <time className="text-xs text-default-500">
+              Updated on {formatDate(blog?.updatedAt)}
+            </time>
+          </div>
+        </div>
+
+        <hr className="my-8 border-default-200" />
+      </header>
+
+      {/* CONTENT COLUMN */}
+      <section className="mx-auto max-w-3xl px-4 text-pretty ">
+        <div
+          dangerouslySetInnerHTML={{ __html: blog.content }}
+          className="
+            prose dark:prose-invert
+            prose-p:leading-7 lg:prose-p:leading-8
+            prose-p:my-5
+            prose-headings:tracking-tight
+            prose-h2:mt-10 prose-h2:mb-4
+            prose-h3:mt-8 prose-h3:mb-3
+            prose-strong:text-foreground
+            prose-base sm:prose-base lg:prose-lg
+            prose-a:no-underline hover:prose-a:underline"
+        />
+      </section>
+    </article>
+  );
+}
