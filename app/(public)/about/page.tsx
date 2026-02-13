@@ -10,6 +10,7 @@ import {
   explainerTitle,
   title,
 } from "@/components/heroui/primitives";
+import CopyEmail from "@/components/public/copy-email/CopyEmail";
 
 export default function AboutPage() {
   return (
@@ -80,14 +81,39 @@ export default function AboutPage() {
         <h2 className={title({ size: "sm", className: "mb-8" })}>Our Story</h2>
         <div className="mt-4 prose  max-w-none dark:prose-invert mx-auto">
           <p>
-            Built by <strong>Rushad Ahmed</strong>, a Computer Science graduate
-            from Barpeta, Assam. Tired of jumping between 10+ government
-            websites, deciphering confusing PDFs, and missing notifications
-            buried in news – I created NE Career Hub to solve exactly what I
-            struggled with. Just like you, I prepare for exams and know how
-            precious time is. This platform is my way of giving back to the NE
-            community – reliable info, zero distractions,{" "}
-            <strong>100% free</strong>.
+            NE Career Hub is developed by{" "}
+            <Link
+              className="font-semibold no-underline"
+              href="YOUR_LINKEDIN_URL"
+              target="_blank"
+            >
+              Rushad Ahmed
+            </Link>{" "}
+            to make job and exam notifications easier to access and understand.
+            Official updates are often spread across multiple websites and
+            lengthy notices, making them difficult to track regularly. This
+            platform gathers verified information and presents it in a clear,
+            structured format so users can quickly find eligibility, dates, and
+            application details. The aim is simple: provide reliable career
+            updates in one place and help aspirants focus more on preparation
+            and less on searching.
+          </p>
+        </div>
+      </section>
+
+      <section className="max-w-3xl mx-auto px-6 text-center">
+        <h2 className={title({ size: "sm", className: "mb-8" })}>
+          Work With Me
+        </h2>
+        <div className="mt-4 prose  max-w-none dark:prose-invert mx-auto">
+          <p className="text-muted-foreground max-w-xl mx-auto">
+            I’m available for freelance or full-time development opportunities
+            involving web applications, dashboards, and product development. If
+            you’d like to collaborate or hire me, feel free to reach out
+            through:
+          </p>
+          <p>
+            <CopyEmail />
           </p>
         </div>
       </section>
