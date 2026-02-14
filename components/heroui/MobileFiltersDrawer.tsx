@@ -1,0 +1,76 @@
+"use client";
+import { XMarkIcon } from "@heroicons/react/24/solid";
+import { Button } from "@heroui/button";
+import { Drawer, DrawerContent, DrawerBody } from "@heroui/drawer";
+import { useRouter, useSearchParams, usePathname } from "next/navigation";
+import { Divider } from "@heroui/divider";
+import { AdjustmentsHorizontalIcon } from "@heroicons/react/24/outline";
+
+import { MobileFiltersProps } from "@/types/filters";
+
+import StateFilter from "../public/filters/StateFilter";
+import JobCategoryFilter from "../public/filters/JobCategoryFilter";
+import QualificationFilter from "../public/filters/QualificationFilter";
+
+const MobileFiltersDrawer = ({
+  isDrawerOpen,
+  setIsDrawerOpen,
+}: MobileFiltersProps) => {
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  const hasActiveFilters =
+    searchParams.has("state") ||
+    searchParams.has("category") ||
+    searchParams.has("qualification");
+
+  const handleResetFilters = () => {
+    const params = new URLSearchParams(searchParams.toString());
+
+    params.delete("state");
+    params.delete("category");
+    params.delete("qualification");
+    params.delete("page");
+
+    params.delete("q");
+
+    const query = params.toString();
+
+    router.replace(query ? `${pathname}?${query}` : pathname, {
+      scroll: false,
+    });
+  };
+
+  return (
+    <Drawer
+      isOpen={isDrawerOpen}
+      placement="left"
+      size="xs"
+      onClose={() => setIsDrawerOpen(false)}
+    >
+      <DrawerContent>
+        <DrawerBody>
+          <div className="flex items-center gap-2 font-semibold my-4">
+            <AdjustmentsHorizontalIcon className="w-5 h-5" />
+            Filters
+          </div>
+
+          <div className="space-y-6 mb-12">
+            <StateFilter />
+
+            <Divider />
+
+            <JobCategoryFilter />
+
+            <Divider />
+
+            <QualificationFilter />
+          </div>
+        </DrawerBody>
+      </DrawerContent>
+    </Drawer>
+  );
+};
+
+export default MobileFiltersDrawer;

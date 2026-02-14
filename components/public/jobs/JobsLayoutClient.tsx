@@ -4,6 +4,8 @@ import { useState } from "react";
 import { Button } from "@heroui/button";
 import { AdjustmentsHorizontalIcon } from "@heroicons/react/24/outline";
 
+import MobileFiltersDrawer from "@/components/heroui/MobileFiltersDrawer";
+
 import JobsFilters from "../filters/JobsFilters";
 
 import JobsSearchbar from "./JobsSearchbar";
@@ -13,7 +15,7 @@ export default function JobsLayoutClient({
 }: {
   children: React.ReactNode;
 }) {
-  const [showMobileFilters, setShowMobileFilters] = useState(false);
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
   return (
     <section className="w-full pb-16" id="alljobs">
@@ -23,22 +25,23 @@ export default function JobsLayoutClient({
         {/* Filter Toggle for Mobile */}
         <div className="lg:hidden mt-6 mb-4">
           <Button
-            className="bg-content1 border border-default-100 "
+            className="bg-content1 border border-default-100"
             radius="lg"
             startContent={<AdjustmentsHorizontalIcon className="w-5 h-5" />}
             variant="bordered"
-            onPress={() => setShowMobileFilters((v) => !v)}
+            onPress={() => setIsDrawerOpen(true)}
           >
-            {showMobileFilters ? "Hide Filters" : "Job Filters"}
+            Job Filters
           </Button>
         </div>
+        {/* Mobile Drawer */}
+        <MobileFiltersDrawer
+          isDrawerOpen={isDrawerOpen}
+          setIsDrawerOpen={setIsDrawerOpen}
+        />
 
         <div className="md:mt-10 grid grid-cols-1 lg:grid-cols-4 gap-8">
-          <aside
-            className={`${
-              showMobileFilters ? "block" : "hidden"
-            } lg:block lg:col-span-1`}
-          >
+          <aside className="hidden lg:block lg:col-span-1">
             <JobsFilters />
           </aside>
 
