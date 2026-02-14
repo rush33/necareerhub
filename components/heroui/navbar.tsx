@@ -95,7 +95,7 @@ export const Navbar = async () => {
             <ThemeSwitch />
             <Button
               as={NextLink}
-              className="font-medium bg-violet-500 dark:text-white"
+              className="font-bold text-white bg-violet-500"
               href="/login"
               size="sm"
               variant="shadow"

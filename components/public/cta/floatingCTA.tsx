@@ -35,10 +35,9 @@ export default function FloatingCTA() {
         className={clsx(
           "transition-all duration-300",
           open
-            ? "opacity-100 translate-y-0"
+            ? "opacity-100 translate-y-0 bg-green-500"
             : "opacity-0 translate-y-4 pointer-events-none",
         )}
-        color="success"
         href={WHATSAPP_LINK}
         rel="noopener noreferrer"
         startContent={<FaWhatsapp />}
@@ -49,7 +48,7 @@ export default function FloatingCTA() {
       </Button>
 
       <Button
-        className="font-medium shadow-xl transition-transform duration-300 bg-green-400 text-white
+        className="font-medium shadow-xl transition-transform duration-300 bg-green-400 dark:bg-green-600 text-white
     "
         radius="md"
         variant="solid"
