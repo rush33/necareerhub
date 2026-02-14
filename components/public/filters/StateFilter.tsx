@@ -33,13 +33,21 @@ export default function StateFilter() {
   };
 
   return (
-    <DropdownField
-      isDisabled={isPending}
-      options={STATE_OPTIONS}
-      selectedLabel={selectedLabel}
-      selectedState={selectedState}
-      title="Select state"
-      onSelectionChange={onSelect}
-    />
+    <>
+      <label
+        className="text-small font-bold text-default-600 mb-2 block"
+        htmlFor="state-filter"
+      >
+        State
+      </label>
+      <DropdownField
+        isDisabled={isPending}
+        options={STATE_OPTIONS}
+        selectedLabel={selectedLabel}
+        selectedState={selectedState}
+        title="Select state"
+        onSelectionChange={onSelect}
+      />
+    </>
   );
 }

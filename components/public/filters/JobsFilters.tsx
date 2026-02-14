@@ -30,8 +30,8 @@ const JobsFilters = () => {
     params.delete("qualification");
     params.delete("page");
 
-    // OPTIONAL: also clear search query
-    // params.delete("q");
+    // also clear search query
+    params.delete("q");
 
     const query = params.toString();
 
@@ -64,15 +64,7 @@ const JobsFilters = () => {
 
             <Divider />
 
-            <div>
-              <label
-                className="text-small font-bold text-default-600 mb-2 block"
-                htmlFor="state-filter"
-              >
-                State
-              </label>
-              <StateFilter />
-            </div>
+            <StateFilter />
 
             <Divider />
 
@@ -80,12 +72,6 @@ const JobsFilters = () => {
 
             <Divider />
 
-            <label
-              className="text-small font-bold text-default-600 mb-2 block"
-              htmlFor="qualification-filter"
-            >
-              Minimum Qualification
-            </label>
             <QualificationFilter />
           </CardBody>
         </Card>

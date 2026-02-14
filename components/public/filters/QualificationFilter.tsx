@@ -37,14 +37,22 @@ const QualificationFilter = () => {
   };
 
   return (
-    <DropdownField
-      isDisabled={isPending}
-      options={QUALIFICATIONS}
-      selectedLabel={selectedLabel}
-      selectedState={selectedQual}
-      title="Select qualification"
-      onSelectionChange={onSelect}
-    />
+    <>
+      <label
+        className="text-small font-bold text-default-600 mb-2 block"
+        htmlFor="qualification-filter"
+      >
+        Minimum Qualification
+      </label>
+      <DropdownField
+        isDisabled={isPending}
+        options={QUALIFICATIONS}
+        selectedLabel={selectedLabel}
+        selectedState={selectedQual}
+        title="Select qualification"
+        onSelectionChange={onSelect}
+      />
+    </>
   );
 };
 
