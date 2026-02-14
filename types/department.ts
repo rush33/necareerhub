@@ -8,3 +8,8 @@ export type SelectDepartmentOption = {
   id: string;
   name: string;
 };
+
+export type Departments = {
+  name: string;
+  logo: string;
+};
