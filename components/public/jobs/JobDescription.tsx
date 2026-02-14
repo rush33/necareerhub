@@ -25,8 +25,8 @@ export default function JobDescription({ content }: JobDescriptionProps) {
         prose-headings:mt-4
         
         /* Specific Heading Sizes for your H3 usage */
-        prose-h2:text-xl prose-h2:border-b prose-h2:border-default-200 prose-h2:pb-2
-        prose-h3:text-lg prose-h3:text-primary-600
+        prose-h2:text-xl prose-h2:text-primary-600 prose-h2:border-b prose-h2:border-default-200 prose-h2:pb-2
+        prose-h3:text-lg
         
         /* Paragraphs & Strong Text */
         prose-p:my-2 
