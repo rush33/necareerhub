@@ -56,26 +56,6 @@ export type JobPageProps = {
   params: Promise<{ id: string }>;
 };
 
-//backend logic
-// export interface Job {
-//   title: string;
-//   department_id: string;
-//   category: string;
-//   sub_category: string;
-//   state: string;
-//   min_qualification: string;
-//   overview: string;
-//   description: string;
-//   application_fee: number;
-//   advertisement_url: Advertisements[];
-//   source_website: string;
-//   last_date: string;
-//   keywords: string[];
-//   apply_url: string;
-//   is_active: boolean;
-//   created_at: string;
-// }
-
 //for frontend
 export interface JobDetails {
   id: string;
