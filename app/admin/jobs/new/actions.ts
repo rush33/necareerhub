@@ -1,11 +1,16 @@
 /* eslint-disable no-console */
 "use server";
 
+import { mapJobToDb } from "@/lib/jobs/mappers";
 import { JobPostingSchema } from "@/lib/jobs/schemas";
+import { formatTelegramPost } from "@/lib/social/job-template";
+import { sendTelegramMessage } from "@/lib/social/telegram";
 import { supabaseAdmin } from "@/lib/supabase/admin";
+import { parseJsonSafe } from "@/utils/helpers";
 
 export async function createJobPosting(formData: FormData) {
-  console.log("entered server action");
+  console.log("🚀 [ACTION START] createJobPosting invoked");
+
   const rawData = {
     title: formData.get("title"),
     department_id: formData.get("department_id"),
@@ -17,64 +22,110 @@ export async function createJobPosting(formData: FormData) {
     description: formData.get("description"),
     application_fee: Number(formData.get("application_fee")),
     apply_url: formData.get("apply_url"),
-    source_website: formData.get("source_website") || "",
+    source_website: formData.get("source_website"),
     last_date: formData.get("last_date"),
-    keywords: (formData.get("keywords") as string)
-      .split(",")
-      .map((k) => k.trim())
-      .filter(Boolean),
-    advertisement_url: JSON.parse(formData.get("noticeLinks") as string),
-    is_active: true,
-    created_at: new Date().toISOString(),
+    keywords: (formData.get("keywords") as string)?.split(",") ?? [],
+    advertisement_url: parseJsonSafe(formData.get("noticeLinks")),
   };
+
+  // LOG 1: Check what came from the form
+  console.log("📦 [DATA] Parsed Raw Data:", JSON.stringify(rawData, null, 2));
 
   const parsed = JobPostingSchema.safeParse(rawData);
 
-  console.log("final job", parsed);
-
-  console.log("final job", parsed.data);
-
   if (!parsed.success) {
+    // LOG 2: Check validation errors
+    console.error(
+      "❌ [VALIDATION FAIL] Zod Errors:",
+      JSON.stringify(parsed.error.flatten().fieldErrors, null, 2),
+    );
+
     return {
       success: false,
-      errors: parsed.error.flatten().fieldErrors,
-      values: rawData, // 🔑 send back values
+      message: "Please fix the highlighted fields",
+      fieldErrors: parsed.error.flatten().fieldErrors,
+      values: rawData,
     };
   }
 
-  // DB insert here
   const job = parsed.data;
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const { error } = await supabaseAdmin.from("jobs").insert({
-    title: job.title,
-    department_id: job.department_id,
 
-    category: job.category,
-    sub_category: job.sub_category,
-    state: job.state,
+  console.log("✅ [VALIDATION OK] Payload valid. Inserting to DB...");
 
-    min_qualification: job.min_qualification,
+  // LOG 3: Inspect the mapped payload (Use 'any' cast in console only to avoid TS noise)
+  try {
+    console.log(
+      "💾 [DB PAYLOAD] Sending:",
+      JSON.stringify(mapJobToDb(job), null, 2),
+    );
+  } catch (e) {
+    console.warn("⚠️ [LOG WARNING] Could not stringify payload:", e);
+  }
 
-    overview: job.overview,
-    description: job.description,
+  const { data, error } = await supabaseAdmin
+    .from("jobs")
+    .insert(mapJobToDb(job))
+    .select(
+      `
+      id,
+      title,
+      last_date,
+      departments(name)
+    `,
+    )
+    .single();
 
-    application_fee: job.application_fee,
+  if (error) {
+    // LOG 4: Check exact DB error
+    console.error(
+      "❌ [DB ERROR] Supabase response:",
+      JSON.stringify(error, null, 2),
+    );
 
-    advertisement_url: job.advertisement_url, // JSONB
-    source_website: job.source_website || null,
+    return {
+      success: false,
+      message: "Database refused to cooperate. Try again.",
+    };
+  }
 
-    last_date: job.last_date,
+  if (!data) {
+    console.error("❌ [DB ERROR] Insert succeeded but returned no data.");
 
-    keywords: job.keywords,
+    return {
+      success: false,
+      message: "Database refused to cooperate. Try again.",
+    };
+  }
 
-    apply_url: job.apply_url,
+  console.log("✅ [DB SUCCESS] Job ID created:", data.id);
 
-    is_active: job.is_active,
-    created_at: job.created_at,
-  });
+  const telegramJob = {
+    id: data.id,
+    title: data.title,
+    lastDate: data.last_date,
+    // @ts-ignore: Keep your existing logic, ignoring TS checks for logging purposes
+    departmentName: data.departments?.[0]?.name ?? "NE Career Hub",
+  };
 
-  // if (error) throw error;
-  console.log("✅ Job created:", job.title);
+  const message = formatTelegramPost(telegramJob);
 
-  return { success: true };
+  console.log("📢 [TELEGRAM] Message Preview:", message);
+
+  try {
+    await sendTelegramMessage(message);
+    console.log("✅ [TELEGRAM] Message sent.");
+  } catch (error) {
+    console.error("⚠️ [TELEGRAM FAIL] Error:", error);
+
+    return {
+      success: true,
+      message: "Job saved but Telegram post failed",
+    };
+  }
+
+  return {
+    success: true,
+    message: "Job published successfully",
+    telegramPreview: message,
+  };
 }
