@@ -1,9 +1,14 @@
-import { AdvertisementsJson, DbJob, DbJobWithDepartment } from "@/types/db";
+import {
+  AdvertisementsJson,
+  DbJob,
+  DbJobCardRow,
+  DbJobWithDepartment,
+} from "@/types/db";
 import { JobCardProps, JobDetails } from "@/types/job";
 
 import { AdvertisementsUrlSchema, JobFormValues } from "./schemas";
 
-export function mapToJobCard(job: any): JobCardProps {
+export function mapToJobCard(job: DbJobCardRow): JobCardProps {
   return {
     id: job.id,
     title: job.title,
@@ -53,7 +58,7 @@ export function mapDbToJobDetails(row: DbJobWithDepartment): JobDetails {
     keywords: row.keywords,
     createdAt: row.created_at,
     departmentName: row.departments.name,
-    departmentLogo: row.departments.logo,
+    departmentLogo: row.departments.image_url,
     minQualification: row.min_qualification,
     applicationFee: row.application_fee,
     subCategory: row.sub_category,
