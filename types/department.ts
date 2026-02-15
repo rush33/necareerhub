@@ -11,5 +11,5 @@ export type SelectDepartmentOption = {
 
 export type Departments = {
   name: string;
-  logo: string;
+  image_url: string;
 };
