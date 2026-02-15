@@ -52,10 +52,6 @@ export function NavbarProfileDropdown({
           </div>
         </DropdownItem>
 
-        <DropdownItem key="jobs" as={NextLink} href="/">
-          Jobs
-        </DropdownItem>
-
         <DropdownItem key="blog" as={NextLink} href="/blog">
           Blog
         </DropdownItem>

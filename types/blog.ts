@@ -11,9 +11,11 @@ export type Author = {
   avatar: string | null;
 };
 
-export type BlogPageProps = {
-  params: Promise<{ slug: string }>;
-};
+export interface BlogPageProps {
+  params: Promise<{
+    slug: string;
+  }>;
+}
 
 export type BlogCard = {
   id: string;

@@ -1,4 +1,4 @@
-import { title, subtitle } from "@/components/heroui/primitives";
+import { title } from "@/components/heroui/primitives";
 
 const Hero = () => {
   return (
@@ -13,7 +13,7 @@ const Hero = () => {
           starts here
         </h1>
 
-        <div className={subtitle({ class: "mt-4" })}>
+        <div className="text-sm md:text-base mt-4 text-default-600">
           Direct advertisements, accurate details and easy applications for all
           8 states.
         </div>

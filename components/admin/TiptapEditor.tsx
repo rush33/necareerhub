@@ -158,7 +158,8 @@ export default function TiptapEditor({ content, onChange }: TiptapEditorProps) {
     editorProps: {
       attributes: {
         // Tailwind Typography (Prose) classes to make it look good while editing
-        class: "prose prose-sm max-w-none focus:outline-none min-h-[150px] p-4",
+        class:
+          "prose dark:prose-invert prose-sm max-w-none focus:outline-none min-h-[150px] p-4",
       },
     },
     onUpdate: ({ editor }) => {

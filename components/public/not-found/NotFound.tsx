@@ -1,10 +1,11 @@
-import { title } from "@/components/heroui/primitives";
 import {
   ArrowLeftIcon,
   ExclamationTriangleIcon,
 } from "@heroicons/react/24/outline";
 import Link from "next/link";
 import { button as buttonStyles } from "@heroui/theme";
+
+import { title } from "@/components/heroui/primitives";
 
 const NotFound = ({ label }: { label: string }) => {
   return (

@@ -1,5 +1,3 @@
-import { Button } from "@heroui/button";
-
 import { JobListingProps } from "@/types/job";
 
 import JobCard from "./JobCard";
@@ -22,13 +20,13 @@ const JobsListings = ({ jobs }: JobListingProps) => {
         )}
       </div>
 
-      {jobs.length > 0 && (
+      {/* {jobs.length > 0 && (
         <div className="flex justify-center mt-8">
           <Button color="primary" variant="flat">
             View More Jobs
           </Button>
         </div>
-      )}
+      )} */}
     </main>
   );
 };

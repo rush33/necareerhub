@@ -62,12 +62,12 @@ const JobCard = ({
 
       {/* Mobile metadata */}
       <div className="flex md:hidden items-center justify-between gap-2 mt-3">
-        <Chip size="sm" variant="flat">
-          {categoryLabel}
-        </Chip>
         <span className="text-xs text-danger-600 font-medium">
           Last Date: {formattedDate}
         </span>
+        <Chip size="sm" variant="flat">
+          {categoryLabel}
+        </Chip>
       </div>
 
       <Button

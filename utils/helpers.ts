@@ -49,3 +49,12 @@ export const normalizeUrl = (value: unknown) => {
 
 export const getLabelFromValue = (options: LabelValueOptions, value?: string) =>
   options.find((o) => o.value === value)?.label ?? value;
+
+export const parseJsonSafe = (value: FormDataEntryValue | null) => {
+  if (!value || typeof value !== "string") return undefined;
+  try {
+    return JSON.parse(value);
+  } catch {
+    return undefined;
+  }
+};
