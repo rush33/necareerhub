@@ -31,7 +31,7 @@ const JobsFilters = () => {
     params.delete("page");
 
     // also clear search query
-    params.delete("q");
+    // params.delete("q");
 
     const query = params.toString();
 
