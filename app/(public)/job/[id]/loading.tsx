@@ -5,6 +5,9 @@ export default function Loading() {
   return (
     <div className="max-w-7xl mx-auto pb-24 grid grid-cols-1 lg:grid-cols-3 gap-6">
       <div className="lg:col-span-2 space-y-6">
+        <div className="hidden md:flex">
+          <Skeleton className="h-7 w-20 rounded-lg" />
+        </div>
         {/* Job title */}
         <div className="border border-default-200 rounded-xl p-4 bg-content1">
           <div className="flex items-start justify-between gap-4">
@@ -90,7 +93,7 @@ export default function Loading() {
       </div>
 
       {/* ACTION SIDEBAR */}
-      <aside className="hidden lg:block sticky top-24 h-fit">
+      <aside className="hidden lg:block sticky top-36 h-fit">
         <div className="border border-default-200 rounded-xl p-6 bg-content1 space-y-4">
           {/* Title */}
           <Skeleton className="h-6 w-40 rounded-md" />

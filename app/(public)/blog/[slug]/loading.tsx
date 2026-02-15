@@ -4,17 +4,17 @@ export default function BlogLoading() {
   return (
     <article className="md:py-10">
       {/* HERO HEADER SKELETON */}
-      <header className="mx-auto max-w-4xl px-4 text-center">
+      <header className="mx-auto max-w-3xl px-4">
         {/* Title Skeleton */}
-        <div className="flex flex-col items-center gap-3">
-          <Skeleton className="h-8 w-3/4 rounded-lg sm:h-10 md:h-12" />
-          <Skeleton className="h-8 w-2/3 rounded-lg sm:h-10 md:hidden" />
+        <div className="space-y-3">
+          <Skeleton className="h-8 w-3/4 rounded-lg sm:h-10 md:h-10" />
+          <Skeleton className="h-8 w-1/2 rounded-lg sm:h-10 md:h-10" />
         </div>
 
         {/* Author Info Skeleton */}
-        <div className="mt-6 flex items-center justify-center gap-4">
-          <Skeleton className="h-10 w-10 flex-shrink-0 rounded-full" />
-          <div className="flex flex-col gap-2 text-left">
+        <div className="mt-6 flex items-center gap-4">
+          <Skeleton className="h-8 w-8 rounded-full flex-shrink-0" />
+          <div className="flex flex-col gap-2 flex-1">
             <Skeleton className="h-4 w-32 rounded-lg" />
             <Skeleton className="h-3 w-40 rounded-lg" />
           </div>
@@ -25,48 +25,62 @@ export default function BlogLoading() {
 
       {/* CONTENT SKELETON */}
       <section className="mx-auto max-w-3xl px-4">
-        <div className="space-y-4">
-          {/* Paragraph skeletons */}
-          <Skeleton className="h-4 w-full rounded-lg" />
-          <Skeleton className="h-4 w-full rounded-lg" />
-          <Skeleton className="h-4 w-5/6 rounded-lg" />
+        <div className="space-y-6">
+          {/* First paragraph */}
+          <div className="space-y-3">
+            <Skeleton className="h-4 w-full rounded-lg" />
+            <Skeleton className="h-4 w-full rounded-lg" />
+            <Skeleton className="h-4 w-4/5 rounded-lg" />
+          </div>
 
-          <div className="py-4" />
+          {/* Heading */}
+          <Skeleton className="h-7 w-2/3 rounded-lg mt-10" />
 
-          {/* Heading skeleton */}
-          <Skeleton className="h-7 w-2/3 rounded-lg" />
+          {/* Second paragraph */}
+          <div className="space-y-3">
+            <Skeleton className="h-4 w-full rounded-lg" />
+            <Skeleton className="h-4 w-full rounded-lg" />
+            <Skeleton className="h-4 w-full rounded-lg" />
+            <Skeleton className="h-4 w-3/4 rounded-lg" />
+          </div>
 
-          <div className="py-2" />
+          {/* Subheading */}
+          <Skeleton className="h-6 w-1/2 rounded-lg mt-8" />
 
-          {/* More paragraph skeletons */}
-          <Skeleton className="h-4 w-full rounded-lg" />
-          <Skeleton className="h-4 w-full rounded-lg" />
-          <Skeleton className="h-4 w-4/5 rounded-lg" />
+          {/* Third paragraph */}
+          <div className="space-y-3">
+            <Skeleton className="h-4 w-full rounded-lg" />
+            <Skeleton className="h-4 w-full rounded-lg" />
+            <Skeleton className="h-4 w-5/6 rounded-lg" />
+          </div>
 
-          <div className="py-4" />
+          {/* Another heading */}
+          <Skeleton className="h-7 w-3/5 rounded-lg mt-10" />
 
-          {/* Another heading skeleton */}
-          <Skeleton className="h-7 w-1/2 rounded-lg" />
+          {/* Fourth paragraph */}
+          <div className="space-y-3">
+            <Skeleton className="h-4 w-full rounded-lg" />
+            <Skeleton className="h-4 w-full rounded-lg" />
+            <Skeleton className="h-4 w-full rounded-lg" />
+            <Skeleton className="h-4 w-2/3 rounded-lg" />
+          </div>
 
-          <div className="py-2" />
+          {/* Subheading */}
+          <Skeleton className="h-6 w-2/5 rounded-lg mt-8" />
 
-          {/* More content skeletons */}
-          <Skeleton className="h-4 w-full rounded-lg" />
-          <Skeleton className="h-4 w-full rounded-lg" />
-          <Skeleton className="h-4 w-full rounded-lg" />
-          <Skeleton className="h-4 w-3/4 rounded-lg" />
+          {/* Fifth paragraph */}
+          <div className="space-y-3">
+            <Skeleton className="h-4 w-full rounded-lg" />
+            <Skeleton className="h-4 w-full rounded-lg" />
+            <Skeleton className="h-4 w-4/5 rounded-lg" />
+          </div>
 
-          <div className="py-4" />
-
-          {/* Code block skeleton */}
-          <Skeleton className="h-32 w-full rounded-lg" />
-
-          <div className="py-4" />
-
-          {/* Final paragraphs */}
-          <Skeleton className="h-4 w-full rounded-lg" />
-          <Skeleton className="h-4 w-full rounded-lg" />
-          <Skeleton className="h-4 w-2/3 rounded-lg" />
+          {/* Last paragraph */}
+          <div className="space-y-3">
+            <Skeleton className="h-4 w-full rounded-lg" />
+            <Skeleton className="h-4 w-full rounded-lg" />
+            <Skeleton className="h-4 w-3/5 rounded-lg" />
+          </div>
         </div>
       </section>
     </article>
