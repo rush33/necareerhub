@@ -51,8 +51,8 @@ export default function JobListingsSkeleton() {
             </div>
 
             {/* CTA */}
-            <div className="flex justify-center py-3">
-              <Skeleton className="h-8 w-32 rounded-lg" />
+            <div className="flex justify-center py-2">
+              <Skeleton className="h-4 w-24 rounded-lg" />
             </div>
           </div>
         </div>
