@@ -1,0 +1,55 @@
+import { ArrowTopRightOnSquareIcon } from "@heroicons/react/24/outline";
+import { Button } from "@heroui/button";
+import { Popover, PopoverTrigger, PopoverContent } from "@heroui/popover";
+import Link from "next/link";
+
+export const AdvertisementButton = ({
+  advertisementUrl,
+  variant = "bordered",
+}: {
+  advertisementUrl: { url: string; label?: string }[];
+  variant?: "bordered" | "solid" | "light" | "faded";
+}) => {
+  if (advertisementUrl.length === 0) return null;
+
+  if (advertisementUrl.length === 1) {
+    return (
+      <Button
+        as={Link}
+        endContent={<ArrowTopRightOnSquareIcon className="h-4 w-4" />}
+        href={advertisementUrl[0].url}
+        target="_blank"
+        variant={variant}
+      >
+        {advertisementUrl[0].label ?? "View Advertisement"}
+      </Button>
+    );
+  }
+
+  return (
+    <Popover placement="bottom-start">
+      <PopoverTrigger>
+        <Button variant={variant}>
+          View Advertisements ({advertisementUrl.length})
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent>
+        <div className="flex flex-col gap-2 p-2 min-w-[200px]">
+          {advertisementUrl.map((ad, idx) => (
+            <Button
+              key={idx}
+              as={Link}
+              className="justify-start"
+              endContent={<ArrowTopRightOnSquareIcon className="h-4 w-4" />}
+              href={ad.url}
+              target="_blank"
+              variant="flat"
+            >
+              {ad.label ?? `Advertisement ${idx + 1}`}
+            </Button>
+          ))}
+        </div>
+      </PopoverContent>
+    </Popover>
+  );
+};
