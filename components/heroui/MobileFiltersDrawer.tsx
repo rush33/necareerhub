@@ -1,10 +1,14 @@
 "use client";
-import { XMarkIcon } from "@heroicons/react/24/solid";
-import { Button } from "@heroui/button";
-import { Drawer, DrawerContent, DrawerBody } from "@heroui/drawer";
+import {
+  Drawer,
+  DrawerContent,
+  DrawerBody,
+  DrawerFooter,
+} from "@heroui/drawer";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import { Divider } from "@heroui/divider";
 import { AdjustmentsHorizontalIcon } from "@heroicons/react/24/outline";
+import { Button } from "@heroui/button";
 
 import { MobileFiltersProps } from "@/types/filters";
 
@@ -32,8 +36,7 @@ const MobileFiltersDrawer = ({
     params.delete("category");
     params.delete("qualification");
     params.delete("page");
-
-    params.delete("q");
+    // params.delete("q");
 
     const query = params.toString();
 
@@ -56,18 +59,27 @@ const MobileFiltersDrawer = ({
             Filters
           </div>
 
-          <div className="space-y-6 mb-12">
+          <div className="space-y-6 pb-4">
             <StateFilter />
-
             <Divider />
-
             <JobCategoryFilter />
-
             <Divider />
-
             <QualificationFilter />
           </div>
         </DrawerBody>
+
+        {hasActiveFilters && (
+          <DrawerFooter className="border-t border-default-200 px-4 py-4">
+            <Button
+              className="w-full"
+              color="primary"
+              variant="solid"
+              onPress={handleResetFilters}
+            >
+              Clear Filters
+            </Button>
+          </DrawerFooter>
+        )}
       </DrawerContent>
     </Drawer>
   );
