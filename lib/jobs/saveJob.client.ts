@@ -31,3 +31,26 @@ export async function toggleSaveJob(
 
   return !isSaved;
 }
+
+export async function getJobForOG(id: string) {
+  const supabase = createClient();
+  const { data } = await supabase
+    .from("jobs")
+    .select(
+      `
+      title,
+      last_date,
+      departments(image_url)
+    `,
+    )
+    .eq("id", id)
+    .single();
+
+  if (!data) return null;
+
+  return {
+    title: data.title,
+    last_date: data.last_date,
+    department_logo: data.departments?.[0]?.image_url ?? "",
+  };
+}
