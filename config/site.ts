@@ -6,9 +6,13 @@ export const siteConfig = {
     "Find verified government and Public Sector jobs across North East India with NE Career Hub. Browse Assam and other NE state job notifications by category, qualification, and deadline.",
   url: "https://necareerhub.in",
   navItems: [
+    // {
+    //   label: "Home",
+    //   href: "/",
+    // },
     {
-      label: "All Jobs",
-      href: "/",
+      label: "Saved Jobs",
+      href: "/saved",
     },
     {
       label: "Blog",
@@ -21,8 +25,12 @@ export const siteConfig = {
   ],
   navMenuItems: [
     {
-      label: "All Jobs",
+      label: "Home",
       href: "/",
+    },
+    {
+      label: "Saved Jobs",
+      href: "/saved",
     },
     {
       label: "Blog",
