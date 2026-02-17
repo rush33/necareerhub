@@ -11,9 +11,10 @@ export default function JobDescription({ content }: JobDescriptionProps) {
       className="border border-default-100 rounded-xl p-4 bg-content1"
       shadow="none"
     >
-      <div className="text-default-700 leading-relaxed">
-        <article
-          className="
+      <div className="overflow-x-auto">
+        <div className="text-default-700 leading-relaxed">
+          <article
+            className="
         /* Base Typography */
         prose prose-sm sm:prose-base max-w-none 
         text-default-700
@@ -25,7 +26,7 @@ export default function JobDescription({ content }: JobDescriptionProps) {
         prose-headings:mt-4
         
         /* Specific Heading Sizes for your H3 usage */
-        prose-h2:text-xl prose-h2:text-primary-600 prose-h2:border-b prose-h2:border-default-200 prose-h2:pb-2
+        prose-h2:text-xl prose-h3:text-primary-600 prose-h2:border-b prose-h2:border-default-200 prose-h2:pb-2
         prose-h3:text-lg
         
         /* Paragraphs & Strong Text */
@@ -76,9 +77,10 @@ prose-td:leading-snug  /* Tighter line height for text inside cells */
           prose-tr:hover:bg-default-50 
           prose-tr:transition-colors
       "
-          // eslint-disable-next-line react/jsx-sort-props
-          dangerouslySetInnerHTML={{ __html: content }}
-        />
+            // eslint-disable-next-line react/jsx-sort-props
+            dangerouslySetInnerHTML={{ __html: content }}
+          />
+        </div>
       </div>
     </Card>
   );
