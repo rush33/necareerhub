@@ -1,7 +1,5 @@
 import { AdvertisementsJson, DbJob, DbJobCardRow } from "@/types/db";
-import { JobCardProps, JobDetails } from "@/types/job";
-
-import { JobFormValues } from "./schemas";
+import { JobCardProps, JobDetails, JobPayload } from "@/types/job";
 
 export function mapToJobCard(job: DbJobCardRow): JobCardProps {
   const dept = Array.isArray(job.departments)
@@ -10,6 +8,7 @@ export function mapToJobCard(job: DbJobCardRow): JobCardProps {
 
   return {
     id: job.id,
+    slug: job.slug,
     title: job.title,
     category: job.category,
     lastDate: job.last_date,
@@ -21,6 +20,7 @@ export function mapToJobCard(job: DbJobCardRow): JobCardProps {
 export function mapJobDetails(data: any): JobDetails {
   return {
     id: data.id,
+    slug: data.slug,
     title: data.title,
     advertisementUrl: data.advertisement_url,
     category: data.category,
@@ -40,7 +40,7 @@ export function mapJobDetails(data: any): JobDetails {
   };
 }
 
-export function mapJobToDb(job: JobFormValues): Omit<DbJob, "id"> {
+export function mapJobToDb(job: JobPayload): Omit<DbJob, "id"> {
   return {
     ...job,
     advertisement_url: job.advertisement_url as AdvertisementsJson,

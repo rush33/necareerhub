@@ -1,5 +1,9 @@
+import { z } from "zod";
+
+import { JobPostingSchema } from "@/lib/jobs/schemas";
+
 export type FetchJobWithIdParams = {
-  id: string;
+  slug: string;
 };
 
 export type JobCategory = "GOVT" | "PSU" | "Banking";
@@ -7,6 +11,7 @@ export type JobCategory = "GOVT" | "PSU" | "Banking";
 export interface JobCardProps {
   id: string;
   title: string;
+  slug: string;
   category: string;
   lastDate: string;
   departmentName: string;
@@ -64,12 +69,13 @@ export type JobSearchParams = {
 };
 
 export type JobPageProps = {
-  params: Promise<{ id: string }>;
+  params: Promise<{ slug: string }>;
 };
 
 //for frontend
 export interface JobDetails {
   id: string;
+  slug: string;
   title: string;
   advertisementUrl: Advertisements[];
   category: string;
@@ -89,7 +95,7 @@ export interface JobDetails {
 }
 
 export type TelegramJob = {
-  id: string;
+  slug: string;
   title: string;
   departmentName: string;
   lastDate: string;
@@ -100,4 +106,10 @@ export type CreateJobState = {
   message?: string;
   fieldErrors?: Record<string, string[]>;
   values?: Record<string, unknown>;
+};
+
+export type JobFormValues = z.infer<typeof JobPostingSchema>;
+
+export type JobPayload = JobFormValues & {
+  slug: string;
 };

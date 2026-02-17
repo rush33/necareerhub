@@ -1,5 +1,7 @@
 "use server";
 
+import slugify from "slugify";
+
 import { mapJobToDb } from "@/lib/jobs/mappers";
 import { JobPostingSchema } from "@/lib/jobs/schemas";
 import { formatTelegramPost } from "@/lib/social/job-template";
@@ -8,6 +10,12 @@ import { supabaseAdmin } from "@/lib/supabase/admin";
 import { parseJsonSafe } from "@/utils/helpers";
 
 export async function createJobPosting(formData: FormData) {
+  const generateShortId = () => Math.random().toString(36).substring(2, 6);
+  const title = formData.get("title") as string;
+  let slug = slugify(title, { lower: true, strict: true, trim: true });
+
+  slug = `${slug}-${generateShortId()}`;
+
   const rawData = {
     title: formData.get("title"),
     department_id: formData.get("department_id"),
@@ -40,11 +48,12 @@ export async function createJobPosting(formData: FormData) {
 
   const { data, error } = await supabaseAdmin
     .from("jobs")
-    .insert(mapJobToDb(job))
+    .insert(mapJobToDb({ ...job, slug: slug }))
     .select(
       `
       id,
       title,
+      slug,
       last_date,
       departments(name)
     `,
@@ -61,9 +70,9 @@ export async function createJobPosting(formData: FormData) {
   }
 
   const telegramJob = {
-    id: data.id,
     title: data.title,
     lastDate: data.last_date,
+    slug: data.slug,
     // @ts-expect-error: Supabase types infer array, but response is 1:1 object due to query structure
     departmentName: data.departments?.name ?? "NE Career Hub",
   };

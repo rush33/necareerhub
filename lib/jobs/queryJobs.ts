@@ -12,6 +12,7 @@ export async function queryJobs(
     .select(
       `
       id,
+      slug,
       title,
       category,
       last_date,

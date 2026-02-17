@@ -21,8 +21,8 @@ export async function fetchJobs(params: JobSearchParams) {
   return data.map(mapToJobCard);
 }
 
-export async function fetchJobById({
-  id,
+export async function fetchJobBySlug({
+  slug,
 }: FetchJobWithIdParams): Promise<JobDetails | null> {
   const supabase = await createServerSupabaseClient();
 
@@ -30,6 +30,7 @@ export async function fetchJobById({
     .from("jobs")
     .select(
       `id,
+      slug,
       title,
       category,
       overview,
@@ -50,7 +51,7 @@ export async function fetchJobById({
       ),
       saved_jobs!left ( job_id )`,
     )
-    .eq("id", id)
+    .eq("slug", slug)
     .eq("is_active", true)
     .single();
 
@@ -75,6 +76,7 @@ export async function getSavedJobs() {
       saved_at,
       jobs (
         id,
+        slug,
         title,
         category,
         last_date,
