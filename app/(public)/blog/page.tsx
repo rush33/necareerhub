@@ -12,9 +12,9 @@ export default async function BlogPage() {
 
   return (
     <div className="mx-auto max-w-4xl px-4 space-y-6">
-      <h1 className={title()}>Blog</h1>
+      <h1 className={`${title()} text-center`}>Blog</h1>
 
-      <div className="grid gap-4 mt-10">
+      <div className="grid gap-4 mt-6 md:mt-10">
         {blogs.map((blog) => (
           <Link key={blog.id} href={`/blog/${blog.slug}`}>
             <Card

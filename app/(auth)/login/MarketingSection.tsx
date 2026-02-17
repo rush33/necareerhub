@@ -25,35 +25,39 @@ const MarketingSection = () => {
           </span>
         </h1>
 
-        {/* Subheading */}
-        <p className="mt-4 text-sm text-white/70 md:mt-6 md:text-base">
-          Create an account to get:
-        </p>
+        <div className="flex flex-col">
+          {/* Subheading */}
+          <p className="mt-4 text-sm text-white/70  md:text-base md:text-left">
+            Create an account to get:
+          </p>
 
-        {/* Features List - centered on mobile */}
-        <div className="mt-4 inline-block space-y-2 text-left text-sm md:mt-6 md:space-y-3 md:text-base">
-          <div className="flex items-start gap-3">
-            <span className="mt-0.5 text-violet-400">✔</span>
-            <p className="text-white/70">
-              <span className="font-semibold text-white">Job alerts 🔔</span>{" "}
-              for your career sectors
-            </p>
-          </div>
+          {/* Features List - centered on mobile */}
+          <div className="mt-4 inline-block space-y-2 text-left text-sm  md:space-y-3 md:text-base">
+            <div className="flex items-start gap-3">
+              <span className="mt-0.5 text-violet-400">✔</span>
+              <p className="text-white/70">
+                <span className="font-semibold text-white">Job alerts 🔔</span>{" "}
+                for your career sectors
+              </p>
+            </div>
 
-          <div className="flex items-start gap-3">
-            <span className="mt-0.5 text-violet-400">✔</span>
-            <p className="text-white/70">
-              <span className="font-semibold text-white">Reminders 🗓️</span>{" "}
-              before last dates for saved jobs
-            </p>
-          </div>
+            <div className="flex items-start gap-3">
+              <span className="mt-0.5 text-violet-400">✔</span>
+              <p className="text-white/70">
+                <span className="font-semibold text-white">Save Jobs 📌</span>{" "}
+                and get{" "}
+                <span className="font-semibold text-white">reminders 🗓️</span>{" "}
+                before last dates
+              </p>
+            </div>
 
-          <div className="flex items-start gap-3">
-            <span className="mt-0.5 text-violet-400">✔</span>
-            <p className="text-white/70">
-              Only relevant updates —{" "}
-              <span className="font-semibold text-white">no spam</span>
-            </p>
+            <div className="flex items-start gap-3">
+              <span className="mt-0.5 text-violet-400">✔</span>
+              <p className="text-white/70">
+                Only relevant updates —{" "}
+                <span className="font-semibold text-white">no spam</span>
+              </p>
+            </div>
           </div>
         </div>
       </div>
