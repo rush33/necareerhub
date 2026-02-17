@@ -15,7 +15,6 @@ export async function queryJobs(
       title,
       category,
       last_date,
-      keywords,
       created_at,
       is_active,
       departments (

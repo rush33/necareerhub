@@ -1,0 +1,32 @@
+import { title } from "@/components/heroui/primitives";
+import JobCard from "@/components/public/jobs/JobCard";
+import { getSavedJobs } from "@/lib/jobs/jobs";
+
+export default async function BlogPage() {
+  const savedJobs = await getSavedJobs();
+
+  if (!savedJobs.length) {
+    return (
+      <div className="mt-6 p-6 text-center text-muted-foreground">
+        You haven’t saved any jobs yet.
+      </div>
+    );
+  }
+
+  return (
+    <div className="mx-auto max-w-4xl px-4 space-y-6">
+      <h1 className={title()}>Saved Jobs</h1>
+
+      <div className="grid gap-4 mt-4 md:mt-10">
+        <div className="flex flex-col gap-4">
+          {savedJobs.length > 0 &&
+            savedJobs.map((job) => (
+              <div key={job.job.id} className="w-full">
+                <JobCard key={job.job.id} {...job.job} />
+              </div>
+            ))}
+        </div>
+      </div>
+    </div>
+  );
+}

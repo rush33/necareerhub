@@ -10,9 +10,11 @@ import JobSaveButton from "./JobSaveButton";
 export const JobDetailsActionButtons = ({
   job,
   isMobile = false,
+  isLoggedIn,
 }: {
   job: JobDetailsProps["job"];
   isMobile?: boolean;
+  isLoggedIn: boolean;
 }) => {
   // ---------------------------------------------------------
   // 1. MOBILE LAYOUT:
@@ -20,7 +22,12 @@ export const JobDetailsActionButtons = ({
   if (isMobile) {
     return (
       <div className="flex w-full items-center gap-2">
-        <JobSaveButton isMobile={true} />
+        <JobSaveButton
+          isLoggedIn={isLoggedIn}
+          isMobile={isMobile}
+          jobId={job.id}
+          saved={job.isSaved}
+        />
 
         <div className="flex-1">
           <AdvertisementButton
@@ -33,7 +40,7 @@ export const JobDetailsActionButtons = ({
           as={Link}
           className="flex-1"
           color="primary"
-          endContent={<ArrowTopRightOnSquareIcon className="h-3 w-3" />}
+          endContent={<ArrowTopRightOnSquareIcon className="h-4 w-4" />}
           href={job.applyUrl}
           target="_blank"
         >
@@ -53,7 +60,11 @@ export const JobDetailsActionButtons = ({
           advertisementUrl={job.advertisementUrl}
           variant="bordered"
         />
-        <JobSaveButton />
+        <JobSaveButton
+          isLoggedIn={isLoggedIn}
+          jobId={job.id}
+          saved={job.isSaved}
+        />
       </div>
 
       <Button

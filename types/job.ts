@@ -9,10 +9,20 @@ export interface JobCardProps {
   title: string;
   category: string;
   lastDate: string;
-  keywords: string[];
   departmentName: string;
   departmentLogo: string;
 }
+export interface SavedJobItem {
+  savedAt: string;
+  job: JobCardProps;
+}
+
+export type SaveJobBtnProps = {
+  isMobile?: boolean;
+  saved: boolean;
+  jobId: string;
+  isLoggedIn: boolean;
+};
 
 export interface JobListingProps {
   jobs: JobCardProps[];
@@ -25,6 +35,7 @@ export type Advertisements = {
 
 export interface JobDetailsProps {
   job: JobDetails;
+  isLoggedIn: boolean;
 }
 
 export interface JobHeaderProps {
@@ -67,7 +78,6 @@ export interface JobDetails {
   applyUrl: string;
   sourceWebsite: string;
   lastDate: string;
-  keywords: string[];
   createdAt: string;
   departmentName: string;
   departmentLogo: string;
@@ -75,6 +85,7 @@ export interface JobDetails {
   applicationFee: number;
   subCategory: string;
   state: string;
+  isSaved: boolean;
 }
 
 export type TelegramJob = {
