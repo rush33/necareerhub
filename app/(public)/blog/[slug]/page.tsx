@@ -29,7 +29,7 @@ export async function generateMetadata({
       description,
       url,
       type: "article",
-      images: [{ url }],
+      images: [{ url: image }],
     },
 
     twitter: {

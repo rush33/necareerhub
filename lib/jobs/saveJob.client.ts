@@ -1,0 +1,56 @@
+import { createClient } from "../supabase/client";
+
+export async function toggleSaveJob(
+  jobId: string,
+  isSaved: boolean,
+): Promise<boolean> {
+  const supabase = createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  let error = null;
+
+  if (isSaved) {
+    const res = await supabase.from("saved_jobs").delete().eq("job_id", jobId);
+
+    error = res.error;
+  } else {
+    const res = await supabase
+      .from("saved_jobs")
+      .insert({ job_id: jobId, user_id: user?.id });
+
+    error = res.error;
+
+    if (error?.code === "23505") return true;
+  }
+
+  if (error) {
+    return isSaved;
+  }
+
+  return !isSaved;
+}
+
+export async function getJobForOG(id: string) {
+  const supabase = createClient();
+  const { data } = await supabase
+    .from("jobs")
+    .select(
+      `
+      title,
+      last_date,
+      departments(image_url)
+    `,
+    )
+    .eq("id", id)
+    .single();
+
+  if (!data) return null;
+
+  return {
+    title: data.title,
+    last_date: data.last_date,
+    department_logo: data.departments?.[0]?.image_url ?? "",
+  };
+}

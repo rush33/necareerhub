@@ -20,11 +20,15 @@ export type DbJobCardRow = {
   title: string;
   category: string;
   last_date: string;
-  keywords: string[];
   created_at: string;
   is_active: boolean;
   departments: {
     name: string;
     image_url: string;
   } | null;
+};
+
+export type DbSavedJobRow = {
+  saved_at: string;
+  jobs: DbJobCardRow | null;
 };

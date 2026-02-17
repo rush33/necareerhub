@@ -2,6 +2,7 @@ import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Blogs",
+  metadataBase: new URL("https://necareerhub.vercel.app"),
 };
 
 export default function BlogLayout({
@@ -9,5 +10,5 @@ export default function BlogLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <section className="py-8 md:py-10">{children}</section>;
+  return <section className="mt-6">{children}</section>;
 }

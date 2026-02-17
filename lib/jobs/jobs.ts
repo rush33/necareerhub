@@ -1,5 +1,6 @@
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { FetchJobWithIdParams, JobDetails, JobSearchParams } from "@/types/job";
+import { DbSavedJobRow } from "@/types/db";
 
 import { queryJobs } from "./queryJobs";
 import { mapJobDetails, mapToJobCard } from "./mappers";
@@ -37,7 +38,6 @@ export async function fetchJobById({
       apply_url,
       advertisement_url,
       source_website,
-      keywords,
       created_at,
       is_active,
       sub_category,
@@ -47,7 +47,8 @@ export async function fetchJobById({
       departments (
         name,
         image_url
-      )`,
+      ),
+      saved_jobs!left ( job_id )`,
     )
     .eq("id", id)
     .eq("is_active", true)
@@ -62,4 +63,38 @@ export async function fetchJobById({
   if (!data) return null;
 
   return mapJobDetails(data);
+}
+
+export async function getSavedJobs() {
+  const supabase = await createServerSupabaseClient();
+
+  const { data, error } = await supabase
+    .from("saved_jobs")
+    .select(
+      `
+      saved_at,
+      jobs (
+        id,
+        title,
+        category,
+        last_date,
+        is_active,
+        departments (
+        name,
+        image_url
+        )
+      )
+    `,
+    )
+    .order("saved_at", { ascending: false })
+    .overrideTypes<DbSavedJobRow[]>();
+
+  if (error) throw error;
+
+  return (data || [])
+    .filter((row) => row.jobs !== null)
+    .map((row) => ({
+      savedAt: row.saved_at,
+      job: mapToJobCard(row.jobs!),
+    }));
 }

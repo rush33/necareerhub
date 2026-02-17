@@ -52,8 +52,16 @@ export function NavbarProfileDropdown({
           </div>
         </DropdownItem>
 
+        <DropdownItem key="saved" as={NextLink} href="/saved">
+          Saved Jobs
+        </DropdownItem>
+
         <DropdownItem key="blog" as={NextLink} href="/blog">
           Blog
+        </DropdownItem>
+
+        <DropdownItem key="about" as={NextLink} href="/about">
+          About
         </DropdownItem>
 
         <DropdownItem key="logout" color="danger" onPress={handleLogout}>

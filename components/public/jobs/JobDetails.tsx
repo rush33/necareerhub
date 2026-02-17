@@ -1,17 +1,17 @@
 "use client";
 
 import { Button } from "@heroui/button";
-import { ArrowLeftIcon, BookmarkIcon } from "@heroicons/react/24/outline";
+import { ArrowLeftIcon } from "@heroicons/react/24/outline";
 import { Card } from "@heroui/card";
+import { redirect } from "next/navigation";
 
 import JobHeader from "@/components/public/jobs/JobHeader";
 import { JobDetailsProps } from "@/types/job";
 
 import JobDescription from "./JobDescription";
 import { JobDetailsActionButtons } from "./JobDetailsActionButton";
-import JobSaveButton from "./JobSaveButton";
 
-const JobDetails = ({ job }: JobDetailsProps) => {
+const JobDetails = ({ job, isLoggedIn }: JobDetailsProps) => {
   return (
     <>
       <div className="hidden md:flex">
@@ -19,9 +19,9 @@ const JobDetails = ({ job }: JobDetailsProps) => {
           className="mb-4"
           startContent={<ArrowLeftIcon className="h-4 w-4" />}
           variant="light"
-          onPress={() => window.history.back()}
+          onPress={() => redirect("/")}
         >
-          Back
+          Home
         </Button>
       </div>
 
@@ -44,16 +44,23 @@ const JobDetails = ({ job }: JobDetailsProps) => {
 
         {/* ACTION SIDEBAR */}
         <aside className="hidden lg:block sticky top-24 h-fit">
-          <Card className="border border-default-200 rounded-xl p-6 bg-content1 space-y-4">
-            <h3 className="text-lg font-semibold">Important Links</h3>
-            <JobDetailsActionButtons job={job} />
+          <Card
+            className="border border-default-200 rounded-xl p-6 bg-content1 space-y-4"
+            shadow="none"
+          >
+            <h3 className="text-xl font-semibold">Important Links</h3>
+            <JobDetailsActionButtons isLoggedIn={isLoggedIn} job={job} />
           </Card>
         </aside>
 
         {/* MOBILE STICKY ACTION BAR */}
         <div className="fixed bottom-0 left-0 right-0 z-50 lg:hidden">
           <div className="border-t border-default-200 bg-content1 px-3 py-2">
-            <JobDetailsActionButtons isMobile job={job} />
+            <JobDetailsActionButtons
+              isMobile
+              isLoggedIn={isLoggedIn}
+              job={job}
+            />
           </div>
         </div>
       </div>
