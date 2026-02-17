@@ -10,7 +10,7 @@ export default function SavedJobsLoading() {
 
       <div className="grid gap-4 mt-4 md:mt-10">
         <div className="flex flex-col gap-4">
-          {Array.from({ length: 5 }).map((_, i) => (
+          {Array.from({ length: 3 }).map((_, i) => (
             <Card
               key={i}
               isBlurred

@@ -9,8 +9,7 @@ export default function BlogsLoading() {
       <h1 className={title()}>Blog</h1>
 
       <div className="grid gap-4 mt-10">
-        {/* Generate 6 skeleton cards */}
-        {[...Array(6)].map((_, index) => (
+        {[...Array(3)].map((_, index) => (
           <Card
             key={index}
             isBlurred
