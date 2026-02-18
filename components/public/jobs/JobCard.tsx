@@ -16,6 +16,7 @@ const JobCard = ({
   lastDate,
   departmentLogo,
   departmentName,
+  isActive,
 }: JobCardProps) => {
   const categoryLabel = getLabelFromValue(POST_TYPE, category);
   const formattedDate = formatDate(lastDate);
@@ -24,8 +25,9 @@ const JobCard = ({
     <Card
       isBlurred
       as={Link}
-      className="flex flex-col md:flex-row md:items-center md:justify-between border border-default-200 rounded-xl my-2 p-4 sm:p-5 pb-1 bg-content1/60 hover:bg-content2 cursor-pointer transition-colors"
+      className="flex flex-col md:flex-row md:items-center md:justify-between border border-default-200 rounded-xl my-2 p-4 sm:p-5 pb-1 bg-content1/60 hover:bg-content2 cursor-pointer transition-colors data-[disabled=true]:pointer-events-none data-[disabled=true]:select-none"
       href={`/job/${slug}`}
+      isDisabled={!isActive}
       shadow="none"
     >
       <div className="flex items-start gap-3 md:gap-4">
@@ -43,6 +45,16 @@ const JobCard = ({
         <div className="flex-1 min-w-0">
           <h3 className="text-base md:text-lg font-semibold text-foreground">
             {title}
+            {!isActive && (
+              <Chip
+                className="ml-4 md:h-8 md:px-2 md:text-sm"
+                color="danger"
+                size="sm"
+                variant="flat"
+              >
+                <span className="font-medium">Job Expired</span>
+              </Chip>
+            )}
           </h3>
 
           <div className="hidden md:flex flex-wrap items-center gap-2 mt-2">
