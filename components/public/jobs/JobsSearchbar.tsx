@@ -1,11 +1,12 @@
 "use client";
 
-import { MIN_SEARCH_LENGTH } from "@/lib/constants/search";
 import { MagnifyingGlassIcon } from "@heroicons/react/24/outline";
 import { Button } from "@heroui/button";
 import { Input } from "@heroui/input";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useRef, useState } from "react";
+
+import { MIN_SEARCH_LENGTH } from "@/lib/constants/constants";
 
 const JobsSearchbar = () => {
   const router = useRouter();
