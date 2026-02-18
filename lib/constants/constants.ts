@@ -3,6 +3,6 @@ export const WHATSAPP_LINK =
 
 export const TELEGRAM_LINK = "https://t.me/necareerhub";
 
-export const PAGE_SIZE = 3;
+export const PAGE_SIZE = 10;
 
 export const MIN_SEARCH_LENGTH = 3;

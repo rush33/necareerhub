@@ -2,23 +2,31 @@ import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { FetchJobWithIdParams, JobDetails, JobSearchParams } from "@/types/job";
 import { DbSavedJobRow } from "@/types/db";
 
+import { PAGE_SIZE } from "../constants/constants";
+
 import { queryJobs } from "./queryJobs";
 import { mapJobDetails, mapToJobCard } from "./mappers";
 
 export async function fetchJobs(params: JobSearchParams) {
   const supabase = await createServerSupabaseClient();
-
-  const query = await queryJobs(supabase, params);
-  const { data, error } = await query;
+  const page = params.page ? parseInt(params.page) : 1;
+  const { data, error, count } = await queryJobs(
+    supabase,
+    params,
+    page,
+    PAGE_SIZE,
+  );
 
   if (error) {
-    /* eslint-disable no-console */
-    console.error(error);
-
-    return [];
+    return { jobs: [], hasMore: false, total: 0 };
   }
 
-  return data.map(mapToJobCard);
+  return {
+    jobs: data.map(mapToJobCard),
+    hasMore: count ? page * PAGE_SIZE < count : false,
+    total: count || 0,
+    currentPage: page,
+  };
 }
 
 export async function fetchJobBySlug({

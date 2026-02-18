@@ -10,6 +10,7 @@ export type JobCategory = "GOVT" | "PSU" | "Banking";
 
 export interface JobCardProps {
   id: string;
+  isActive: boolean;
   title: string;
   slug: string;
   category: string;
@@ -31,6 +32,8 @@ export type SaveJobBtnProps = {
 
 export interface JobListingProps {
   jobs: JobCardProps[];
+  hasMore: boolean;
+  searchParams: JobSearchParams;
 }
 
 export type Advertisements = {
@@ -66,6 +69,7 @@ export type JobSearchParams = {
   state?: string;
   category?: string;
   qualification?: string;
+  page?: string;
 };
 
 export type JobPageProps = {

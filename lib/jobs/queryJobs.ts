@@ -3,10 +3,17 @@ import { SupabaseClient } from "@supabase/supabase-js";
 import { Database } from "@/database.types";
 import { JobSearchParams } from "@/types/job";
 
-export async function queryJobs(
+import { PAGE_SIZE } from "../constants/constants";
+
+export function queryJobs(
   supabase: SupabaseClient<Database>,
   params: JobSearchParams,
+  page: number = 1,
+  limit: number = PAGE_SIZE,
 ) {
+  const from = (page - 1) * limit;
+  const to = from + limit - 1;
+
   let query = supabase
     .from("jobs")
     .select(
@@ -23,9 +30,11 @@ export async function queryJobs(
         image_url
       )
     `,
+      { count: "exact", head: false },
     )
     .eq("is_active", true)
-    .order("created_at", { ascending: false });
+    .order("created_at", { ascending: false })
+    .range(from, to);
 
   if (params.q) {
     const s = params.q.toLowerCase();
