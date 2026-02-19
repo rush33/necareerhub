@@ -5,7 +5,7 @@ import { Button } from "@heroui/button";
 import { FaWhatsapp, FaTelegramPlane } from "react-icons/fa";
 import clsx from "clsx";
 
-import { TELEGRAM_LINK, WHATSAPP_LINK } from "@/lib/constants/links";
+import { TELEGRAM_LINK, WHATSAPP_LINK } from "@/lib/constants/constants";
 
 export default function FloatingCTA() {
   const [open, setOpen] = useState(false);

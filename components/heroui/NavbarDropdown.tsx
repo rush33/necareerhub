@@ -45,10 +45,17 @@ export function NavbarProfileDropdown({
       </DropdownTrigger>
 
       <DropdownMenu aria-label="Profile Actions">
-        <DropdownItem key="theme" onPress={handleThemeRowClick}>
-          <div className="flex items-center justify-between w-full gap-2">
+        <DropdownItem
+          key="theme"
+          className="h-12"
+          textValue="Toggle theme"
+          onPress={handleThemeRowClick}
+        >
+          <div className="flex items-center justify-between w-full h-full gap-2">
             <span>Toggle theme</span>
-            <ThemeSwitch ref={switchRef} />
+            <div className="pointer-events-none">
+              <ThemeSwitch ref={switchRef} />
+            </div>
           </div>
         </DropdownItem>
 

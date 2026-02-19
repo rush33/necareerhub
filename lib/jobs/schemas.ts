@@ -27,5 +27,3 @@ export const JobPostingSchema = z.object({
   keywords: z.array(z.string().min(1)).min(1),
   advertisement_url: AdvertisementsUrlSchema,
 });
-
-export type JobFormValues = z.infer<typeof JobPostingSchema>;

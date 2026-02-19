@@ -19,9 +19,9 @@ const JobDetails = ({ job, isLoggedIn }: JobDetailsProps) => {
           className="mb-4"
           startContent={<ArrowLeftIcon className="h-4 w-4" />}
           variant="light"
-          onPress={() => redirect("/")}
+          onPress={() => window.history.back()}
         >
-          Home
+          Back
         </Button>
       </div>
 

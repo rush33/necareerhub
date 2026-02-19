@@ -2,7 +2,7 @@ import { TelegramJob } from "@/types/job";
 import { formatDate } from "@/utils/helpers";
 
 export function formatTelegramPost(job: TelegramJob) {
-  const url = `${process.env.NEXT_PUBLIC_SITE_URL}/job/${job.id}`;
+  const url = `${process.env.NEXT_PUBLIC_SITE_URL}/job/${job.slug}`;
 
   return `
 🔔 New Job Alert!

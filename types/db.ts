@@ -17,6 +17,7 @@ export type DbJobWithDepartment = DbJob & {
 
 export type DbJobCardRow = {
   id: string;
+  slug: string;
   title: string;
   category: string;
   last_date: string;
