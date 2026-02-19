@@ -64,8 +64,6 @@ export async function fetchJobBySlug({
     .single();
 
   if (error) {
-    console.log("Error fetching job:", error.message);
-
     return null;
   }
 

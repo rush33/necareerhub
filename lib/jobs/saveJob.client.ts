@@ -32,7 +32,7 @@ export async function toggleSaveJob(
   return !isSaved;
 }
 
-export async function getJobForOG(id: string) {
+export async function getJobForOG(slug: string) {
   const supabase = createClient();
   const { data } = await supabase
     .from("jobs")
@@ -43,7 +43,7 @@ export async function getJobForOG(id: string) {
       departments(image_url)
     `,
     )
-    .eq("id", id)
+    .eq("slug", slug)
     .single();
 
   if (!data) return null;

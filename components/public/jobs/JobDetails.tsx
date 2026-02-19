@@ -3,7 +3,6 @@
 import { Button } from "@heroui/button";
 import { ArrowLeftIcon } from "@heroicons/react/24/outline";
 import { Card } from "@heroui/card";
-import { redirect } from "next/navigation";
 
 import JobHeader from "@/components/public/jobs/JobHeader";
 import { JobDetailsProps } from "@/types/job";

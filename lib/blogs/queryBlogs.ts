@@ -22,7 +22,7 @@ export async function queryBlogs(supabase: SupabaseClient<Database>) {
   return query;
 }
 
-export async function queryBlogById(
+export async function queryBlogBySlug(
   supabase: SupabaseClient<Database>,
   slug: string,
 ) {
