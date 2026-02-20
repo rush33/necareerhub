@@ -3,6 +3,7 @@ import clsx from "clsx";
 import { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { GoogleAnalytics } from "@next/third-parties/google";
 
 import { fontSans } from "@/config/fonts";
 import { siteConfig } from "@/config/site";
@@ -43,7 +44,7 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     images: [
       {
-        url: "https://bawriuwufiehjzgdfyev.supabase.co/storage/v1/object/public/necareers/Logo%20with%20label.png",
+        url: "https://bawriuwufiehjzgdfyev.supabase.co/storage/v1/object/public/metadata-images/opengraph.png",
         width: 1200,
         height: 630,
       },
@@ -59,6 +60,8 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const gaId = process.env.NEXT_PUBLIC_GA_ID;
+
   return (
     <html suppressHydrationWarning lang="en">
       <body
@@ -71,6 +74,7 @@ export default function RootLayout({
           <ScrollToTop />
           {children}
           <Analytics />
+          {gaId ? <GoogleAnalytics gaId={gaId} /> : null}
           <SpeedInsights />
         </Providers>
       </body>

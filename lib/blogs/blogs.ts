@@ -2,12 +2,12 @@ import { mapToBlog, mapToBlogCard } from "@/lib/blogs/mappers";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { Blog } from "@/types/blog";
 
-import { queryBlogById, queryBlogs } from "./queryBlogs";
+import { queryBlogBySlug, queryBlogs } from "./queryBlogs";
 
 export async function getBlogBySlug(slug: string): Promise<Blog | null> {
   const supabase = await createServerSupabaseClient();
 
-  const { data, error } = await queryBlogById(supabase, slug);
+  const { data, error } = await queryBlogBySlug(supabase, slug);
 
   if (error) {
     // eslint-disable-next-line no-console

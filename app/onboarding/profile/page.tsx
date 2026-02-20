@@ -26,15 +26,16 @@ export default function ProfilePage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center">
+    <div className="flex min-h-[calc(100vh-64px)] items-center justify-center">
       <Card
         isBlurred
-        className="w-full max-w-xl border border-white/10 bg-white/5 shadow-2xl"
+        className="w-full max-w-xl border border-default-200 bg-white/25"
+        shadow="none"
       >
-        <CardHeader className="flex flex-col gap-3 md:gap-4 px-6 pt-6 sm:px-8 sm:pt-8">
+        <CardHeader className="flex flex-col gap-3 md:gap-4 px-6 sm:px-8">
           <Progress className="w-full" color="secondary" size="sm" value={50} />
           <div className="pt-4">
-            <h1 className="text-2xl font-bold text-white md:text-3xl">
+            <h1 className="text-2xl font-bold md:text-3xl">
               Tell us about yourself
             </h1>
           </div>
@@ -47,8 +48,9 @@ export default function ProfilePage() {
                 isRequired
                 classNames={{
                   inputWrapper:
-                    "border-white/10 bg-black/40 focus-within:border-violet-500",
-                  label: "text-white/70 text-sm",
+                    "border border-default-200 focus-within:border-violet-500",
+                  label: "text-sm",
+                  input: "text-sm text-default-600 font-medium",
                 }}
                 label="Full Name"
                 name="name"
@@ -59,9 +61,10 @@ export default function ProfilePage() {
               <Input
                 isDisabled
                 classNames={{
-                  inputWrapper: "border-white/10 bg-black/20",
-                  input: "text-white/60 text-sm",
-                  label: "text-white/70 text-sm",
+                  inputWrapper:
+                    "border border-default-200 focus-within:border-violet-500",
+                  label: "text-sm ",
+                  input: "text-sm text-default-600 font-medium",
                 }}
                 label="Email Address"
                 size="lg"
@@ -95,7 +98,7 @@ export default function ProfilePage() {
             </Button>
           </form>
 
-          <p className="text-xs text-white/50 text-center">
+          <p className="text-xs text-default-600 text-center">
             🔒 Your information is secure and only used for job alerts
           </p>
         </CardBody>

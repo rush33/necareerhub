@@ -3,11 +3,7 @@ import { Skeleton } from "@heroui/skeleton";
 
 export default function LoginLoading() {
   return (
-    <div className="relative min-h-screen w-full bg-black text-white">
-      {/* Background glow */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_30%,rgba(168,85,247,0.25),transparent_40%)]" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_70%,rgba(59,130,246,0.15),transparent_40%)]" />
-
+    <div className="relative min-h-screen w-full">
       {/* Container */}
       <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-7xl flex-col pb-[480px] md:flex-row md:items-center md:justify-between md:gap-12 md:px-12 md:pb-0">
         {/* Marketing Section Skeleton - Top on mobile, Left on desktop */}

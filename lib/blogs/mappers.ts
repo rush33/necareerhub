@@ -1,4 +1,4 @@
-import { Blog, BlogCard } from "@/types/blog";
+import { Blog, BlogCardProps } from "@/types/blog";
 
 export function mapToBlog(blog: any): Blog {
   return {
@@ -13,7 +13,7 @@ export function mapToBlog(blog: any): Blog {
   };
 }
 
-export function mapToBlogCard(blog: any): BlogCard {
+export function mapToBlogCard(blog: any): BlogCardProps {
   return {
     id: blog.id,
     title: blog.title,
