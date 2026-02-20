@@ -27,6 +27,7 @@ export default async function BlogPage() {
                 border border-default-200
                 bg-background/60 backdrop-blur-md
               "
+              shadow="none"
             >
               <CardBody className="p-5 space-y-3">
                 <h2 className="text-lg md:text-xl font-semibold text-foreground leading-snug">
