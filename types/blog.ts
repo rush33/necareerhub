@@ -17,7 +17,7 @@ export interface BlogPageProps {
   }>;
 }
 
-export type BlogCard = {
+export type BlogCardProps = {
   id: string;
   title: string;
   slug: string;
