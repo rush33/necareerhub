@@ -12,8 +12,9 @@ import ScrollToTop from "@/components/heroui/Scroll";
 import { Providers } from "./providers";
 export const metadata: Metadata = {
   title: {
-    default: siteConfig.name,
-    template: `%s | ${siteConfig.name}`,
+    default: "NE Career Hub | Discover Govt Jobs Across Northeast India",
+    template:
+      "The #1 ad-free platform for official government job advertisements and PSU vacancies across Assam, Meghalaya, Nagaland, Arunachal and the Northeast.",
   },
   description: siteConfig.description,
   keywords: [
@@ -36,22 +37,29 @@ export const metadata: Metadata = {
   ],
   creator: "NE Career Hub",
   openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: siteConfig.url,
     title: siteConfig.name,
     description: siteConfig.description,
+    url: siteConfig.url,
     siteName: siteConfig.name,
+    type: "website",
+    locale: "en_US",
     images: [
       {
         url: "https://bawriuwufiehjzgdfyev.supabase.co/storage/v1/object/public/metadata-images/opengraph.png",
         width: 1200,
         height: 630,
+        alt: "NE Career Hub Preview",
       },
     ],
   },
   icons: {
     icon: "/favicon.ico",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "NE Career Hub | Discover Govt Jobs Across Northeast India",
+    description:
+      "Find official government job advertisements and career opportunities across the Northeast. No ads, no distractions.",
   },
 };
 
