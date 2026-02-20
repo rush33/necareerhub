@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     images: [
       {
-        url: "https://bawriuwufiehjzgdfyev.supabase.co/storage/v1/object/public/necareers/Logo%20with%20label.png",
+        url: "https://bawriuwufiehjzgdfyev.supabase.co/storage/v1/object/public/metadata-images/opengraph.png",
         width: 1200,
         height: 630,
       },
