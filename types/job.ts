@@ -77,7 +77,7 @@ export type JobPageProps = {
 };
 
 export type StatePageProps = {
-  params: { state: string };
+  params: Promise<{ state: string }>;
   searchParams: Promise<JobSearchParams>;
 };
 
