@@ -16,8 +16,8 @@ export default function JobsLayoutClient({
   isStateVisible = true,
 }: {
   children: React.ReactNode;
-  isSearchVisible: boolean;
-  isStateVisible: boolean;
+  isSearchVisible?: boolean;
+  isStateVisible?: boolean;
 }) {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
