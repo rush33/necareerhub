@@ -10,11 +10,11 @@ import { siteConfig } from "@/config/site";
 import ScrollToTop from "@/components/heroui/Scroll";
 
 import { Providers } from "./providers";
+
 export const metadata: Metadata = {
   title: {
     default: "NE Career Hub | Discover Govt Jobs Across Northeast India",
-    template:
-      "The #1 ad-free platform for official government job advertisements and PSU vacancies across Assam, Meghalaya, Nagaland, Arunachal and the Northeast.",
+    template: "%s | NE Career Hub",
   },
   description: siteConfig.description,
   keywords: [

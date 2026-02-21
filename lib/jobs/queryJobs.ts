@@ -43,7 +43,9 @@ export function queryJobs(
   }
 
   if (params.state && params.state !== "all") {
-    query = query.eq("state", params.state.toLowerCase());
+    const s = params.state.toLowerCase();
+
+    query = query.or(`state.eq.${s},state.eq.all`);
   }
 
   if (params.category) {
