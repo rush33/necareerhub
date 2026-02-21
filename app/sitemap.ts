@@ -1,41 +1,57 @@
 import { MetadataRoute } from "next";
 
 import { STATES_SLUGS } from "@/lib/constants/states";
-import { createClient } from "@/lib/supabase/client";
+import { createServiceClient } from "@/lib/supabase/service";
+
+const BASE = process.env.NEXT_PUBLIC_SITE_URL!;
+
+type LatestStateRow = {
+  state: string;
+  latest: string; // timestamptz comes as ISO string
+};
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const base = process.env.NEXT_PUBLIC_SITE_URL!;
-  const supabase = createClient();
+  const supabase = createServiceClient();
 
-  // ---------- 1) Homepage ----------
+  // ---------------- Homepage ----------------
   const home: MetadataRoute.Sitemap = [
     {
-      url: base,
+      url: BASE,
+      lastModified: new Date(),
       changeFrequency: "hourly",
       priority: 1,
-      lastModified: new Date(),
     },
   ];
 
-  // ---------- 2) State SEO Pages ----------
-  const statePages: MetadataRoute.Sitemap = STATES_SLUGS.map((s) => ({
-    url: `${base}/${s.slug}-govt-jobs`,
-    changeFrequency: "hourly",
-    priority: 0.9,
-    lastModified: new Date(),
-  }));
+  // ---------------- State Pages ----------------
+  // Get latest job date per state for real freshness signal
+  const { data } = await supabase.rpc("latest_job_per_state");
 
-  // ---------- 3) Job Detail Pages ----------
-  // IMPORTANT: only active jobs
+  const latestPerState = data as LatestStateRow[] | null;
+
+  const statePages: MetadataRoute.Sitemap = STATES_SLUGS.map((s) => {
+    const last = latestPerState?.find((x) => x.state === s.slug);
+
+    return {
+      url: `${BASE}/${s.slug}-govt-jobs`,
+      lastModified: last?.latest ? new Date(last.latest) : new Date(),
+      changeFrequency: "hourly",
+      priority: 0.9,
+    };
+  });
+
+  // ---------------- Job Pages ----------------
+  // Only active jobs = Google only indexes valid listings
   const { data: jobs } = await supabase
     .from("jobs")
-    .select("slug, updated_at, created_at")
-    .eq("is_active", true);
+    .select("slug, created_at")
+    .eq("is_active", true)
+    .order("created_at", { ascending: false });
 
   const jobPages: MetadataRoute.Sitemap =
     jobs?.map((job) => ({
-      url: `${base}/job/${job.slug}`,
-      lastModified: job.updated_at ?? job.created_at,
+      url: `${BASE}/job/${job.slug}`,
+      lastModified: new Date(job.created_at),
       changeFrequency: "daily",
       priority: 0.8,
     })) ?? [];
