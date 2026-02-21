@@ -76,6 +76,11 @@ export type JobPageProps = {
   params: Promise<{ slug: string }>;
 };
 
+export type StatePageProps = {
+  params: { state: string };
+  searchParams: Promise<JobSearchParams>;
+};
+
 //for frontend
 export interface JobDetails {
   id: string;

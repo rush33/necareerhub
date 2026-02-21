@@ -11,7 +11,7 @@ export default function FloatingCTA() {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
+    <div className="fixed bottom-6 right-6 md:right-10 z-50 flex flex-col items-end gap-3">
       <Button
         as="a"
         className={clsx(
@@ -25,7 +25,7 @@ export default function FloatingCTA() {
         rel="noopener noreferrer"
         startContent={<FaTelegramPlane />}
         target="_blank"
-        variant="shadow"
+        variant="solid"
       >
         Telegram
       </Button>
@@ -48,7 +48,7 @@ export default function FloatingCTA() {
       </Button>
 
       <Button
-        className="font-medium shadow-xl transition-transform duration-300 bg-green-400 dark:bg-green-600 text-white
+        className="font-medium  transition-transform duration-300 bg-green-400 dark:bg-green-600 text-white
     "
         radius="md"
         variant="solid"

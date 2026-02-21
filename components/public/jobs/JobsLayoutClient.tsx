@@ -12,14 +12,18 @@ import JobsSearchbar from "./JobsSearchbar";
 
 export default function JobsLayoutClient({
   children,
+  isSearchVisible = true,
+  isStateVisible = true,
 }: {
   children: React.ReactNode;
+  isSearchVisible: boolean;
+  isStateVisible: boolean;
 }) {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
   return (
     <section className="w-full pb-16" id="alljobs">
-      <JobsSearchbar />
+      {isSearchVisible && <JobsSearchbar />}
 
       <div className="max-w-7xl mx-auto px-0.5 sm:px-6 lg:px-8">
         {/* Filter Toggle for Mobile */}
@@ -37,12 +41,13 @@ export default function JobsLayoutClient({
         {/* Mobile Drawer */}
         <MobileFiltersDrawer
           isDrawerOpen={isDrawerOpen}
+          isStateVisible={isStateVisible}
           setIsDrawerOpen={setIsDrawerOpen}
         />
 
         <div className="md:mt-10 grid grid-cols-1 lg:grid-cols-4 gap-8">
           <aside className="hidden lg:block lg:col-span-1">
-            <JobsFilters />
+            <JobsFilters isStateVisible={isStateVisible} />
           </aside>
 
           {/* Server-rendered jobs go here */}

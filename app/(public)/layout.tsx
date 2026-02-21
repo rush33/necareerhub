@@ -1,5 +1,6 @@
 import { Navbar } from "@/components/heroui/navbar";
 import Footer from "@/components/heroui/Footer";
+import FloatingCTA from "@/components/public/cta/floatingCTA";
 
 export default function PublicLayout({
   children,
@@ -22,6 +23,7 @@ export default function PublicLayout({
 
         <main className="container mx-auto max-w-7xl px-6 pt-6 flex-grow">
           {children}
+          <FloatingCTA />
         </main>
       </div>
       <Footer />

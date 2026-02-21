@@ -19,6 +19,7 @@ import QualificationFilter from "../public/filters/QualificationFilter";
 const MobileFiltersDrawer = ({
   isDrawerOpen,
   setIsDrawerOpen,
+  isStateVisible,
 }: MobileFiltersProps) => {
   const router = useRouter();
   const pathname = usePathname();
@@ -60,8 +61,12 @@ const MobileFiltersDrawer = ({
           </div>
 
           <div className="space-y-6 pb-4">
-            <StateFilter />
-            <Divider />
+            {isStateVisible && (
+              <>
+                <StateFilter />
+                <Divider />
+              </>
+            )}
             <JobCategoryFilter />
             <Divider />
             <QualificationFilter />

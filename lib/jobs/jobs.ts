@@ -106,3 +106,22 @@ export async function getSavedJobs() {
       job: mapToJobCard(row.jobs!),
     }));
 }
+
+export function mergeStateIntoSearchParams(
+  routeState: string,
+  searchParams: Record<string, string | string[] | undefined>,
+): JobSearchParams {
+  const normalized: JobSearchParams = {
+    page: typeof searchParams.page === "string" ? searchParams.page : "1",
+    q: typeof searchParams.q === "string" ? searchParams.q : "",
+    category:
+      typeof searchParams.category === "string" ? searchParams.category : "",
+    qualification:
+      typeof searchParams.qualification === "string"
+        ? searchParams.qualification
+        : "",
+    state: routeState,
+  };
+
+  return normalized;
+}
