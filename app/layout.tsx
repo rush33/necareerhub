@@ -81,10 +81,11 @@ export default function RootLayout({
         <Providers themeProps={{ attribute: "class", defaultTheme: "dark" }}>
           <ScrollToTop />
           {children}
-          <Analytics />
-          {gaId ? <GoogleAnalytics gaId={gaId} /> : null}
-          <SpeedInsights />
         </Providers>
+
+        <Analytics />
+        <SpeedInsights />
+        {gaId ? <GoogleAnalytics gaId={gaId} /> : null}
       </body>
     </html>
   );
