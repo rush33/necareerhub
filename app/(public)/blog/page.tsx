@@ -1,6 +1,7 @@
 import { Card, CardBody } from "@heroui/card";
 import { Avatar } from "@heroui/avatar";
 import Link from "next/link";
+import Image from "next/image";
 
 import { title } from "@/components/heroui/primitives";
 import { getBlogs } from "@/lib/blogs/blogs";
@@ -36,10 +37,16 @@ export default async function BlogPage() {
 
                 <div className="flex items-center gap-3">
                   <Avatar
-                    className="hidden md:block"
-                    name={blog.author.name ?? ""}
+                    ImgComponent={Image}
+                    className="flex-shrink-0"
+                    imgProps={{
+                      width: 32,
+                      height: 32,
+                      sizes: "32px",
+                    }}
+                    name={blog.author.name ?? "Author Picture"}
                     size="sm"
-                    src={blog.author.avatar ?? ""}
+                    src={blog.author.avatar || undefined}
                   />
                   <p className="text-sm text-default-600">
                     <span className="inline-block md:hidden">by:</span>
