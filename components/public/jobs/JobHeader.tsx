@@ -1,6 +1,7 @@
 import { Avatar } from "@heroui/avatar";
 import { Chip } from "@heroui/chip";
 import { Card } from "@heroui/card";
+import Image from "next/image";
 
 import { JobHeaderProps } from "@/types/job";
 import { formatDate, getLabelFromValue } from "@/utils/helpers";
@@ -24,8 +25,14 @@ export default function JobHeader({
       <div className="flex justify-between gap-4">
         <h1 className="flex-1 text-lg md:text-2xl font-semibold">{title}</h1>
         <Avatar
+          ImgComponent={Image}
           alt={departmentName}
           className="w-16 h-16"
+          imgProps={{
+            width: 64,
+            height: 64,
+            sizes: "64px",
+          }}
           radius="full"
           src={departmentLogo}
         />

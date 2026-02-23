@@ -1,8 +1,8 @@
 import { ImageResponse } from "next/og";
 
 import { getJobForOG } from "@/lib/jobs/saveJob.client";
-
-export const runtime = "nodejs";
+import { NE_CAREERHUB_LOGO_URL } from "@/lib/constants/constants";
+import { formatDate } from "@/utils/helpers";
 
 export const size = {
   width: 1200,
@@ -11,8 +11,9 @@ export const size = {
 
 export const contentType = "image/png";
 
-export default async function Image({ params }: { params: { id: string } }) {
-  const job = await getJobForOG(params.id);
+export default async function Image({ params }: { params: { slug: string } }) {
+  const { slug } = await params;
+  const job = await getJobForOG(slug);
 
   if (!job) {
     return new ImageResponse(<div>Not found</div>, size);
@@ -28,63 +29,126 @@ export default async function Image({ params }: { params: { id: string } }) {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          background: "#0f172a",
+          background:
+            "radial-gradient(ellipse at 60% 40%, #1a1a2e 0%, #0f0f1a 40%, #050508 100%)",
           color: "white",
-          fontFamily: "system-ui, sans-serif",
+          fontFamily: "'Inter', system-ui, sans-serif",
           padding: "60px",
           textAlign: "center",
+          gap: "28px",
+          position: "relative",
         }}
       >
-        {/* Brand */}
+        {/* Vignette overlay */}
         <div
           style={{
-            fontSize: 38,
-            letterSpacing: 1,
-            opacity: 0.9,
-            marginBottom: 50,
+            position: "absolute",
+            inset: 0,
+            background:
+              "radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.55) 100%)",
           }}
-        >
-          NE Career Hub
-        </div>
+        />
 
-        {/* Title */}
+        {/* Department logo in red circle */}
+        {job.department_logo ? (
+          <div
+            style={{
+              width: 108,
+              height: 108,
+              borderRadius: "50%",
+              background: "#c0001a",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              overflow: "hidden",
+              flexShrink: 0,
+              boxShadow: "0 4px 32px rgba(192,0,26,0.45)",
+            }}
+          >
+            {/* eslint-disable @next/next/no-img-element */}
+            <img
+              alt={job.title}
+              src={job.department_logo}
+              style={{
+                width: "68%",
+                height: "68%",
+                objectFit: "contain",
+              }}
+            />
+          </div>
+        ) : null}
+
+        {/* Job Title */}
         <div
           style={{
-            fontSize: 68,
-            fontWeight: 700,
-            lineHeight: 1.2,
-            maxWidth: 900,
-            marginBottom: 60,
+            fontSize: 72,
+            fontWeight: 900,
+            lineHeight: 1.05,
+            letterSpacing: "-0.02em",
+            color: "#ffffff",
+            maxWidth: 960,
           }}
         >
           {job.title}
         </div>
 
-        {/* Logo */}
-        {job.department_logo ? (
-          /* eslint-disable @next/next/no-img-element */
-          <img
-            alt={job.title}
-            height={180}
-            src={job.department_logo}
-            style={{
-              objectFit: "contain",
-              background: "white",
-              borderRadius: 20,
-              padding: 18,
-            }}
-            width={180}
-          />
-        ) : (
+        {/* Last Date */}
+        {job.last_date ? (
           <div
             style={{
-              fontSize: 32,
-              opacity: 0.6,
+              fontSize: 44,
+              fontWeight: 900,
+              letterSpacing: "-0.01em",
+              color: "#e63946",
+              // Added display flex just to be completely safe with Satori
+              display: "flex",
             }}
           >
-            Official Notification
+            {/* ✅ Wrapped in backticks to create a single text node */}
+            {`Last Date: ${formatDate(job.last_date)}`}
           </div>
-        )}
+        ) : null}
+
+        {/* NE Career Hub branding */}
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 14,
+            marginTop: 10,
+          }}
+        >
+          <div
+            style={{
+              width: 44,
+              height: 44,
+              borderRadius: "50%",
+              background: "#1a1a1a",
+              border: "2px solid #333",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              fontSize: 22,
+            }}
+          >
+            {/* eslint-disable @next/next/no-img-element */}
+            <img
+              alt="NE Career Hub"
+              src={NE_CAREERHUB_LOGO_URL}
+              style={{ width: "100%", height: "100%", objectFit: "cover" }}
+            />
+          </div>
+          <span
+            style={{
+              fontSize: 22,
+              fontWeight: 900,
+              color: "#d0d0d0",
+              letterSpacing: "0.01em",
+            }}
+          >
+            NE Career Hub
+          </span>
+        </div>
       </div>
     ),
     size,

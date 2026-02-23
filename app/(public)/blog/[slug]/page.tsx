@@ -1,5 +1,6 @@
 import { Avatar } from "@heroui/avatar";
 import { Metadata } from "next";
+import Image from "next/image";
 
 import { getBlogBySlug } from "@/lib/blogs/blogs";
 import { BlogPageProps } from "@/types/blog";
@@ -17,8 +18,7 @@ export async function generateMetadata({
 
   const description = generateExcerpt(blog.content);
 
-  const url = `https://necareerhub.vercel.app/blog/${slug}`;
-  const image = `${url}/opengraph-image`;
+  const url = `${process.env.NEXT_PUBLIC_SITE_URL}/blog/${slug}`;
 
   return {
     title: blog.title,
@@ -29,14 +29,12 @@ export async function generateMetadata({
       description,
       url,
       type: "article",
-      images: [{ url: image }],
     },
 
     twitter: {
       card: "summary_large_image",
       title: blog.title,
       description,
-      images: [image],
     },
   };
 }
@@ -57,10 +55,16 @@ export default async function BlogPage({ params }: BlogPageProps) {
 
         <div className="mt-6 flex items-center gap-4">
           <Avatar
-            className="flex-shrink-0"
-            name={blog.author.name ?? "Author Picture"}
+            ImgComponent={Image}
+            className="hidden md:block"
+            imgProps={{
+              width: 32,
+              height: 32,
+              sizes: "32px",
+            }}
+            name={blog.author.name ?? ""}
             size="sm"
-            src={blog.author.avatar ?? ""}
+            src={blog.author.avatar || undefined}
           />
           <div className="flex flex-col text-left">
             <span className="font-semibold text-foreground text-sm">

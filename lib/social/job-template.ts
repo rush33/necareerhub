@@ -5,12 +5,13 @@ export function formatTelegramPost(job: TelegramJob) {
   const url = `${process.env.NEXT_PUBLIC_SITE_URL}/job/${job.slug}`;
 
   return `
-🔔 New Job Alert!
-<b>📢 ${job.title}</b>
+    🔔 New Job Alert!
+    <b>📢 ${job.title}</b>
 
-🏢 Posted By: <b>${job.departmentName}</b>
-📅 Last Date: <b>${formatDate(job.lastDate)}</b>
+    🏢 Posted By: <b>${job.departmentName}</b>
+    📅 Last Date: <b>${formatDate(job.lastDate)}</b>
 
-<a href="${url}">👉 View Full Details & Apply Here</a>
+    View Full Details & Apply Here 👇
+    ${url}
 `.trim();
 }

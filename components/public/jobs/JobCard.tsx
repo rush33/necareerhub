@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Chip } from "@heroui/chip";
 import { Button } from "@heroui/button";
 import { Avatar } from "@heroui/avatar";
@@ -32,16 +33,21 @@ const JobCard = ({
     >
       <div className="flex items-start gap-3 md:gap-4">
         <Avatar
+          ImgComponent={Image}
           alt={departmentName}
           className="shrink-0 w-12 h-12 md:w-14 md:h-14 sm:md:w-20 sm:md:h-20"
           classNames={{
             base: "bg-content2 md:bg-white",
             img: "object-fill",
           }}
+          imgProps={{
+            width: 80,
+            height: 80,
+            sizes: "80px",
+          }}
           radius="full"
           src={departmentLogo}
         />
-
         <div className="flex-1 min-w-0">
           <h3 className="text-base md:text-lg font-semibold text-foreground">
             {title}

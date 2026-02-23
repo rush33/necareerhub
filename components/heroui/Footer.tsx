@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FaInstagram, FaFacebookF } from "react-icons/fa";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -9,10 +10,21 @@ const Footer = () => {
     { label: "Terms of Service", href: "/terms" },
   ];
 
+  const socialLinks = [
+    {
+      label: "Instagram",
+      href: "https://www.instagram.com/necareerhub?igsh=MXduOWkyYWd1MzM2cw%3D%3D&utm_source=qr",
+      icon: FaInstagram,
+    },
+    {
+      label: "Facebook",
+      href: "https://www.facebook.com/share/1QwqAFYCBu/?mibextid=wwXIfr",
+      icon: FaFacebookF,
+    },
+  ];
+
   return (
     <footer className="relative mt-auto border-t border-divider bg-transparent">
-      {/* Glassmorphic background */}
-
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="flex flex-col md:flex-row items-center justify-between gap-4">
           {/* Links */}
@@ -27,6 +39,23 @@ const Footer = () => {
               </Link>
             ))}
           </nav>
+
+          {/* Social links */}
+          <div className="flex items-center gap-3">
+            <p className="text-sm text-default-400">Follow Us</p>
+            {socialLinks.map(({ label, href, icon: Icon }) => (
+              <Link
+                key={label}
+                aria-label={label}
+                className="flex items-center justify-center w-9 h-9 rounded-full border border-divider text-default-500 hover:text-foreground hover:border-default-400 transition-colors duration-200"
+                href={href}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <Icon size={16} />
+              </Link>
+            ))}
+          </div>
 
           {/* Copyright */}
           <p className="text-sm text-default-400">

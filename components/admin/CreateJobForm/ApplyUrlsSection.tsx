@@ -6,9 +6,11 @@ import { Button } from "@heroui/button";
 import { Tooltip } from "@heroui/tooltip";
 import { XMarkIcon } from "@heroicons/react/24/outline";
 
-import { ApplyUrlEntry } from "@/types/addjob";
+import { ApplyUrlEntry, JobFormSectionProps } from "@/types/addjob";
 
-export default function AdvertisementUrlsSection() {
+export default function AdvertisementUrlsSection({
+  fieldErrors,
+}: JobFormSectionProps) {
   const [entries, setEntries] = useState<ApplyUrlEntry[]>([
     { id: crypto.randomUUID(), label: "", url: "" },
   ]);
@@ -52,6 +54,9 @@ export default function AdvertisementUrlsSection() {
             })),
         )}
       />
+      {fieldErrors?.noticeLinks && (
+        <p className="text-danger text-xs mt-1">{fieldErrors.noticeLinks[0]}</p>
+      )}
 
       <div className="space-y-3">
         {entries.map((entry) => (
