@@ -61,6 +61,15 @@ export const metadata: Metadata = {
     description:
       "Find official government job advertisements and career opportunities across the Northeast. No ads, no distractions.",
   },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+    },
+  },
 };
 
 export default function RootLayout({
