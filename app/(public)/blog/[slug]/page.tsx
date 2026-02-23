@@ -18,8 +18,7 @@ export async function generateMetadata({
 
   const description = generateExcerpt(blog.content);
 
-  const url = `https://necareerhub.vercel.app/blog/${slug}`;
-  const image = `${url}/opengraph-image`;
+  const url = `${process.env.NEXT_PUBLIC_SITE_URL}/blog/${slug}`;
 
   return {
     title: blog.title,
@@ -30,14 +29,12 @@ export async function generateMetadata({
       description,
       url,
       type: "article",
-      images: [{ url: image }],
     },
 
     twitter: {
       card: "summary_large_image",
       title: blog.title,
       description,
-      images: [image],
     },
   };
 }

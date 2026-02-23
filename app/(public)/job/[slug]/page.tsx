@@ -12,6 +12,7 @@ import { generateExcerpt } from "@/lib/seo/seo";
 export async function generateMetadata({
   params,
 }: JobPageProps): Promise<Metadata> {
+  const baseUrl = `${process.env.NEXT_PUBLIC_SITE_URL}`;
   const { slug } = await params;
   const job = await fetchJobBySlug({ slug });
 
@@ -19,26 +20,23 @@ export async function generateMetadata({
 
   const description = generateExcerpt(job.overview);
 
-  const url = `https://necareerhub.vercel.app/job/${slug}`;
-  const image = `${url}/opengraph-image`;
-
   return {
     title: job.title,
     description,
-
+    metadataBase: new URL(baseUrl),
     openGraph: {
       title: job.title,
       description,
-      url,
+      url: `/job/${slug}`,
       type: "website",
-      images: [{ url: image }],
     },
-
+    alternates: {
+      canonical: `/job/${slug}`,
+    },
     twitter: {
       card: "summary_large_image",
       title: job.title,
       description,
-      images: [image],
     },
   };
 }
