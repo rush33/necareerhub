@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 import { Tooltip } from "@heroui/tooltip";
 import { useState } from "react";
@@ -8,8 +9,12 @@ import { QUALIFICATIONS } from "@/lib/constants/qualifications";
 import { JOB_CATEGORIES } from "@/lib/constants/jobCategories";
 import { POST_TYPE } from "@/lib/constants/postType";
 import { LabelValueOptions } from "@/types/inputfields";
+import { JobFormSectionProps } from "@/types/addjob";
 
-export default function JobClassificationSection() {
+export default function JobClassificationSection({
+  fieldErrors,
+  values,
+}: JobFormSectionProps) {
   const [selectedState, setSelectedState] = useState<string>("");
   const [selectedCategory, setSelectedCategory] = useState<string>("");
   const [selectedPost, setSelectedPost] = useState<string>("");
@@ -46,6 +51,9 @@ export default function JobClassificationSection() {
             onSelectionChange={setSelectedState}
           />
           <input name="state" type="hidden" value={selectedState ?? ""} />
+          {fieldErrors?.state && (
+            <p className="text-danger text-xs mt-1">{fieldErrors.state[0]}</p>
+          )}
         </div>
 
         <div className="flex flex-col gap-y-2">
@@ -69,6 +77,11 @@ export default function JobClassificationSection() {
             type="hidden"
             value={selectedCategory ?? ""}
           />
+          {fieldErrors?.sub_category && (
+            <p className="text-danger text-xs mt-1">
+              {fieldErrors.sub_category[0]}
+            </p>
+          )}
         </div>
 
         <div className="flex flex-col gap-y-2">
@@ -88,6 +101,11 @@ export default function JobClassificationSection() {
             onSelectionChange={setSelectedPost}
           />
           <input name="category" type="hidden" value={selectedPost ?? ""} />
+          {fieldErrors?.category && (
+            <p className="text-danger text-xs mt-1">
+              {fieldErrors.category[0]}
+            </p>
+          )}
         </div>
 
         <Tooltip
@@ -115,6 +133,11 @@ export default function JobClassificationSection() {
               type="hidden"
               value={selectedQualification ?? ""}
             />
+            {fieldErrors?.min_qualification && (
+              <p className="text-danger text-xs mt-1">
+                {fieldErrors.min_qualification[0]}
+              </p>
+            )}
           </div>
         </Tooltip>
       </div>

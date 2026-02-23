@@ -8,29 +8,34 @@ import { formatTelegramPost } from "@/lib/social/job-template";
 import { sendTelegramMessage } from "@/lib/social/telegram";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { parseJsonSafe } from "@/utils/helpers";
+import { CreateJobState } from "@/types/addjob";
 
-export async function createJobPosting(formData: FormData) {
+export async function createJobPosting(
+  prevState: CreateJobState,
+  formData: FormData,
+): Promise<CreateJobState> {
   const generateShortId = () => Math.random().toString(36).substring(2, 6);
   const title = formData.get("title") as string;
   let slug = slugify(title, { lower: true, strict: true, trim: true });
 
   slug = `${slug}-${generateShortId()}`;
+  const g = (key: string) => formData.get(key) as string | null;
 
   const rawData = {
-    title: formData.get("title"),
-    department_id: formData.get("department_id"),
-    category: formData.get("category"),
-    sub_category: formData.get("sub_category"),
-    state: formData.get("state"),
-    min_qualification: formData.get("min_qualification"),
-    overview: formData.get("overview"),
-    description: formData.get("description"),
-    application_fee: Number(formData.get("application_fee")),
-    apply_url: formData.get("apply_url"),
-    source_website: formData.get("source_website"),
-    last_date: formData.get("last_date"),
-    keywords: (formData.get("keywords") as string)?.split(",") ?? [],
-    advertisement_url: parseJsonSafe(formData.get("noticeLinks")),
+    title: g("title"),
+    department_id: g("department_id"),
+    category: g("category"),
+    sub_category: g("sub_category"),
+    state: g("state"),
+    min_qualification: g("min_qualification"),
+    overview: g("overview"),
+    description: g("description"),
+    application_fee: Number(g("application_fee")),
+    apply_url: g("apply_url"),
+    source_website: g("source_website"),
+    last_date: g("last_date"),
+    keywords: (g("keywords") as string)?.split(",") ?? [],
+    advertisement_url: parseJsonSafe(g("noticeLinks")),
   };
 
   const parsed = JobPostingSchema.safeParse(rawData);
