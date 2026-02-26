@@ -1,11 +1,20 @@
 import { redirect } from "next/navigation";
+import { Metadata } from "next";
 
 import Sidebar from "@/components/admin/Sidebar";
 import Topbar from "@/components/admin/Topbar";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 
-export const metadata = {
-  title: "Admin",
+export const metadata: Metadata = {
+  title: {
+    template: "%s | Admin Dashboard",
+    default: "Admin Dashboard",
+  },
+  robots: {
+    index: false,
+    follow: false,
+    nocache: true, // browsers dont cache admin data
+  },
 };
 
 export default async function AdminLayout({

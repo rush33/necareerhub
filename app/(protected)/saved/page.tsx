@@ -1,8 +1,18 @@
+import { Metadata } from "next";
+
 import { title } from "@/components/heroui/primitives";
 import JobCard from "@/components/public/jobs/JobCard";
 import { getSavedJobs } from "@/lib/jobs/jobs";
 
-export default async function BlogPage() {
+export const metadata: Metadata = {
+  title: "Saved Jobs",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
+
+export default async function SavedJobsPage() {
   const savedJobs = await getSavedJobs();
 
   if (!savedJobs.length) {

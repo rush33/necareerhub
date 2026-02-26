@@ -12,6 +12,9 @@ import ScrollToTop from "@/components/heroui/Scroll";
 import { Providers } from "./providers";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL || "https://necareerhub.in",
+  ),
   title: {
     default: "NE Career Hub | Discover Govt Jobs Across Northeast India",
     template: "%s | NE Career Hub",
