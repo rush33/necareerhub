@@ -80,7 +80,7 @@ export const Navbar = async () => {
               size="sm"
               variant="shadow"
             >
-              Sign in 🔔
+              Sign in
             </Button>
           )}
         </NavbarItem>
@@ -100,7 +100,7 @@ export const Navbar = async () => {
               size="sm"
               variant="shadow"
             >
-              Sign in 🔔
+              Sign in
             </Button>
           </>
         )}

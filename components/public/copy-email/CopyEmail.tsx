@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 export default function CopyEmail() {
-  const email = "rushadmahmed@gmail.com";
+  const email = "rushad@necareerhub.in";
   const [copied, setCopied] = useState(false);
 
   async function handleCopy() {
