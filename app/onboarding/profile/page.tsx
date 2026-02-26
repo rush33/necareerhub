@@ -10,8 +10,6 @@ import { ArrowLeftIcon } from "@heroicons/react/24/outline";
 
 import { saveProfile } from "./actions";
 
-export const metadata = { title: "Profile" };
-
 export default function ProfilePage() {
   const [error, setError] = useState("");
   const [isPending, startTransition] = useTransition();
