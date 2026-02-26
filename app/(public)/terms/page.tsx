@@ -2,8 +2,18 @@ import fs from "fs";
 import path from "path";
 
 import ReactMarkdown from "react-markdown";
+import { Metadata } from "next";
 
 import { title } from "@/components/heroui/primitives";
+
+export const metadata: Metadata = {
+  title: "Terms of Service – NE Career Hub",
+  description:
+    "Understand the rules and responsibilities for using NE Career Hub, including account usage, job information accuracy, and notification services.",
+  alternates: {
+    canonical: "/terms",
+  },
+};
 
 export default function TermsPage() {
   const filePath = path.join(process.cwd(), "content/terms.md");

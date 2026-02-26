@@ -19,8 +19,6 @@ export async function generateMetadata({
   const stateName = getStateName(state);
 
   return {
-    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL!),
-
     title: `${stateName} Govt Jobs 2026 | Latest Government Vacancies`,
 
     description: `Latest ${stateName} government job notifications updated daily. Apply for police, PSC, grade IV and district jobs in ${stateName}.`,

@@ -1,9 +1,13 @@
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "About",
+  title: "About Us",
+  description:
+    "Discover how NE Career Hub helps North East aspirants track verified government job notifications, organize applications, and get alerts before deadlines close.",
+  alternates: {
+    canonical: "/about",
+  },
 };
-
 export default function AboutLayout({
   children,
 }: {

@@ -4,6 +4,8 @@ import { createServerSupabaseClient } from "@/lib/supabase/server";
 
 import PreferencesPage from "./PreferencesPage";
 
+export const metadata = { title: "Preferences" };
+
 export default async function Page() {
   const supabase = await createServerSupabaseClient();
 

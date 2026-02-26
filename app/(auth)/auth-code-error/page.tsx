@@ -1,6 +1,15 @@
 import Link from "next/link";
 import { Card, CardBody, CardHeader } from "@heroui/card";
 import { Button } from "@heroui/button";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Login Error",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
 export default function AuthCodeErrorPage() {
   return (

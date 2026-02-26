@@ -5,8 +5,16 @@ import { headers } from "next/headers";
 
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import AuthNavbar from "@/components/heroui/AuthNavbar";
+
 export const metadata: Metadata = {
-  title: "Onboarding",
+  title: {
+    template: "%s | Setup Profile",
+    default: "Onboarding | NE Career Hub",
+  },
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export default async function OnboardingLayout({

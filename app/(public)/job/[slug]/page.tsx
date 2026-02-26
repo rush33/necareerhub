@@ -12,7 +12,6 @@ import { generateExcerpt } from "@/lib/seo/seo";
 export async function generateMetadata({
   params,
 }: JobPageProps): Promise<Metadata> {
-  const baseUrl = `${process.env.NEXT_PUBLIC_SITE_URL}`;
   const { slug } = await params;
   const job = await fetchJobBySlug({ slug });
 
@@ -23,7 +22,6 @@ export async function generateMetadata({
   return {
     title: job.title,
     description,
-    metadataBase: new URL(baseUrl),
     openGraph: {
       title: job.title,
       description,
@@ -52,5 +50,51 @@ export default async function JobDetailPage({ params }: JobPageProps) {
 
   if (!job) return <NotFound label="Job" />;
 
-  return <JobDetails isLoggedIn={!!user} job={job} />;
+  // Schema for Google Jobs
+  const postedDate = new Date(job.createdAt).toISOString();
+  const expiryDate = job.lastDate
+    ? new Date(job.lastDate).toISOString()
+    : new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
+  const jsonLd = {
+    "@context": "https://schema.org/",
+    "@type": "JobPosting",
+    title: job.title,
+    description: job.description,
+    url: `https://necareerhub.in/job/${job.slug}`,
+    datePosted: postedDate,
+    validThrough: expiryDate,
+
+    employmentType:
+      job.category === "Government" ? "FULL_TIME" : ["FULL_TIME", "CONTRACTOR"],
+
+    hiringOrganization: {
+      "@type": "Organization",
+      name: job.departmentName,
+      sameAs: job.sourceWebsite,
+      logo: job.departmentLogo,
+    },
+    jobLocation: {
+      "@type": "Place",
+      address: {
+        "@type": "PostalAddress",
+        addressRegion: job.state,
+        addressCountry: "IN",
+      },
+    },
+    educationRequirements: {
+      "@type": "EducationalOccupationalCredential",
+      credentialCategory: job.minQualification,
+    },
+    applyUrl: job.applyUrl,
+  };
+
+  return (
+    <>
+      <script
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        type="application/ld+json"
+      />
+      <JobDetails isLoggedIn={!!user} job={job} />
+    </>
+  );
 }
