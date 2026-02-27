@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 
 import { getJobForOG } from "@/lib/jobs/saveJob.client";
 import { NE_CAREERHUB_LOGO_URL } from "@/lib/constants/constants";
-import { formatDate } from "@/utils/helpers";
+import { cleanJobTitle, formatDate } from "@/utils/helpers";
 
 export const size = {
   width: 1200,
@@ -89,7 +89,7 @@ export default async function Image({ params }: { params: { slug: string } }) {
             maxWidth: 960,
           }}
         >
-          {job.title}
+          {cleanJobTitle(job.title)}
         </div>
 
         {/* Last Date */}

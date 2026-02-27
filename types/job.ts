@@ -106,6 +106,8 @@ export interface JobDetails {
 export type TelegramJob = {
   slug: string;
   title: string;
+  state: string;
+  minQualification: string;
   departmentName: string;
   lastDate: string;
 };

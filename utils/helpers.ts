@@ -58,3 +58,7 @@ export const parseJsonSafe = (value: FormDataEntryValue | null) => {
     return undefined;
   }
 };
+
+export function cleanJobTitle(title: string): string {
+  return title.replace(/\|\s*apply online\s*$/i, "").trim();
+}
