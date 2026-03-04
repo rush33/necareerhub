@@ -8,6 +8,7 @@ import { fetchJobBySlug } from "@/lib/jobs/jobs";
 import { JobPageProps } from "@/types/job";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { generateExcerpt } from "@/lib/seo/seo";
+import { mapQualificationToGoogleEnum } from "@/utils/helpers";
 
 export async function generateMetadata({
   params,
@@ -83,7 +84,7 @@ export default async function JobDetailPage({ params }: JobPageProps) {
     },
     educationRequirements: {
       "@type": "EducationalOccupationalCredential",
-      credentialCategory: job.minQualification,
+      credentialCategory: mapQualificationToGoogleEnum(job.minQualification),
     },
     applyUrl: job.applyUrl,
   };

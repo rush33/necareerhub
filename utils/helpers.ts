@@ -62,3 +62,29 @@ export const parseJsonSafe = (value: FormDataEntryValue | null) => {
 export function cleanJobTitle(title: string): string {
   return title.replace(/\|\s*apply online\s*$/i, "").trim();
 }
+
+export function mapQualificationToGoogleEnum(
+  qualificationValue: string,
+): string | undefined {
+  switch (qualificationValue) {
+    case "8th_pass":
+    case "10th_pass":
+    case "12th_pass":
+    case "iti":
+      return "high school";
+
+    case "diploma":
+      return "associate degree";
+
+    case "graduate":
+    case "engineering":
+      return "bachelor degree";
+
+    case "post_graduate":
+      return "postgraduate degree";
+
+    case "all":
+    default:
+      return undefined;
+  }
+}
