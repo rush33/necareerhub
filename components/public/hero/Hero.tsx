@@ -78,7 +78,7 @@ const Hero = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
                 Sign up to enable alerts
               </Button>
 
-              <a
+              {/* <a
                 className="
         w-full sm:w-auto
         inline-flex items-center justify-center gap-2
@@ -97,7 +97,7 @@ const Hero = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
               >
                 <FaWhatsapp className="w-4 h-4" />
                 Join WhatsApp Channel
-              </a>
+              </a> */}
             </div>
           </div>
           <p className="text-default-500 text-xs text-center mt-2">
