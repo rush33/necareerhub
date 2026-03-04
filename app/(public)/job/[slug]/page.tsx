@@ -1,11 +1,11 @@
 export const revalidate = 300;
 
 import { Metadata } from "next";
+import { notFound } from "next/navigation";
 
 import JobDetails from "@/components/public/jobs/JobDetails";
 import { fetchJobBySlug } from "@/lib/jobs/jobs";
 import { JobPageProps } from "@/types/job";
-import NotFound from "@/components/public/not-found/NotFound";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { generateExcerpt } from "@/lib/seo/seo";
 
@@ -48,7 +48,7 @@ export default async function JobDetailPage({ params }: JobPageProps) {
 
   const job = await fetchJobBySlug({ slug });
 
-  if (!job) return <NotFound label="Job" />;
+  if (!job) notFound();
 
   // Schema for Google Jobs
   const postedDate = new Date(job.createdAt).toISOString();
