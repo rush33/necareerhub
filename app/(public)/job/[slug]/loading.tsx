@@ -30,8 +30,8 @@ export default function Loading() {
             </div>
 
             {/* Logo */}
-            <Skeleton className="rounded-md">
-              <Avatar className="w-16 h-16" radius="sm" />
+            <Skeleton className="rounded-full">
+              <Avatar className="w-16 h-16" radius="full" />
             </Skeleton>
           </div>
 

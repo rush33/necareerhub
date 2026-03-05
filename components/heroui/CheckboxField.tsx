@@ -47,9 +47,9 @@ const CheckboxField = ({
         {visibleOptions.map((category) => (
           <Checkbox
             key={category.value}
-            // classNames={{
-            //   label: "text-sm md:text-base",
-            // }}
+            classNames={{
+              label: "text-sm",
+            }}
             value={category.value}
           >
             {category.label}

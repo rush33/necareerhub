@@ -9,6 +9,7 @@ import { sendTelegramMessage } from "@/lib/social/telegram";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { parseJsonSafe } from "@/utils/helpers";
 import { CreateJobState } from "@/types/addjob";
+import { pingGoogleIndexingAPI } from "@/lib/social/indexing";
 
 export async function createJobPosting(
   prevState: CreateJobState,
@@ -60,6 +61,8 @@ export async function createJobPosting(
       title,
       slug,
       last_date,
+      state,
+      min_qualification,
       departments(name)
     `,
     )
@@ -74,9 +77,17 @@ export async function createJobPosting(
     };
   }
 
+  if (data?.slug) {
+    const fullUrl = `${process.env.NEXT_PUBLIC_SITE_URL}/job/${data.slug}`;
+
+    pingGoogleIndexingAPI(fullUrl, "URL_UPDATED");
+  }
+
   const telegramJob = {
     title: data.title,
     lastDate: data.last_date,
+    state: data.state,
+    minQualification: data.min_qualification,
     slug: data.slug,
     // @ts-expect-error: Supabase types infer array, but response is 1:1 object due to query structure
     departmentName: data.departments?.name ?? "NE Career Hub",

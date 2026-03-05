@@ -28,6 +28,10 @@ export default function JobHeader({
           ImgComponent={Image}
           alt={departmentName}
           className="w-16 h-16"
+          classNames={{
+            base: "bg-content2 md:bg-white",
+            img: "object-fill",
+          }}
           imgProps={{
             width: 64,
             height: 64,
