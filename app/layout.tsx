@@ -20,6 +20,9 @@ export const metadata: Metadata = {
     template: "%s | NE Career Hub",
   },
   description: siteConfig.description,
+  alternates: {
+    canonical: "/",
+  },
   keywords: [
     "Government Jobs",
     "Assam Jobs",
