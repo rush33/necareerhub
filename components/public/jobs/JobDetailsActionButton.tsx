@@ -1,11 +1,8 @@
-import { ArrowTopRightOnSquareIcon } from "@heroicons/react/24/outline";
-import { Button } from "@heroui/button";
-import Link from "next/link";
-
 import { JobDetailsProps } from "@/types/job";
 
-import { AdvertisementButton } from "./AdvertiesmentButton";
+import { AdvertisementButton } from "./AdvertisementButton";
 import JobSaveButton from "./JobSaveButton";
+import { ApplyButton } from "./ApplyButton";
 
 export const JobDetailsActionButtons = ({
   job,
@@ -36,16 +33,7 @@ export const JobDetailsActionButtons = ({
           />
         </div>
 
-        <Button
-          as={Link}
-          className="flex-1"
-          color="primary"
-          endContent={<ArrowTopRightOnSquareIcon className="h-4 w-4" />}
-          href={job.applyUrl}
-          target="_blank"
-        >
-          Apply
-        </Button>
+        <ApplyButton applyUrl={job.applyUrl} />
       </div>
     );
   }
@@ -67,16 +55,7 @@ export const JobDetailsActionButtons = ({
         />
       </div>
 
-      <Button
-        as={Link}
-        className="w-full"
-        color="primary"
-        endContent={<ArrowTopRightOnSquareIcon className="h-4 w-4" />}
-        href={job.applyUrl}
-        target="_blank"
-      >
-        Apply Online
-      </Button>
+      <ApplyButton applyUrl={job.applyUrl} />
     </div>
   );
 };

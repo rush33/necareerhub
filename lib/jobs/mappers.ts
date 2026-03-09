@@ -1,5 +1,15 @@
-import { AdvertisementsJson, DbJob, DbJobCardRow } from "@/types/db";
-import { JobCardProps, JobDetails, JobPayload } from "@/types/job";
+import {
+  AdvertisementsJson,
+  DbJob,
+  DbJobCardRow,
+  DbJobDetails,
+} from "@/types/db";
+import {
+  JobCardProps,
+  JobDetails,
+  JobPayload,
+  LabelledLink,
+} from "@/types/job";
 
 export function mapToJobCard(job: DbJobCardRow): JobCardProps {
   const dept = Array.isArray(job.departments)
@@ -18,17 +28,24 @@ export function mapToJobCard(job: DbJobCardRow): JobCardProps {
   };
 }
 
-export function mapJobDetails(data: any): JobDetails {
+export function mapJobDetails(data: DbJobDetails): JobDetails {
+  const applyLinks = Array.isArray(data.apply_url)
+    ? (data.apply_url as LabelledLink[])
+    : [];
+  const advertisementLinks = Array.isArray(data.advertisement_url)
+    ? (data.advertisement_url as LabelledLink[])
+    : [];
+
   return {
     id: data.id,
     slug: data.slug,
     title: data.title,
-    advertisementUrl: data.advertisement_url,
+    advertisementUrl: advertisementLinks,
+    applyUrl: applyLinks,
     category: data.category,
     overview: data.overview,
     description: data.description,
     lastDate: data.last_date,
-    applyUrl: data.apply_url,
     sourceWebsite: data.source_website,
     createdAt: data.created_at,
     departmentName: data.departments?.name ?? "",
@@ -44,6 +61,7 @@ export function mapJobDetails(data: any): JobDetails {
 export function mapJobToDb(job: JobPayload): Omit<DbJob, "id"> {
   return {
     ...job,
+    apply_url: job.apply_url as AdvertisementsJson,
     advertisement_url: job.advertisement_url as AdvertisementsJson,
     created_at: new Date().toISOString(),
     is_active: true,

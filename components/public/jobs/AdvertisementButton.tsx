@@ -27,7 +27,7 @@ export const AdvertisementButton = ({
   }
 
   return (
-    <Popover placement="bottom-start">
+    <Popover backdrop="opaque" placement="bottom-start">
       <PopoverTrigger>
         <Button variant={variant}>
           View Advertisements ({advertisementUrl.length})
