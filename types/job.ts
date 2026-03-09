@@ -36,10 +36,13 @@ export interface JobListingProps {
   searchParams: JobSearchParams;
 }
 
-export type Advertisements = {
+export type LabelledLink = {
   label: string;
   url: string;
 };
+
+export type Advertisements = LabelledLink;
+export type ApplyUrl = LabelledLink;
 
 export interface JobDetailsProps {
   job: JobDetails;
@@ -87,10 +90,10 @@ export interface JobDetails {
   slug: string;
   title: string;
   advertisementUrl: Advertisements[];
+  applyUrl: ApplyUrl[];
   category: string;
   overview: string;
   description: string;
-  applyUrl: string;
   sourceWebsite: string;
   lastDate: string;
   createdAt: string;
