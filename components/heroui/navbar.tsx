@@ -14,6 +14,7 @@ import { siteConfig } from "@/config/site";
 import { ThemeSwitch } from "@/components/heroui/theme-switch";
 import Logo from "@/components/heroui/logo";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { NotificationsProvider } from "@/components/public/notifications/NotificationsProvider";
 
 import { NavbarProfileDropdown } from "./NavbarDropdown";
 
@@ -32,6 +33,7 @@ export const Navbar = async () => {
   } = await supabase.auth.getUser();
 
   const userName = user?.user_metadata?.name?.split(" ")[0] || "Profile";
+  const userId = user?.id || "";
   const isAuthenticated = Boolean(user);
 
   return (
@@ -64,24 +66,36 @@ export const Navbar = async () => {
         className="hidden sm:flex basis-1/5 sm:basis-full"
         justify="end"
       >
-        <NavbarItem className="flex gap-2">
-          <ThemeSwitch />
+        <NavbarItem className="flex items-center gap-1">
           {isAuthenticated ? (
-            <form action={logout}>
-              <Button color="danger" size="sm" type="submit" variant="flat">
-                Logout
-              </Button>
-            </form>
+            <>
+              <NotificationsProvider userId={userId} />
+              <ThemeSwitch />
+              <form action={logout}>
+                <Button
+                  className="ml-2"
+                  color="danger"
+                  size="sm"
+                  type="submit"
+                  variant="flat"
+                >
+                  Logout
+                </Button>
+              </form>
+            </>
           ) : (
-            <Button
-              as={NextLink}
-              className="font-medium bg-violet-500 dark:text-white"
-              href="/login"
-              size="sm"
-              variant="shadow"
-            >
-              Sign in
-            </Button>
+            <>
+              <ThemeSwitch />
+              <Button
+                as={NextLink}
+                className="ml-2 font-medium bg-violet-500 dark:text-white"
+                href="/login"
+                size="sm"
+                variant="shadow"
+              >
+                Sign in
+              </Button>
+            </>
           )}
         </NavbarItem>
       </NavbarContent>
@@ -89,7 +103,10 @@ export const Navbar = async () => {
       {/* MOBILE - Top Bar Actions */}
       <NavbarContent className="sm:hidden basis-1 pl-4" justify="end">
         {isAuthenticated ? (
-          <NavbarProfileDropdown userName={userName} onLogout={logout} />
+          <div className="flex items-center gap-2">
+            <NotificationsProvider userId={userId} />
+            <NavbarProfileDropdown userName={userName} onLogout={logout} />
+          </div>
         ) : (
           <>
             <ThemeSwitch />
