@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FaInstagram, FaFacebookF } from "react-icons/fa";
+import { FaInstagram, FaFacebookF, FaLinkedin } from "react-icons/fa";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -20,6 +20,11 @@ const Footer = () => {
       label: "Facebook",
       href: "https://www.facebook.com/share/1QwqAFYCBu/?mibextid=wwXIfr",
       icon: FaFacebookF,
+    },
+    {
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/company/ne-career-hub",
+      icon: FaLinkedin,
     },
   ];
 
