@@ -1,3 +1,4 @@
+import { STATES } from "@/lib/constants/states";
 import { LabelValueOptions } from "@/types/inputfields";
 
 export function formatDate(dateString: string): string {
@@ -87,4 +88,12 @@ export function mapQualificationToGoogleEnum(
     default:
       return undefined;
   }
+}
+
+export function getStateName(slug: string) {
+  return STATES.find((s) => s.slug === slug)?.name;
+}
+
+export function getStateIdFromSlug(slug: string) {
+  return STATES.find((s) => s.slug === slug)?.id;
 }
