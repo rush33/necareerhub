@@ -1,9 +1,6 @@
 import { Metadata } from "next";
 import { ReactNode } from "react";
-import { redirect } from "next/navigation";
-import { headers } from "next/headers";
 
-import { createServerSupabaseClient } from "@/lib/supabase/server";
 import AuthNavbar from "@/components/heroui/AuthNavbar";
 
 export const metadata: Metadata = {
@@ -22,47 +19,6 @@ export default async function OnboardingLayout({
 }: {
   children: ReactNode;
 }) {
-  const supabase = await createServerSupabaseClient();
-  const headersList = await headers();
-  const pathname = headersList.get("x-pathname") ?? "";
-
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  // 1️⃣ Not authenticated → login
-  if (!user) {
-    redirect("/login");
-  }
-
-  // Fetch profile + preferences
-  const [{ data: profile }, { data: prefs }] = await Promise.all([
-    supabase.from("profiles").select("name").eq("id", user.id).single(),
-
-    supabase
-      .from("user_preferences")
-      .select("categories")
-      .eq("user_id", user.id)
-      .single(),
-  ]);
-
-  const hasName = Boolean(profile?.name);
-  const hasPrefs = Boolean(prefs?.categories?.length);
-
-  // 2️⃣ Fully onboarded → jobs
-  if (hasName && hasPrefs) {
-    redirect("/");
-  }
-
-  // Step enforcement
-  if (pathname.includes("/preferences") && !hasName) {
-    redirect("/onboarding/profile");
-  }
-
-  if (pathname.includes("/profile") && hasName) {
-    redirect("/onboarding/preferences");
-  }
-
   return (
     <div className="relative min-h-screen w-full">
       <AuthNavbar />

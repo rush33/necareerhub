@@ -1,5 +1,7 @@
 export const revalidate = 60;
 
+import { redirect } from "next/navigation";
+
 import BrowseByStates from "@/components/public/brose-states/BrowseByStates";
 import FloatingCTA from "@/components/public/cta/floatingCTA";
 import Hero from "@/components/public/hero/Hero";
@@ -9,11 +11,13 @@ import { HomePageProps } from "@/types/job";
 
 export default async function Home({ searchParams }: HomePageProps) {
   const supabase = await createServerSupabaseClient();
+
   const {
-    data: { session },
-  } = await supabase.auth.getSession();
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  const isLoggedIn = !!user;
   const sp = await searchParams;
-  const isLoggedIn = !!session;
 
   return (
     <>

@@ -1,10 +1,8 @@
 import type { ReactNode } from "react";
 
 import { Metadata } from "next";
-import { redirect } from "next/navigation";
 
 import AuthNavbar from "@/components/heroui/AuthNavbar";
-import { createServerSupabaseClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
   title: "Login",
@@ -19,13 +17,6 @@ export default async function AuthLayout({
 }: {
   children: ReactNode;
 }) {
-  const supabase = await createServerSupabaseClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (user) redirect("/");
-
   return (
     <>
       <AuthNavbar />
