@@ -32,12 +32,13 @@ export default function PreferencesPage({ userName }: PreferencesPageProps) {
 
   function onSubmit(formData: FormData) {
     setError("");
+
     selectedCategories.forEach((cat) => formData.append("categories", cat));
     startTransition(async () => {
-      try {
-        await savePreferences(formData);
-      } catch (err) {
-        setError(err instanceof Error ? err.message : "Something went wrong");
+      const result = await savePreferences(formData);
+
+      if (result?.error) {
+        setError(result.error);
       }
     });
   }

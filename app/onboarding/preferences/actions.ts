@@ -13,13 +13,13 @@ export async function savePreferences(formData: FormData) {
 
   // 🔒 Validation (authoritative)
   if (!categories || categories.length === 0) {
-    throw new Error("Please select at least one category");
+    return { error: "Please select at least one category" };
   }
 
   if (categories.length > MAX_CATEGORIES_FOR_ALERTS) {
-    throw new Error(
-      `You can select up to ${MAX_CATEGORIES_FOR_ALERTS} categories`,
-    );
+    return {
+      error: `You can select up to ${MAX_CATEGORIES_FOR_ALERTS} categories`,
+    };
   }
 
   const invalidCategories = categories.filter(
@@ -27,35 +27,37 @@ export async function savePreferences(formData: FormData) {
   );
 
   if (invalidCategories.length > 0) {
-    throw new Error("Invalid job category selected");
+    return { error: "Invalid job category selected" };
   }
 
-  if (invalidCategories.length > 0) {
-    throw new Error("Invalid job category selected");
-  }
+  try {
+    const supabase = await createServerSupabaseClient();
 
-  const supabase = await createServerSupabaseClient();
+    const {
+      data: { user },
+      error: authError,
+    } = await supabase.auth.getUser();
 
-  const {
-    data: { user },
-    error: authError,
-  } = await supabase.auth.getUser();
+    if (!user || authError) {
+      return { error: "Your session has expired. Please log in again." };
+    }
 
-  if (!user || authError) {
-    throw new Error("Not authenticated");
-  }
+    // Upsert preferences
+    const { error: dbError } = await supabase.from("user_preferences").upsert({
+      user_id: user.id,
+      categories,
+      alert_frequency: "daily",
+    });
 
-  // Upsert preferences
-  const { error } = await supabase.from("user_preferences").upsert({
-    user_id: user.id,
-    categories,
-    alert_frequency: "daily",
-  });
-
-  if (error) {
-    // eslint-disable-next-line no-console
-    console.log(error);
-    throw new Error("Failed to save preferences");
+    if (dbError) {
+      return { error: "Failed to save preferences. Please try again." };
+    }
+    await supabase.auth.updateUser({
+      data: { onboarding_completed: true },
+    });
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  } catch (err) {
+    return { error: "An unexpected error occurred." };
   }
 
   redirect("/");
