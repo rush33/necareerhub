@@ -2,7 +2,6 @@ import { Suspense } from "react";
 import { Metadata } from "next";
 
 import StateIntro from "@/components/public/jobs/StateIntro";
-import { getStateName, STATES_SLUGS } from "@/lib/constants/states";
 import { StatePageProps } from "@/types/job";
 import { mergeStateIntoSearchParams } from "@/lib/jobs/jobs";
 import JobsResult from "@/components/public/jobs/JobsResult";
@@ -10,6 +9,8 @@ import NotFound from "@/components/public/not-found/NotFound";
 import JobsLayoutClient from "@/components/public/jobs/JobsLayoutClient";
 import JobListingsSkeleton from "@/components/public/jobs/JobListingsSkeleton";
 import BrowseByStates from "@/components/public/brose-states/BrowseByStates";
+import { getStateName } from "@/utils/helpers";
+import { STATES_SLUGS } from "@/lib/constants/states";
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata({

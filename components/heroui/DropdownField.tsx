@@ -15,12 +15,13 @@ const DropdownField = ({
   options,
   onSelectionChange,
   isDisabled,
+  buttonClassName,
 }: DropdownFieldTypes) => {
   return (
     <Dropdown>
       <DropdownTrigger>
         <Button
-          className="w-full justify-between"
+          className={`w-full justify-between ${buttonClassName}`}
           isDisabled={isDisabled}
           variant="bordered"
         >

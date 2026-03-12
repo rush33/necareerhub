@@ -7,7 +7,7 @@ export default function NotificationContent({ item }: { item: Notification }) {
   return (
     <div className="flex flex-col gap-0.5 min-w-0">
       {item.job?.title && (
-        <p className="text-xs font-medium text-foreground leading-snug line-clamp-2">
+        <p className="text-xs md:text-sm font-medium text-foreground leading-snug line-clamp-2">
           {getLabelFromValue(NOTIFICATION_TITLE, item.type)}
           <span className="text-default-500 leading-snug">
             {" "}
@@ -17,7 +17,7 @@ export default function NotificationContent({ item }: { item: Notification }) {
       )}
 
       {item.message && (
-        <p className="text-xs text-default-400 leading-snug line-clamp-2">
+        <p className="text-xs md:text-sm text-default-400 leading-snug line-clamp-2">
           {item.message}
         </p>
       )}

@@ -124,20 +124,6 @@ export default function JobDetailsSection({
             </p>
           )}
         </div>
-
-        <div>
-          <Input
-            isRequired
-            label="Apply Link"
-            name="apply_url"
-            variant="faded"
-          />
-          {fieldErrors?.apply_url && (
-            <p className="text-danger text-xs mt-1">
-              {fieldErrors.apply_url[0]}
-            </p>
-          )}
-        </div>
       </div>
     </div>
   );

@@ -32,7 +32,7 @@ export async function createJobPosting(
     overview: g("overview"),
     description: g("description"),
     application_fee: Number(g("application_fee")),
-    apply_url: g("apply_url"),
+    apply_url: parseJsonSafe(g("apply_url")),
     source_website: g("source_website"),
     last_date: g("last_date"),
     keywords: (g("keywords") as string)?.split(",") ?? [],

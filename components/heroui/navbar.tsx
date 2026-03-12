@@ -33,6 +33,7 @@ export const Navbar = async () => {
   } = await supabase.auth.getUser();
 
   const userName = user?.user_metadata?.name?.split(" ")[0] || "Profile";
+  const userAvatar = user?.user_metadata?.avatar_url || "Profile";
   const userId = user?.id || "";
   const isAuthenticated = Boolean(user);
 
@@ -105,7 +106,11 @@ export const Navbar = async () => {
         {isAuthenticated ? (
           <div className="flex items-center gap-2">
             <NotificationsProvider userId={userId} />
-            <NavbarProfileDropdown userName={userName} onLogout={logout} />
+            <NavbarProfileDropdown
+              avatar={userAvatar}
+              userName={userName}
+              onLogout={logout}
+            />
           </div>
         ) : (
           <>

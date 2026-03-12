@@ -10,6 +10,7 @@ export type DropdownFieldTypes = {
   options: LabelValueOptions;
   onSelectionChange: (key: string) => void;
   isDisabled: boolean;
+  buttonClassName?: string;
 };
 
 export type CheckboxFieldProps = {

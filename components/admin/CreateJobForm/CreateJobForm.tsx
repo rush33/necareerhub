@@ -7,10 +7,11 @@ import { createJobPosting } from "@/app/admin/jobs/new/actions";
 
 import JobDetailsSection from "./JobDetailsSection";
 import JobClassificationSection from "./JobClassificationSection";
-import AdvertisementUrlsSection from "./ApplyUrlsSection";
+import AdvertisementUrlsSection from "./AdvertisementUrlsSection";
 import JobNotificationSection from "./JobNotificationSection";
 import FormFooter from "./FormFooter";
 import ErrorBanner from "./ErrorBanner";
+import ApplyUrlSection from "./ApplyUrlSection";
 
 const initialState: CreateJobState = {
   success: false,
@@ -42,6 +43,7 @@ export default function CreateJobForm({
         values={state.values}
       />
       <AdvertisementUrlsSection fieldErrors={state.fieldErrors} />
+      <ApplyUrlSection fieldErrors={state.fieldErrors} />
       <JobNotificationSection />
       <FormFooter isPending={isPending} />
     </form>

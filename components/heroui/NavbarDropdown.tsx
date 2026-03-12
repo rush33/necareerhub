@@ -8,22 +8,30 @@ import {
 } from "@heroui/dropdown";
 import { Button } from "@heroui/button";
 import NextLink from "next/link";
-import { ChevronDownIcon } from "@heroicons/react/24/solid";
 import { useRef } from "react";
+import Image from "next/image";
 
 import { ThemeSwitch } from "@/components/heroui/theme-switch";
 
 interface NavbarProfileDropdownProps {
   userName: string;
+  avatar: string;
   onLogout: () => Promise<void>;
 }
 
 export function NavbarProfileDropdown({
   userName,
+  avatar,
   onLogout,
 }: NavbarProfileDropdownProps) {
   const switchRef = useRef<HTMLInputElement>(null);
 
+  const initials = userName
+    ? userName.split(" ")[0].charAt(0).toUpperCase()
+    : "P";
+  const isAvatarUrl = Boolean(
+    avatar && (avatar.startsWith("http") || avatar.startsWith("/")),
+  );
   const handleLogout = () => {
     onLogout();
   };
@@ -35,12 +43,22 @@ export function NavbarProfileDropdown({
   return (
     <Dropdown placement="bottom-end">
       <DropdownTrigger>
-        <Button
-          endContent={<ChevronDownIcon className="w-4 h-4" />}
-          size="sm"
-          variant="flat"
-        >
-          {userName}
+        <Button isIconOnly radius="full" size="sm" variant="light">
+          <span className="inline-flex items-center">
+            {isAvatarUrl ? (
+              <Image
+                alt={userName}
+                className="rounded-full object-cover"
+                height={26}
+                src={avatar}
+                width={26}
+              />
+            ) : (
+              <div className="w-8 h-8 rounded-full bg-neutral-700 text-white flex items-center justify-center font-medium">
+                {initials}
+              </div>
+            )}
+          </span>
         </Button>
       </DropdownTrigger>
 

@@ -44,9 +44,10 @@ export function NotificationDropdown({
           aria-label="Notifications"
           className="relative overflow-visible text-default-500"
           radius="full"
+          size="sm"
           variant="light"
         >
-          <BellAlertIcon className="h-5 w-5" />
+          <BellAlertIcon className="h-6 w-6" />
           {unreadCount > 0 && (
             <span className="absolute -top-0.5 -right-0.5 flex min-h-[18px] min-w-[18px] items-center justify-center rounded-full bg-danger text-[10px] font-bold text-white leading-none ring-2 ring-background">
               {unreadCount > 99 ? "99+" : unreadCount}
