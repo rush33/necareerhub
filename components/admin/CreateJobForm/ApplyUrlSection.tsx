@@ -8,9 +8,7 @@ import { XMarkIcon } from "@heroicons/react/24/outline";
 
 import { ApplyUrlEntry, JobFormSectionProps } from "@/types/addjob";
 
-export default function AdvertisementUrlsSection({
-  fieldErrors,
-}: JobFormSectionProps) {
+export default function ApplyUrlSection({ fieldErrors }: JobFormSectionProps) {
   const [entries, setEntries] = useState<ApplyUrlEntry[]>([
     { id: crypto.randomUUID(), label: "", url: "" },
   ]);
@@ -39,23 +37,23 @@ export default function AdvertisementUrlsSection({
   };
 
   return (
-    <div className="rounded-2xl border border-divider bg-background p-6 space-y-4">
-      <h2 className="text-xl font-semibold">Advertisement Links</h2>
+    <div className="rounded-2xl border border-divider bg-background p-6 space-y-4 mb-6">
+      <h2 className="text-xl font-semibold">Apply Links</h2>
 
       <input
-        name="noticeLinks"
+        name="apply_url"
         type="hidden"
         value={JSON.stringify(
           entries
             .filter((e) => e.url.trim() !== "")
             .map(({ label, url }) => ({
-              label: label.trim() || "View Notice",
+              label: label.trim() || "Apply Online",
               url: url.trim(),
             })),
         )}
       />
-      {fieldErrors?.noticeLinks && (
-        <p className="text-danger text-xs mt-1">{fieldErrors.noticeLinks[0]}</p>
+      {fieldErrors?.apply_url && (
+        <p className="text-danger text-xs mt-1">{fieldErrors.apply_url[0]}</p>
       )}
 
       <div className="space-y-3">
@@ -68,7 +66,7 @@ export default function AdvertisementUrlsSection({
               <Tooltip content="Skip label if only one link">
                 <Input
                   label="Button Label"
-                  placeholder="Notice – Constable (AB/UB)"
+                  placeholder="Apply Online"
                   value={entry.label}
                   onChange={(e) =>
                     handleEntryChange(entry.id, "label", e.target.value)

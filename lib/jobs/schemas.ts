@@ -19,11 +19,11 @@ export const JobPostingSchema = z.object({
   overview: z.string().min(10),
   description: z.string().min(10),
   application_fee: z.number().min(0),
-  apply_url: z.preprocess(normalizeUrl, z.url("Invalid apply URL")),
   source_website: z.preprocess(normalizeUrl, z.url()),
   last_date: z
     .string()
     .refine((d) => !Number.isNaN(Date.parse(d)), "Invalid date"),
   keywords: z.array(z.string().min(1)).min(1),
   advertisement_url: AdvertisementsUrlSchema,
+  apply_url: AdvertisementsUrlSchema,
 });
