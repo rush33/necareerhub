@@ -4,12 +4,10 @@ import { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { GoogleAnalytics } from "@next/third-parties/google";
-import { Suspense } from "react";
 
 import { fontSans } from "@/config/fonts";
 import { siteConfig } from "@/config/site";
 import ScrollToTop from "@/components/heroui/Scroll";
-import PostHogPageView from "@/components/posthog/PosthogPageView";
 
 import { Providers } from "./providers";
 
@@ -96,9 +94,6 @@ export default function RootLayout({
         )}
       >
         <Providers themeProps={{ attribute: "class", defaultTheme: "dark" }}>
-          <Suspense fallback={null}>
-            <PostHogPageView />
-          </Suspense>
           <ScrollToTop />
           {children}
         </Providers>
