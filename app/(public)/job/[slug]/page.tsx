@@ -5,10 +5,11 @@ import { notFound } from "next/navigation";
 
 import JobDetails from "@/components/public/jobs/JobDetails";
 import { fetchJobBySlug } from "@/lib/jobs/jobs";
-import { JobPageProps } from "@/types/job";
+import { JobPageProps, StateKey } from "@/types/job";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { generateExcerpt } from "@/lib/seo/seo";
-import { mapQualificationToGoogleEnum } from "@/utils/helpers";
+import { getLocations, mapQualificationToGoogleEnum } from "@/utils/helpers";
+import { Location } from "@/types/job";
 
 export async function generateMetadata({
   params,
@@ -56,11 +57,24 @@ export default async function JobDetailPage({ params }: JobPageProps) {
   const expiryDate = job.lastDate
     ? new Date(job.lastDate).toISOString()
     : new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
+  const locations = getLocations(job.state as StateKey | "all");
+  const jobLocations = locations.map((location: Location) => ({
+    "@type": "Place",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Government Office",
+      addressLocality: location.city,
+      addressRegion: location.state,
+      postalCode: location.postalCode,
+      addressCountry: "IN",
+    },
+  }));
+
   const jsonLd = {
     "@context": "https://schema.org/",
     "@type": "JobPosting",
     title: job.title,
-    description: job.description,
+    description: job.overview,
     url: `https://necareerhub.in/job/${job.slug}`,
     datePosted: postedDate,
     validThrough: expiryDate,
@@ -74,20 +88,24 @@ export default async function JobDetailPage({ params }: JobPageProps) {
       sameAs: job.sourceWebsite,
       logo: job.departmentLogo,
     },
-    jobLocation: {
-      "@type": "Place",
-      address: {
-        "@type": "PostalAddress",
-        addressRegion: job.state,
-        addressCountry: "IN",
+    jobLocation: jobLocations,
+    baseSalary: {
+      "@type": "MonetaryAmount",
+      currency: "INR",
+      value: {
+        "@type": "QuantitativeValue",
+        minValue: 18000,
+        maxValue: 200000,
+        unitText: "MONTH",
       },
     },
     educationRequirements: {
       "@type": "EducationalOccupationalCredential",
       credentialCategory: mapQualificationToGoogleEnum(job.minQualification),
     },
-    applyUrl: job.applyUrl,
   };
+
+  console.log(jsonLd.jobLocation);
 
   return (
     <>

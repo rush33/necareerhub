@@ -1,3 +1,5 @@
+import * as Sentry from "@sentry/nextjs";
+
 import { createClient } from "../supabase/client";
 
 export async function toggleSaveJob(
@@ -8,6 +10,19 @@ export async function toggleSaveJob(
   const {
     data: { user },
   } = await supabase.auth.getUser();
+
+  if (!user) return isSaved;
+
+  Sentry.addBreadcrumb({
+    category: "jobs",
+    message: isSaved ? "User unsaved job" : "User saved job",
+    level: "info",
+    data: {
+      job_id: jobId,
+      user_id: user.id,
+      previous_state: isSaved,
+    },
+  });
 
   let error = null;
 
@@ -26,6 +41,17 @@ export async function toggleSaveJob(
   }
 
   if (error) {
+    Sentry.captureException(error, {
+      tags: {
+        feature: "save_job",
+        operation: isSaved ? "unsave_job" : "save_job",
+      },
+      extra: {
+        job_id: jobId,
+        user_id: user.id,
+      },
+    });
+
     return isSaved;
   }
 

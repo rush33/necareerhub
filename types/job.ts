@@ -127,3 +127,19 @@ export type JobFormValues = z.infer<typeof JobPostingSchema>;
 export type JobPayload = JobFormValues & {
   slug: string;
 };
+
+export type Location = {
+  city: string;
+  state: string;
+  postalCode: string;
+};
+
+export type StateKey =
+  | "assam"
+  | "arunachal-pradesh"
+  | "meghalaya"
+  | "manipur"
+  | "mizoram"
+  | "nagaland"
+  | "tripura"
+  | "sikkim";
