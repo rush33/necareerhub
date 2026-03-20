@@ -1,5 +1,6 @@
-import { STATES } from "@/lib/constants/states";
+import { stateCityMap, STATES } from "@/lib/constants/states";
 import { LabelValueOptions } from "@/types/inputfields";
+import { StateKey } from "@/types/job";
 
 export function formatDate(dateString: string): string {
   const formatted = new Date(dateString).toLocaleDateString("en-GB", {
@@ -97,3 +98,11 @@ export function getStateName(slug: string) {
 export function getStateIdFromSlug(slug: string) {
   return STATES.find((s) => s.slug === slug)?.id;
 }
+
+export const getLocations = (state: StateKey | "all") => {
+  if (state === "all") {
+    return Object.values(stateCityMap).flat();
+  }
+
+  return stateCityMap[state] || [];
+};
