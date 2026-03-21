@@ -3,6 +3,12 @@
 // https://docs.sentry.io/platforms/javascript/guides/nextjs/
 
 import * as Sentry from "@sentry/nextjs";
+import posthog from "posthog-js";
+
+posthog.init(process.env.NEXT_PUBLIC_POSTHOG_KEY!, {
+  api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST,
+  defaults: "2026-01-30",
+});
 
 Sentry.init({
   dsn: "https://03227eb58a50d1303cf7bb9511bf8785@o4511032526766080.ingest.de.sentry.io/4511032527224912",
@@ -15,6 +21,8 @@ Sentry.init({
   // Enable sending user PII (Personally Identifiable Information)
   // https://docs.sentry.io/platforms/javascript/guides/nextjs/configuration/options/#sendDefaultPii
   sendDefaultPii: true,
+  environment: process.env.NODE_ENV,
+  enabled: process.env.NODE_ENV === "production",
 });
 
 export const onRouterTransitionStart = Sentry.captureRouterTransitionStart;
