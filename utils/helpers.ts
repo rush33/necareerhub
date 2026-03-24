@@ -1,6 +1,6 @@
 import { stateCityMap, STATES } from "@/lib/constants/states";
 import { LabelValueOptions } from "@/types/inputfields";
-import { StateKey } from "@/types/job";
+import { JobSearchParams, StateKey } from "@/types/job";
 
 export function formatDate(dateString: string): string {
   const formatted = new Date(dateString).toLocaleDateString("en-GB", {
@@ -106,3 +106,12 @@ export const getLocations = (state: StateKey | "all") => {
 
   return stateCityMap[state] || [];
 };
+
+export function hasActiveFilters(params: JobSearchParams): boolean {
+  return Boolean(
+    params.q ||
+      params.category ||
+      params.qualification ||
+      (params.state && params.state !== "all"),
+  );
+}

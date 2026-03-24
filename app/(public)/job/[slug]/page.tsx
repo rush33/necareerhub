@@ -105,8 +105,6 @@ export default async function JobDetailPage({ params }: JobPageProps) {
     },
   };
 
-  console.log(jsonLd.jobLocation);
-
   return (
     <>
       <script

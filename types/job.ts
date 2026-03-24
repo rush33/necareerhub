@@ -35,6 +35,7 @@ export interface JobListingProps {
   jobs: JobCardProps[];
   hasMore: boolean;
   searchParams: JobSearchParams;
+  expiringJobs: JobCardProps[];
 }
 
 export type LabelledLink = {

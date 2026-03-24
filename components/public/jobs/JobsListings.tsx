@@ -4,11 +4,14 @@ import { useState, useTransition } from "react";
 
 import { Cursor, JobListingProps } from "@/types/job";
 import { loadMoreJobs } from "@/app/(public)/actions";
+import { hasActiveFilters } from "@/utils/helpers";
 
-import JobCard from "./JobCard";
+import { ExpiringJobsSection } from "./ExpiringJobsSection";
+import { MainJobsSection } from "./MainJobsSection";
 
 const JobsListings = ({
   jobs: initialJobs,
+  expiringJobs,
   hasMore: initialHasMore,
   searchParams,
   initialCursor,
@@ -17,6 +20,9 @@ const JobsListings = ({
   const [hasMore, setHasMore] = useState(initialHasMore);
   const [isPending, startTransition] = useTransition();
   const [cursor, setCursor] = useState<Cursor | null>(initialCursor);
+
+  const isFiltered = hasActiveFilters(searchParams);
+  const showExpiring = !isFiltered && expiringJobs.length > 0;
 
   const handleLoadMore = () => {
     if (!cursor) return;
@@ -31,24 +37,13 @@ const JobsListings = ({
   };
 
   return (
-    <main className="lg:col-span-3 space-y-4">
-      {/* Job Grid/List */}
-      <div className="flex flex-col gap-4">
-        {jobs.length > 0 ? (
-          jobs.map((job) => (
-            <div key={job.id} className="w-full">
-              <JobCard key={job.id} {...job} />
-            </div>
-          ))
-        ) : (
-          <div className="text-center py-8">
-            <p className="text-default-500">No jobs found.</p>
-          </div>
-        )}
-      </div>
+    <main className="lg:col-span-3 space-y-6">
+      {showExpiring && <ExpiringJobsSection jobs={expiringJobs} />}
+
+      <MainJobsSection hasExpiring={showExpiring} jobs={jobs} />
 
       {hasMore && jobs.length > 0 && (
-        <div className="flex justify-center mt-8">
+        <div className="flex justify-center mt-4">
           <Button
             color="secondary"
             disabled={isPending}
