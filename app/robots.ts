@@ -5,7 +5,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/admin/", "/api/", "/_next/", "/onboarding/", "/login/"],
+      disallow: ["/admin/", "/api/", "/onboarding/", "/login/"],
     },
     sitemap: "https://necareerhub.in/sitemap.xml",
   };
