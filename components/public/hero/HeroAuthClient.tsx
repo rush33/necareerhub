@@ -57,23 +57,10 @@ export default function HeroAuthClient() {
         Choose your job categories, get alerts and email reminders before jobs
         expire.
       </div>
-      <div className="w-full max-w-3xl mx-auto">
-        <div
+      <div className="w-full max-w-3xl mx-auto mt-4">
+        <Button
+          as={Link}
           className="
-            mt-4
-            flex flex-col sm:flex-row
-            gap-4 gap-x-6
-            justify-center
-            md:bg-white/5
-            md:backdrop-blur-md
-            md:border md:border-white/10
-            md:rounded-3xl
-            md:px-6 md:py-4
-          "
-        >
-          <Button
-            as={Link}
-            className="
               w-full sm:w-auto
               rounded-2xl
               bg-gradient-to-r from-violet-500 to-purple-600
@@ -84,13 +71,12 @@ export default function HeroAuthClient() {
               hover:-translate-y-0.5
               px-7 py-3
             "
-            href="/login"
-            startContent={<HiMiniBellAlert className="w-4 h-4" />}
-            variant="solid"
-          >
-            Sign up to enable alerts
-          </Button>
-        </div>
+          href="/login"
+          startContent={<HiMiniBellAlert className="w-4 h-4" />}
+          variant="solid"
+        >
+          Sign up to enable alerts
+        </Button>
       </div>
       <p className="text-default-500 text-xs text-center mt-2">
         Free • No spam • Only verified notifications

@@ -54,7 +54,7 @@ const JobsFilters = ({ isStateVisible }: { isStateVisible: boolean }) => {
                 <Button
                   endContent={<XMarkIcon className="w-4 h-4" />}
                   size="sm"
-                  variant="light"
+                  variant="ghost"
                   onPress={handleResetFilters}
                 >
                   Clear
