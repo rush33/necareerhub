@@ -38,6 +38,8 @@ export const stateCityMap: Record<StateKey, Location[]> = {
     { city: "Guwahati", state: "Assam", postalCode: "781001" },
     { city: "Dibrugarh", state: "Assam", postalCode: "786001" },
     { city: "Silchar", state: "Assam", postalCode: "788001" },
+    { city: "Jorhat", state: "Assam", postalCode: "785004 " },
+    { city: "Sivasagar", state: "Assam", postalCode: "785640 " },
   ],
 
   "arunachal-pradesh": [
