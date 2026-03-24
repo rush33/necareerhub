@@ -91,3 +91,34 @@ export const explainerDescription = tv({
 export const jobPoints = tv({
   base: "my-3 text-lg font-semibold lg:mt-4",
 });
+
+export const jobCard = tv({
+  base: "flex flex-col border border-default-200 rounded-xl my-2 p-4 sm:p-5 pb-1 bg-content1/60 hover:bg-content2 transition-colors",
+  variants: {
+    layout: {
+      row: "md:flex-row md:items-center md:justify-between",
+      column: "flex-col",
+    },
+    isBlurred: {
+      true: "backdrop-blur-md",
+    },
+  },
+  defaultVariants: {
+    layout: "row",
+  },
+});
+
+export const jobAvatar = tv({
+  base: "shrink-0",
+  variants: {
+    size: {
+      sm: "w-12 h-12",
+      md: "w-14 h-14",
+      lg: "w-16 h-16",
+      xl: "w-14 h-14 sm:w-20 sm:h-20",
+    },
+  },
+  defaultVariants: {
+    size: "md",
+  },
+});

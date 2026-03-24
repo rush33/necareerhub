@@ -8,12 +8,9 @@ import { PAGE_SIZE } from "../constants/constants";
 export function queryJobs(
   supabase: SupabaseClient<Database>,
   params: JobSearchParams,
-  page: number = 1,
   limit: number = PAGE_SIZE,
+  cursor?: { created_at: string; id: string },
 ) {
-  const from = (page - 1) * limit;
-  const to = from + limit - 1;
-
   let query = supabase
     .from("jobs")
     .select(
@@ -34,7 +31,14 @@ export function queryJobs(
     )
     .eq("is_active", true)
     .order("created_at", { ascending: false })
-    .range(from, to);
+    .order("id", { ascending: false })
+    .limit(limit);
+
+  if (cursor) {
+    query = query.or(
+      `created_at.lt.${cursor.created_at},and(created_at.eq.${cursor.created_at},id.lt.${cursor.id})`,
+    );
+  }
 
   if (params.q) {
     const s = params.q.toLowerCase();

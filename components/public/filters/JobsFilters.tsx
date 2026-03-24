@@ -43,7 +43,7 @@ const JobsFilters = ({ isStateVisible }: { isStateVisible: boolean }) => {
   return (
     <>
       <div className="sticky top-24 space-y-6">
-        <Card className="shadow-sm border border-default-200 bg-background">
+        <Card className="shadow-none border border-default-200 bg-background">
           <CardBody className="p-5 space-y-6">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2 font-semibold">

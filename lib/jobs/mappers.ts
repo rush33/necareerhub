@@ -23,6 +23,7 @@ export function mapToJobCard(job: DbJobCardRow): JobCardProps {
     category: job.category,
     lastDate: job.last_date,
     isActive: job.is_active,
+    createdAt: job.created_at,
     departmentName: dept?.name ?? "",
     departmentLogo: dept?.image_url ?? "",
   };

@@ -1,8 +1,11 @@
 "use server";
 
 import { fetchJobs } from "@/lib/jobs/jobs";
-import { JobSearchParams } from "@/types/job";
+import { Cursor, JobSearchParams } from "@/types/job";
 
-export async function loadMoreJobs(searchParams: JobSearchParams) {
-  return await fetchJobs(searchParams);
+export async function loadMoreJobs(
+  searchParams: JobSearchParams,
+  cursor: Cursor,
+) {
+  return fetchJobs(searchParams, cursor);
 }

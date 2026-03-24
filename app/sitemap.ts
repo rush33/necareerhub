@@ -3,6 +3,7 @@ import { MetadataRoute } from "next";
 import { STATES_SLUGS } from "@/lib/constants/states";
 import { createServiceClient } from "@/lib/supabase/service";
 
+export const dynamic = "force-dynamic";
 const BASE = process.env.NEXT_PUBLIC_SITE_URL!;
 
 type LatestStateRow = {

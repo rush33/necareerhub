@@ -13,7 +13,7 @@ const MarketingSection = () => {
       <h1 className="text-3xl font-bold leading-[1.15] tracking-tight md:text-5xl md:leading-[1.1]">
         Never miss your{" "}
         <span className="relative inline-block">
-          <span className="bg-gradient-to-r from-violet-400 via-fuchsia-400 to-blue-400 bg-clip-text text-transparent">
+          <span className="text-fuchsia-400 bg-clip-text">
             next opportunity
           </span>
         </span>

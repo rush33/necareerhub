@@ -1,5 +1,10 @@
 import { createServerSupabaseClient } from "@/lib/supabase/server";
-import { FetchJobWithIdParams, JobDetails, JobSearchParams } from "@/types/job";
+import {
+  Cursor,
+  FetchJobWithIdParams,
+  JobDetails,
+  JobSearchParams,
+} from "@/types/job";
 import { DbSavedJobRow } from "@/types/db";
 
 import { PAGE_SIZE } from "../constants/constants";
@@ -7,25 +12,30 @@ import { PAGE_SIZE } from "../constants/constants";
 import { queryJobs } from "./queryJobs";
 import { mapJobDetails, mapToJobCard } from "./mappers";
 
-export async function fetchJobs(params: JobSearchParams) {
+export async function fetchJobs(params: JobSearchParams, cursor?: Cursor) {
   const supabase = await createServerSupabaseClient();
-  const page = params.page ? parseInt(params.page) : 1;
   const { data, error, count } = await queryJobs(
     supabase,
     params,
-    page,
     PAGE_SIZE,
+    cursor,
   );
 
   if (error) {
     return { jobs: [], hasMore: false, total: 0 };
   }
+  const jobs = data.map(mapToJobCard);
+  const lastJob = data[data.length - 1];
+  const nextCursor =
+    jobs.length === PAGE_SIZE && lastJob
+      ? { created_at: lastJob.created_at, id: lastJob.id }
+      : null;
 
   return {
-    jobs: data.map(mapToJobCard),
-    hasMore: count ? page * PAGE_SIZE < count : false,
+    jobs,
+    hasMore: nextCursor !== null,
     total: count || 0,
-    currentPage: page,
+    nextCursor,
   };
 }
 

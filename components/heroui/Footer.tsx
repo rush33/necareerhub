@@ -13,12 +13,12 @@ const Footer = () => {
   const socialLinks = [
     {
       label: "Instagram",
-      href: "https://www.instagram.com/necareerhub?igsh=MXduOWkyYWd1MzM2cw%3D%3D&utm_source=qr",
+      href: "https://www.instagram.com/necareerhub",
       icon: FaInstagram,
     },
     {
       label: "Facebook",
-      href: "https://www.facebook.com/share/1QwqAFYCBu/?mibextid=wwXIfr",
+      href: "https://www.facebook.com/people/NE-Career-Hub/61587582804487/#",
       icon: FaFacebookF,
     },
     {
