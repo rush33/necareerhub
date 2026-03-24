@@ -1,9 +1,8 @@
 "use client";
 import { Button } from "@heroui/button";
 import { useState, useTransition } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
 
-import { JobListingProps } from "@/types/job";
+import { Cursor, JobListingProps } from "@/types/job";
 import { loadMoreJobs } from "@/app/(public)/actions";
 
 import JobCard from "./JobCard";
@@ -12,31 +11,22 @@ const JobsListings = ({
   jobs: initialJobs,
   hasMore: initialHasMore,
   searchParams,
-}: JobListingProps) => {
-  const router = useRouter();
-  const urlSearchParams = useSearchParams();
-  const currentPage = parseInt(urlSearchParams.get("page") || "1");
-
+  initialCursor,
+}: JobListingProps & { initialCursor: Cursor | null }) => {
   const [jobs, setJobs] = useState(initialJobs);
   const [hasMore, setHasMore] = useState(initialHasMore);
   const [isPending, startTransition] = useTransition();
+  const [cursor, setCursor] = useState<Cursor | null>(initialCursor);
 
   const handleLoadMore = () => {
+    if (!cursor) return;
+
     startTransition(async () => {
-      const nextPage = currentPage + 1;
-
-      const params = new URLSearchParams(urlSearchParams.toString());
-
-      params.set("page", nextPage.toString());
-      router.push(`?${params.toString()}`, { scroll: false });
-
-      const result = await loadMoreJobs({
-        ...searchParams,
-        page: nextPage.toString(),
-      });
+      const result = await loadMoreJobs(searchParams, cursor);
 
       setJobs((prev) => [...prev, ...result.jobs]);
       setHasMore(result.hasMore);
+      setCursor(result.nextCursor ?? null);
     });
   };
 

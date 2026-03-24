@@ -15,6 +15,7 @@ export interface JobCardProps {
   slug: string;
   category: string;
   lastDate: string;
+  createdAt: string;
   departmentName: string;
   departmentLogo: string;
 }
@@ -143,3 +144,13 @@ export type StateKey =
   | "nagaland"
   | "tripura"
   | "sikkim";
+
+export type AuthState = boolean | null;
+
+export type SessionUser = {
+  id: string;
+  name: string;
+  avatar: string;
+} | null;
+
+export type Cursor = { created_at: string; id: string };
