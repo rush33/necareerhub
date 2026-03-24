@@ -2,41 +2,66 @@ import { createServerSupabaseClient } from "@/lib/supabase/server";
 import {
   Cursor,
   FetchJobWithIdParams,
+  JobCardProps,
   JobDetails,
   JobSearchParams,
 } from "@/types/job";
 import { DbSavedJobRow } from "@/types/db";
+import { hasActiveFilters } from "@/utils/helpers";
 
 import { PAGE_SIZE } from "../constants/constants";
 
-import { queryJobs } from "./queryJobs";
+import { queryExpiringJobs, queryJobs } from "./queryJobs";
 import { mapJobDetails, mapToJobCard } from "./mappers";
 
-export async function fetchJobs(params: JobSearchParams, cursor?: Cursor) {
+export async function fetchJobs(
+  params: JobSearchParams,
+  cursor?: Cursor,
+): Promise<{
+  jobs: JobCardProps[];
+  expiringJobs: JobCardProps[];
+  hasMore: boolean;
+  nextCursor: Cursor | null;
+}> {
   const supabase = await createServerSupabaseClient();
-  const { data, error, count } = await queryJobs(
-    supabase,
-    params,
-    PAGE_SIZE,
-    cursor,
-  );
+  const isFiltered = hasActiveFilters(params);
 
-  if (error) {
-    return { jobs: [], hasMore: false, total: 0 };
+  // Query 1 — only on unfiltered first load
+  let expiringJobs: JobCardProps[] = [];
+  let excludeIds: string[] = [];
+
+  if (!isFiltered && !cursor) {
+    const result = await queryExpiringJobs(supabase);
+
+    expiringJobs = result.jobs;
+    excludeIds = result.ids;
+  } else if (!isFiltered && cursor) {
+    const result = await queryExpiringJobs(supabase);
+
+    excludeIds = result.ids;
   }
-  const jobs = data.map(mapToJobCard);
-  const lastJob = data[data.length - 1];
-  const nextCursor =
-    jobs.length === PAGE_SIZE && lastJob
-      ? { created_at: lastJob.created_at, id: lastJob.id }
+
+  // Query 2 — always runs
+  const { data, error } = await queryJobs(supabase, params, excludeIds, cursor);
+
+  if (error || !data) {
+    return { jobs: [], expiringJobs, hasMore: false, nextCursor: null };
+  }
+
+  const hasMore = data.length > PAGE_SIZE;
+  const trimmedData = data.slice(0, PAGE_SIZE);
+  const jobs = trimmedData.map(mapToJobCard);
+
+  const lastJob = trimmedData[trimmedData.length - 1];
+  const nextCursor: Cursor | null =
+    hasMore && lastJob
+      ? {
+          created_at: isFiltered ? lastJob.last_date : lastJob.created_at,
+          id: lastJob.id,
+        }
       : null;
 
-  return {
-    jobs,
-    hasMore: nextCursor !== null,
-    total: count || 0,
-    nextCursor,
-  };
+  return { jobs, expiringJobs, hasMore: nextCursor !== null, nextCursor };
 }
 
 export async function fetchJobBySlug({
