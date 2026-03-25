@@ -49,7 +49,10 @@ export default function LoginCard() {
               text: "Failed to send magic link. Please try again.",
               status: "error",
             }
-          : { text: "Check your email for the magic link!", status: "success" },
+          : {
+              text: "Check your email (or spam folder) for the magic link!",
+              status: "success",
+            },
       );
       setLoading(false);
     },
@@ -98,14 +101,14 @@ export default function LoginCard() {
         >
           Continue with Google
         </Button>
-{/* 
+
         <div className="flex w-full items-center gap-4 py-2">
           <div className="h-px flex-1 bg-black/20 dark:bg-white/10" />
           <span className="text-xs ">OR</span>
           <div className="h-px flex-1 bg-black/20 dark:bg-white/10" />
-        </div> */}
+        </div>
 
-        {/* <form noValidate className="space-y-4" onSubmit={handleMagicLink}>
+        <form noValidate className="space-y-4" onSubmit={handleMagicLink}>
           <Input
             classNames={{
               inputWrapper:
@@ -131,7 +134,7 @@ export default function LoginCard() {
           >
             Send Login Link
           </Button>
-        </form> */}
+        </form>
 
         {message && (
           <p
