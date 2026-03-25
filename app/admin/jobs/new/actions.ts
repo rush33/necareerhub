@@ -50,7 +50,10 @@ export async function createJobPosting(
     };
   }
 
-  const job = parsed.data;
+  const job = {
+    ...parsed.data,
+    last_date: new Date(parsed.data.last_date).toISOString(),
+  };
 
   const { data, error } = await supabaseAdmin
     .from("jobs")
@@ -109,6 +112,6 @@ export async function createJobPosting(
   return {
     success: true,
     message: "Job published successfully",
-    telegramPreview: message,
+    // telegramPreview: message,
   };
 }

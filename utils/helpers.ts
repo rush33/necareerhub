@@ -3,13 +3,36 @@ import { LabelValueOptions } from "@/types/inputfields";
 import { JobSearchParams, StateKey } from "@/types/job";
 
 export function formatDate(dateString: string): string {
-  const formatted = new Date(dateString).toLocaleDateString("en-GB", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-  });
+  return new Date(dateString)
+    .toLocaleString("en-GB", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+      timeZone: "IST",
+    })
+    .replace(/(\d{2} \w{3}) (\d{4}),/, "$1, $2,");
+}
 
-  return formatted.replace(/(\d{2} \w{3}) (\d{4})/, "$1, $2");
+export function formatDateWithTime(dateString: string): string {
+  return new Date(dateString)
+    .toLocaleString("en-GB", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true,
+      timeZone: "IST",
+    })
+    .replace(/(\d{2} \w{3}) (\d{4}),/, "$1 $2,");
+}
+
+export function getDefaultDateTime() {
+  const now = new Date();
+
+  now.setHours(23, 59, 0, 0);
+
+  return now.toISOString().slice(0, 16);
 }
 
 export function timeAgo(dateString: string): string {
