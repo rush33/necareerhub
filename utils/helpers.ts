@@ -3,13 +3,36 @@ import { LabelValueOptions } from "@/types/inputfields";
 import { JobSearchParams, StateKey } from "@/types/job";
 
 export function formatDate(dateString: string): string {
-  const formatted = new Date(dateString).toLocaleDateString("en-GB", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-  });
+  return new Date(dateString)
+    .toLocaleString("en-GB", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+      timeZone: "IST",
+    })
+    .replace(/(\d{2} \w{3}) (\d{4}),/, "$1, $2,");
+}
 
-  return formatted.replace(/(\d{2} \w{3}) (\d{4})/, "$1, $2");
+export function formatDateWithTime(dateString: string): string {
+  return new Date(dateString)
+    .toLocaleString("en-GB", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true,
+      timeZone: "IST",
+    })
+    .replace(/(\d{2} \w{3}) (\d{4}),/, "$1 $2,");
+}
+
+export function getDefaultDateTime() {
+  const now = new Date();
+
+  now.setHours(23, 59, 0, 0);
+
+  return now.toISOString().slice(0, 16);
 }
 
 export function timeAgo(dateString: string): string {
@@ -115,3 +138,33 @@ export function hasActiveFilters(params: JobSearchParams): boolean {
       (params.state && params.state !== "all"),
   );
 }
+
+export const getOptimizedImage = (url?: string, width = 80) => {
+  if (!url) return undefined;
+
+  return `${url}?width=${width}&resize=contain&quality=40&format=webp`;
+};
+
+export const getDaysLeft = (date: string | Date) => {
+  const target = new Date(date);
+  const now = new Date();
+
+  target.setHours(0, 0, 0, 0);
+  now.setHours(0, 0, 0, 0);
+
+  const diffTime = target.getTime() - now.getTime();
+  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+  return diffDays;
+};
+
+export const getDaysLeftLabel = (date: string | Date) => {
+  const days = getDaysLeft(date);
+
+  if (days < 0) return "Expired";
+  if (days === 0) return "Job expires today ⌛";
+  if (days === 1) return "1 day left ⌛";
+  if (days === 2) return "2 days left ⌛";
+
+  return `${days} days left ⏱️`;
+};

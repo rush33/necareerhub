@@ -87,7 +87,7 @@ export default function JobDetailsSection({
             isRequired
             label="Last Date"
             name="last_date"
-            type="date"
+            type="datetime-local"
             variant="faded"
           />
           {fieldErrors?.last_date && (
