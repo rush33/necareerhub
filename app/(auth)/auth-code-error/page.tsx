@@ -23,7 +23,7 @@ export default function AuthCodeErrorPage() {
             Sign-in link expired or invalid
           </h1>
           <p className="text-sm text-white/60">
-            This can happen if the link was already used or has expired.
+            This can happen if the link opened in background or has expired.
           </p>
         </CardHeader>
 
