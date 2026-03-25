@@ -8,7 +8,7 @@ export function formatDate(dateString: string): string {
       day: "2-digit",
       month: "short",
       year: "numeric",
-      timeZone: "IST",
+      timeZone: "Asia/Kolkata",
     })
     .replace(/(\d{2} \w{3}) (\d{4}),/, "$1, $2,");
 }
