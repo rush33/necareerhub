@@ -138,3 +138,9 @@ export function hasActiveFilters(params: JobSearchParams): boolean {
       (params.state && params.state !== "all"),
   );
 }
+
+export const getOptimizedImage = (url?: string, width = 80) => {
+  if (!url) return undefined;
+
+  return `${url}?width=${width}&resize=contain&quality=40&format=webp`;
+};

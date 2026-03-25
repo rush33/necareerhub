@@ -2,6 +2,8 @@ import { Avatar, AvatarProps } from "@heroui/avatar";
 import Image from "next/image";
 import { cn } from "@heroui/theme";
 
+import { getOptimizedImage } from "@/utils/helpers";
+
 import { jobAvatar } from "./primitives";
 
 interface LogoAvatarProps extends Omit<AvatarProps, "size"> {
@@ -24,7 +26,6 @@ export const LogoAvatar = ({
 }: LogoAvatarProps) => {
   return (
     <Avatar
-      ImgComponent={Image}
       alt={alt}
       className={cn(jobAvatar({ size }), className)}
       classNames={{
@@ -34,10 +35,10 @@ export const LogoAvatar = ({
       imgProps={{
         width,
         height,
-        sizes: `${width}px`,
+        loading: "lazy",
       }}
       radius="full"
-      src={src}
+      src={getOptimizedImage(src, width)}
       {...props}
     />
   );
