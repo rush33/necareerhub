@@ -4,7 +4,11 @@ import { Card } from "@heroui/card";
 import { Button } from "@heroui/button";
 
 import { JobCardProps } from "@/types/job";
-import { formatDate, getLabelFromValue } from "@/utils/helpers";
+import {
+  formatDate,
+  getDaysLeftLabel,
+  getLabelFromValue,
+} from "@/utils/helpers";
 import { POST_TYPE } from "@/lib/constants/postType";
 import { LogoAvatar } from "@/components/heroui/LogoAvatar";
 import { JobChip } from "@/components/heroui/JobChip";
@@ -47,7 +51,7 @@ const JobCard = ({
           </div>
 
           <span className="hidden md:block mt-2 text-sm text-danger-600 font-medium">
-            Last date: {formattedDate}
+            Last date: {formattedDate} • {getDaysLeftLabel(lastDate)}
           </span>
         </div>
       </div>

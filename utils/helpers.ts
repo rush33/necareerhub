@@ -144,3 +144,27 @@ export const getOptimizedImage = (url?: string, width = 80) => {
 
   return `${url}?width=${width}&resize=contain&quality=40&format=webp`;
 };
+
+export const getDaysLeft = (date: string | Date) => {
+  const target = new Date(date);
+  const now = new Date();
+
+  target.setHours(0, 0, 0, 0);
+  now.setHours(0, 0, 0, 0);
+
+  const diffTime = target.getTime() - now.getTime();
+  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+  return diffDays;
+};
+
+export const getDaysLeftLabel = (date: string | Date) => {
+  const days = getDaysLeft(date);
+
+  if (days < 0) return "Expired";
+  if (days === 0) return "Job expires today ⌛";
+  if (days === 1) return "1 day left ⌛";
+  if (days === 2) return "2 days left ⌛";
+
+  return `${days} days left ⏱️`;
+};
