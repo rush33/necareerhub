@@ -52,6 +52,7 @@ const JobsFilters = ({ isStateVisible }: { isStateVisible: boolean }) => {
               </div>
               {hasActiveFilters && (
                 <Button
+                  color="primary"
                   endContent={<XMarkIcon className="w-4 h-4" />}
                   size="sm"
                   variant="ghost"

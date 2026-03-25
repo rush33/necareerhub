@@ -9,6 +9,7 @@ import {
   EXPIRING_LIMIT,
   PAGE_SIZE,
 } from "../constants/constants";
+import { QUALIFICATIONS } from "../constants/qualifications";
 
 import { mapToJobCard } from "./mappers";
 
@@ -45,8 +46,24 @@ function applyFilters(query: any, params: JobSearchParams) {
 
     query = query.in("sub_category", categories);
   }
-  if (params.qualification) {
-    query = query.eq("min_qualification", params.qualification.toLowerCase());
+  if (params.qualification && params.qualification !== "all") {
+    const selectedValue = params.qualification.toLowerCase();
+
+    const exactMatchDegrees = ["iti", "medical", "engineering"];
+
+    if (exactMatchDegrees.includes(selectedValue)) {
+      query = query.eq("min_qualification", selectedValue);
+    } else {
+      const qualificationMatch = QUALIFICATIONS.find(
+        (q) => q.value === selectedValue,
+      );
+
+      if (qualificationMatch) {
+        query = query.lte("min_qualification_rank", qualificationMatch.rank);
+      } else {
+        query = query.eq("min_qualification", selectedValue);
+      }
+    }
   }
 
   return query;

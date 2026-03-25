@@ -42,3 +42,9 @@ export type JobSectionType = {
   title: string;
   hint?: string;
 };
+
+export interface QualificationOption {
+  label: string;
+  value: string;
+  rank: number;
+}
