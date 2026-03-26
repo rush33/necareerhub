@@ -94,8 +94,8 @@ export default async function JobDetailPage({ params }: JobPageProps) {
       currency: "INR",
       value: {
         "@type": "QuantitativeValue",
-        minValue: 18000,
-        maxValue: 200000,
+        minValue: job.salaryMin || 18000,
+        maxValue: job.salaryMax || job.salaryMin || 200000,
         unitText: "MONTH",
       },
     },

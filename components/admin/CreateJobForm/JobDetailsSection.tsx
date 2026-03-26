@@ -124,6 +124,31 @@ export default function JobDetailsSection({
             </p>
           )}
         </div>
+
+        <div className="flex gap-4">
+          <Input
+            label="Min Salary (₹)"
+            name="salary_min"
+            type="number"
+            variant="faded"
+          />
+          {fieldErrors?.salary_min && (
+            <p className="text-danger text-xs mt-1">
+              {fieldErrors.salary_min[0]}
+            </p>
+          )}
+          <Input
+            label="Max Salary (₹)"
+            name="salary_max"
+            type="number"
+            variant="faded"
+          />
+          {fieldErrors?.salary_max && (
+            <p className="text-danger text-xs mt-1">
+              {fieldErrors.salary_max[0]}
+            </p>
+          )}
+        </div>
       </div>
     </div>
   );

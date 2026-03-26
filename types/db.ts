@@ -60,6 +60,8 @@ export type DbJobDetails = {
   keywords?: string[];
   application_fee: number;
   min_qualification: string;
+  salary_max?: number | null;
+  salary_min?: number | null;
   state: string;
   sub_category: string;
   departments?: {

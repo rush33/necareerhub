@@ -2,14 +2,13 @@ import { SupabaseClient } from "@supabase/supabase-js";
 
 import { Database } from "@/database.types";
 import { Cursor, JobCardProps, JobSearchParams } from "@/types/job";
-import { hasActiveFilters } from "@/utils/helpers";
+import { getQualificationRank, hasActiveFilters } from "@/utils/helpers";
 
 import {
   EXPIRING_DAYS,
   EXPIRING_LIMIT,
   PAGE_SIZE,
 } from "../constants/constants";
-import { QUALIFICATIONS } from "../constants/qualifications";
 
 import { mapToJobCard } from "./mappers";
 
@@ -54,12 +53,10 @@ function applyFilters(query: any, params: JobSearchParams) {
     if (exactMatchDegrees.includes(selectedValue)) {
       query = query.eq("min_qualification", selectedValue);
     } else {
-      const qualificationMatch = QUALIFICATIONS.find(
-        (q) => q.value === selectedValue,
-      );
+      const rank = getQualificationRank(selectedValue);
 
-      if (qualificationMatch) {
-        query = query.lte("min_qualification_rank", qualificationMatch.rank);
+      if (rank !== 999) {
+        query = query.lte("min_qualification_rank", rank);
       } else {
         query = query.eq("min_qualification", selectedValue);
       }
