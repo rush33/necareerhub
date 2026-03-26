@@ -8,6 +8,7 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 import { fontSans } from "@/config/fonts";
 import { siteConfig } from "@/config/site";
 import ScrollToTop from "@/components/heroui/Scroll";
+import InstagramBanner from "@/components/public/banner/InstagramBanner";
 
 import { Providers } from "./providers";
 
@@ -93,6 +94,7 @@ export default function RootLayout({
           fontSans.variable,
         )}
       >
+        <InstagramBanner />
         <Providers themeProps={{ attribute: "class", defaultTheme: "dark" }}>
           <ScrollToTop />
           {children}
