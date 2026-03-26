@@ -88,6 +88,8 @@ export async function fetchJobBySlug({
       min_qualification,
       state,
       application_fee,
+      salary_min,
+      salary_max,
       departments (
         name,
         image_url

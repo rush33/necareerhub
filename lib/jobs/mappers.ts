@@ -56,12 +56,16 @@ export function mapJobDetails(data: DbJobDetails): JobDetails {
     subCategory: data.sub_category,
     applicationFee: data.application_fee,
     isSaved: data.saved_jobs.length > 0,
+    salaryMax: data.salary_max ?? undefined,
+    salaryMin: data.salary_min ?? undefined,
   };
 }
 
 export function mapJobToDb(job: JobPayload): Omit<DbJob, "id"> {
   return {
     ...job,
+    salary_min: job.salary_min ?? null,
+    salary_max: job.salary_max ?? null,
     apply_url: job.apply_url as AdvertisementsJson,
     advertisement_url: job.advertisement_url as AdvertisementsJson,
     created_at: new Date().toISOString(),

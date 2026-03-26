@@ -60,6 +60,8 @@ export interface JobHeaderProps {
   departmentName: string;
   departmentLogo: string;
   applicationFee: number;
+  salaryMax?: number;
+  salaryMin?: number;
 }
 
 export type HomePageProps = {
@@ -106,6 +108,8 @@ export interface JobDetails {
   subCategory: string;
   state: string;
   isSaved: boolean;
+  salaryMax?: number | null;
+  salaryMin?: number | null;
 }
 
 export type TelegramJob = {

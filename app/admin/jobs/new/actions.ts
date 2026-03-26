@@ -7,7 +7,7 @@ import { JobPostingSchema } from "@/lib/jobs/schemas";
 import { formatTelegramPost } from "@/lib/social/job-template";
 import { sendTelegramMessage } from "@/lib/social/telegram";
 import { supabaseAdmin } from "@/lib/supabase/admin";
-import { parseJsonSafe } from "@/utils/helpers";
+import { getQualificationRank, parseJsonSafe } from "@/utils/helpers";
 import { CreateJobState } from "@/types/addjob";
 import { pingGoogleIndexingAPI } from "@/lib/social/indexing";
 
@@ -17,6 +17,8 @@ export async function createJobPosting(
 ): Promise<CreateJobState> {
   const generateShortId = () => Math.random().toString(36).substring(2, 6);
   const title = formData.get("title") as string;
+  const selectedQualification =
+    (formData.get("min_qualification") as string) || "";
   let slug = slugify(title, { lower: true, strict: true, trim: true });
 
   slug = `${slug}-${generateShortId()}`;
@@ -28,7 +30,8 @@ export async function createJobPosting(
     category: g("category"),
     sub_category: g("sub_category"),
     state: g("state"),
-    min_qualification: g("min_qualification"),
+    min_qualification: selectedQualification,
+    min_qualification_rank: getQualificationRank(selectedQualification),
     overview: g("overview"),
     description: g("description"),
     application_fee: Number(g("application_fee")),
@@ -37,6 +40,8 @@ export async function createJobPosting(
     last_date: g("last_date"),
     keywords: (g("keywords") as string)?.split(",") ?? [],
     advertisement_url: parseJsonSafe(g("noticeLinks")),
+    salary_min: g("salary_min") ? Number(g("salary_min")) : undefined,
+    salary_max: g("salary_max") ? Number(g("salary_max")) : undefined,
   };
 
   const parsed = JobPostingSchema.safeParse(rawData);

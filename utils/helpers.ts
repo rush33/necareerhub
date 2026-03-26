@@ -1,3 +1,4 @@
+import { QUALIFICATIONS } from "@/lib/constants/qualifications";
 import { stateCityMap, STATES } from "@/lib/constants/states";
 import { LabelValueOptions } from "@/types/inputfields";
 import { JobSearchParams, StateKey } from "@/types/job";
@@ -167,4 +168,22 @@ export const getDaysLeftLabel = (date: string | Date) => {
   if (days === 2) return "2 days left ⌛";
 
   return `${days} days left ⏱️`;
+};
+
+export const getQualificationRank = (selectedValue: string) => {
+  const qualificationMatch = QUALIFICATIONS.find(
+    (q) => q.value === selectedValue,
+  );
+
+  return qualificationMatch ? qualificationMatch.rank : 999;
+};
+
+export const formatINR = (amount?: number | null): string => {
+  if (amount == null) return "";
+
+  return new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: 0,
+  }).format(amount);
 };
