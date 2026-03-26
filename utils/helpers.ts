@@ -22,7 +22,7 @@ export function formatDateWithTime(dateString: string): string {
       hour: "2-digit",
       minute: "2-digit",
       hour12: true,
-      timeZone: "IST",
+      timeZone: "Asia/Kolkata",
     })
     .replace(/(\d{2} \w{3}) (\d{4}),/, "$1 $2,");
 }
