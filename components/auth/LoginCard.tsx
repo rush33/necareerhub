@@ -266,7 +266,7 @@ export default function LoginCard() {
 
             {loading && (
               <div className="flex justify-center">
-                <span className="text-xs md:text-sm text-default-500">
+                <span className="text-xs md:text-sm text-green-500">
                   Verifying, please wait...
                 </span>
               </div>
