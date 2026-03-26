@@ -88,7 +88,8 @@ export default function LoginCard() {
             Welcome to NE Career Hub
           </h2>
           <p className="text-sm mt-1 text-default-600">
-            Create account with Google or email link
+            Create account with Google
+            {/* or email link */}
           </p>
         </div>
 
@@ -102,13 +103,13 @@ export default function LoginCard() {
           Continue with Google
         </Button>
 
-        <div className="flex w-full items-center gap-4 py-2">
+        {/* <div className="flex w-full items-center gap-4 py-2">
           <div className="h-px flex-1 bg-black/20 dark:bg-white/10" />
           <span className="text-xs ">OR</span>
           <div className="h-px flex-1 bg-black/20 dark:bg-white/10" />
-        </div>
+        </div> */}
 
-        <form noValidate className="space-y-4" onSubmit={handleMagicLink}>
+        {/* <form noValidate className="space-y-4" onSubmit={handleMagicLink}>
           <Input
             classNames={{
               inputWrapper:
@@ -134,7 +135,7 @@ export default function LoginCard() {
           >
             Send Login Link
           </Button>
-        </form>
+        </form> */}
 
         {message && (
           <p
