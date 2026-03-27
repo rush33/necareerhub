@@ -10,6 +10,7 @@ import { Button } from "@heroui/button";
 import NextLink from "next/link";
 import { useRef } from "react";
 import Image from "next/image";
+import { ChevronDownIcon } from "@heroicons/react/24/outline";
 
 import { ThemeSwitch } from "@/components/heroui/theme-switch";
 
@@ -43,22 +44,26 @@ export function NavbarProfileDropdown({
   return (
     <Dropdown placement="bottom-end">
       <DropdownTrigger>
-        <Button isIconOnly radius="full" size="sm" variant="light">
-          <span className="inline-flex items-center">
-            {isAvatarUrl ? (
-              <Image
-                alt={userName}
-                className="rounded-full object-cover"
-                height={26}
-                src={avatar}
-                width={26}
-              />
-            ) : (
-              <div className="w-8 h-8 rounded-full bg-neutral-700 text-white flex items-center justify-center font-medium">
-                {initials}
-              </div>
-            )}
-          </span>
+        <Button
+          className="flex items-center gap-1 px-1.5"
+          endContent={<ChevronDownIcon className="h-4 w-4 shrink-0" />}
+          radius="full"
+          size="sm"
+          variant="light"
+        >
+          {isAvatarUrl ? (
+            <Image
+              alt={userName}
+              className="rounded-full object-cover shrink-0"
+              height={26}
+              src={avatar}
+              width={26}
+            />
+          ) : (
+            <div className="w-7 h-7 rounded-full bg-neutral-700 text-white flex items-center justify-center font-medium shrink-0">
+              {initials}
+            </div>
+          )}
         </Button>
       </DropdownTrigger>
 

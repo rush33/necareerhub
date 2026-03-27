@@ -26,51 +26,68 @@ export default function JobHeader({
       className="border border-default-100 rounded-xl p-4 bg-content1"
       shadow="none"
     >
-      <div className="flex justify-between gap-4">
-        <h1 className="flex-1 text-lg md:text-2xl font-semibold">{title}</h1>
-        <div className="relative flex flex-col items-center">
-          <div className="relative flex flex-col items-center">
-            <LogoAvatar
-              alt={departmentName}
-              height={64}
-              size="lg"
-              src={departmentLogo}
-              width={64}
-            />
+      <div className="relative">
+        {/* Title */}
+        <h1 className="pr-20 text-lg md:text-2xl font-semibold">{title}</h1>
 
-            <div className="mt-2 md:absolute md:-bottom-8">
-              <JobChip
-                label={getLabelFromValue(POST_TYPE, category) ?? ""}
-                type="category"
-              />
-            </div>
-          </div>
+        {/* Logo (anchored right) */}
+        <div className="absolute top-0 right-0 flex flex-col items-center">
+          <LogoAvatar
+            alt={departmentName}
+            height={64}
+            size="lg"
+            src={departmentLogo}
+            width={64}
+          />
+
+          {/* Mobile category */}
+          <JobChip
+            className="mt-2 md:hidden text-[10px] px-2 py-0.5"
+            label={getLabelFromValue(POST_TYPE, category) ?? ""}
+            type="category"
+          />
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-2 mt-2">
-        <p className="text-default-700 text-xs md:text-sm">
-          Posted by: {departmentName}
-        </p>
+      <div className="mt-2 text-default-700 text-xs md:text-sm">
+        <span>
+          Posted by: <span className="font-medium">{departmentName}</span>{" "}
+        </span>
+
+        {/* Desktop category */}
+        <JobChip
+          className="hidden md:inline-flex align-middle translate-y-[1px] text-xs px-2 py-0.5 ml-1"
+          label={getLabelFromValue(POST_TYPE, category) ?? ""}
+          type="category"
+        />
       </div>
 
-      <div className="flex flex-wrap gap-3 mt-4 mb-2">
-        <JobChip
-          label={`Closes: ${formatDateWithTime(lastDate)}`}
-          type="date"
-        />
-
-        <JobChip
-          label={`Fee: ${applicationFee === 0 ? "Free for ST/SC" : `${formatINR(applicationFee)} +`}`}
-          type="fee"
-        />
-
-        {salaryMin != null && salaryMax != null && (
+      <div className="mt-4 mb-2 text-xs md:text-sm">
+        <span className="inline-flex items-center flex-wrap gap-2">
           <JobChip
-            label={`Pay Scale: ${formatINR(salaryMin)} - ${formatINR(salaryMax)}`}
-            type="payScale"
+            className="inline-flex align-middle"
+            label={`Closes: ${formatDateWithTime(lastDate)}`}
+            type="date"
           />
-        )}
+
+          <JobChip
+            className="inline-flex align-middle"
+            label={`Fee: ${
+              applicationFee === 0
+                ? "Free for ST/SC"
+                : `${formatINR(applicationFee)} +`
+            }`}
+            type="fee"
+          />
+
+          {salaryMin != null && salaryMax != null && (
+            <JobChip
+              className="inline-flex align-middle"
+              label={`Pay Scale: ${formatINR(salaryMin)} - ${formatINR(salaryMax)}`}
+              type="payScale"
+            />
+          )}
+        </span>
       </div>
 
       <p className="mt-2 text-[13px] md:text-sm !text-gray-700 dark:!text-white">

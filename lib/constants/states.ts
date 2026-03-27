@@ -5,10 +5,10 @@ import { Location } from "@/types/job";
 export const STATES = [
   { id: 1, name: "Assam", slug: "assam" },
   { id: 2, name: "Arunachal Pradesh", slug: "arunachal-pradesh" },
-  { id: 3, name: "Manipur", slug: "manipur" },
-  { id: 4, name: "Meghalaya", slug: "meghalaya" },
-  { id: 5, name: "Mizoram", slug: "mizoram" },
-  { id: 6, name: "Nagaland", slug: "nagaland" },
+  { id: 3, name: "Meghalaya", slug: "meghalaya" },
+  { id: 4, name: "Nagaland", slug: "nagaland" },
+  { id: 5, name: "Manipur", slug: "manipur" },
+  { id: 6, name: "Mizoram", slug: "mizoram" },
   { id: 7, name: "Tripura", slug: "tripura" },
   { id: 8, name: "Sikkim", slug: "sikkim" },
 ];
