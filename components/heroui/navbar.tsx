@@ -14,7 +14,7 @@ import Logo from "@/components/heroui/logo";
 import NavbarAuthClient from "./NavbarAuthClient";
 export const Navbar = async () => {
   return (
-    <HeroUINavbar maxWidth="xl" position="sticky">
+    <HeroUINavbar className="z-[9999]" maxWidth="xl" position="sticky">
       {/* LEFT - Brand & Desktop Nav */}
       <NavbarContent className="basis-1/5 sm:basis-full" justify="start">
         <NavbarBrand as="li" className="gap-3 max-w-fit">

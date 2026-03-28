@@ -2,6 +2,7 @@ import { Card } from "@heroui/card";
 
 import { JobHeaderProps } from "@/types/job";
 import {
+  formatDate,
   formatDateWithTime,
   formatINR,
   getLabelFromValue,
@@ -42,7 +43,7 @@ export default function JobHeader({
 
           {/* Mobile category */}
           <JobChip
-            className="mt-2 md:hidden text-[10px] px-2 py-0.5"
+            className=" md:hidden text-[10px] px-2 py-0.5"
             label={getLabelFromValue(POST_TYPE, category) ?? ""}
             type="category"
           />
@@ -66,7 +67,7 @@ export default function JobHeader({
         <span className="inline-flex items-center flex-wrap gap-2">
           <JobChip
             className="inline-flex align-middle"
-            label={`Closes: ${formatDateWithTime(lastDate)}`}
+            label={`Closes: ${formatDateWithTime(lastDate).includes("11:59") ? formatDate(lastDate) : formatDateWithTime(lastDate)}`}
             type="date"
           />
 
