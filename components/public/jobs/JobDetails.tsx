@@ -11,6 +11,7 @@ import { StickyDeadlineBanner } from "../banner/StickyDeadlineBanner";
 
 import JobDescription from "./JobDescription";
 import { JobDetailsActionButtons } from "./JobDetailsActionButton";
+import JoinChannels from "../banner/JoinChannels";
 
 const JobDetails = ({ job, isLoggedIn }: JobDetailsProps) => {
   return (
@@ -46,6 +47,10 @@ const JobDetails = ({ job, isLoggedIn }: JobDetailsProps) => {
             isLoggedIn={isLoggedIn}
             lastDate={job.lastDate}
           />
+
+          {!isLoggedIn && (
+            <JoinChannels label="Get notified about similar jobs → Join our WhatsApp Channel" />
+          )}
 
           <JobDescription content={job.description} />
         </div>

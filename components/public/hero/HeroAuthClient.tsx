@@ -9,6 +9,7 @@ import Link from "next/link";
 import { WHATSAPP_LINK } from "@/lib/constants/constants";
 import { createClient } from "@/lib/supabase/client";
 import { AuthState } from "@/types/job";
+import JoinChannels from "../banner/JoinChannels";
 
 // Three states:
 // - null  → session check in flight, render guest UI (no flicker for guests,
@@ -31,21 +32,7 @@ export default function HeroAuthClient() {
   if (isLoggedIn === true) {
     return (
       <div className="mt-4 flex justify-center">
-        <a
-          className="
-            inline-flex items-center gap-2
-            text-xs md:text-sm
-            text-green-400
-            underline decoration-dotted
-            underline-offset-4
-            transition-opacity duration-200
-            hover:opacity-80
-          "
-          href={WHATSAPP_LINK}
-        >
-          <FaWhatsapp className="w-4 h-4" />
-          Join WhatsApp Channel
-        </a>
+        <JoinChannels label=" Join WhatsApp Channel" />
       </div>
     );
   }
