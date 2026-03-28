@@ -25,7 +25,7 @@ export function formatDateWithTime(dateString: string): string {
       hour12: true,
       timeZone: "Asia/Kolkata",
     })
-    .replace(/(\d{2} \w{3}) (\d{4}),/, "$1 $2,");
+    .replace(/(\d{2} \w{3}) (\d{4}),/, "$1 $2 at");
 }
 
 export function getDefaultDateTime() {

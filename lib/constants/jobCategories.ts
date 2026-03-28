@@ -19,6 +19,7 @@ export const JOB_CATEGORIES: LabelValueOptions = [
   { label: "Postal & Communication", value: "postal" },
 
   { label: "Healthcare & Medical", value: "healthcare" },
+  { label: "Sports", value: "sports" },
 ];
 
 export const ALLOWED_CATEGORY_VALUES = JOB_CATEGORIES.map((c) => c.value);

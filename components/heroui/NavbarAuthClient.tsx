@@ -147,7 +147,7 @@ export default function NavbarAuthClient() {
             size="sm"
             variant="shadow"
           >
-            Sign in
+            Get Reminders 🔔
           </Button>
         </NavbarItem>
       </NavbarContent>
@@ -162,7 +162,7 @@ export default function NavbarAuthClient() {
           size="sm"
           variant="shadow"
         >
-          Sign in
+          Get Reminders 🔔
         </Button>
       </NavbarContent>
     </>

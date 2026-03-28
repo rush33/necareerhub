@@ -7,8 +7,11 @@ import { Card } from "@heroui/card";
 import JobHeader from "@/components/public/jobs/JobHeader";
 import { JobDetailsProps } from "@/types/job";
 
+import { StickyDeadlineBanner } from "../banner/StickyDeadlineBanner";
+
 import JobDescription from "./JobDescription";
 import { JobDetailsActionButtons } from "./JobDetailsActionButton";
+import JoinChannels from "../banner/JoinChannels";
 
 const JobDetails = ({ job, isLoggedIn }: JobDetailsProps) => {
   return (
@@ -39,6 +42,15 @@ const JobDetails = ({ job, isLoggedIn }: JobDetailsProps) => {
             salaryMin={job.salaryMin ?? undefined}
             title={job.title}
           />
+
+          <StickyDeadlineBanner
+            isLoggedIn={isLoggedIn}
+            lastDate={job.lastDate}
+          />
+
+          {!isLoggedIn && (
+            <JoinChannels label="Get notified about similar jobs → Join our WhatsApp Channel" />
+          )}
 
           <JobDescription content={job.description} />
         </div>
