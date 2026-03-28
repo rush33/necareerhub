@@ -80,15 +80,9 @@ export function queryJobs(
     .eq("is_active", true)
     .limit(PAGE_SIZE + 1);
 
-  if (isFiltered) {
-    query = query
-      .order("last_date", { ascending: true })
-      .order("id", { ascending: false });
-  } else {
-    query = query
-      .order("created_at", { ascending: false })
-      .order("id", { ascending: false });
-  }
+  query = query
+    .order("created_at", { ascending: false })
+    .order("id", { ascending: false });
 
   if (cursor) {
     if (isFiltered) {
