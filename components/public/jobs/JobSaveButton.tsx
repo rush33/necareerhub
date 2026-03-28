@@ -41,9 +41,23 @@ const JobSaveButton = ({
   const toggleSave = async () => {
     if (!isLoggedIn) {
       addToast({
-        title: "Sign in to save jobs & get reminders",
+        title: "⏳ Closing soon — don't miss it",
+        description: (
+          <div className="flex items-center justify-between gap-3 mt-0.5">
+            <p className="text-xs text-default-500 leading-snug">
+              Save it + get a free reminder before last date
+            </p>
+            <a
+              className="shrink-0 text-xs font-semibold text-warning-600 hover:text-warning-500 underline underline-offset-4 decoration-dotted transition-colors duration-150 whitespace-nowrap"
+              href="/login"
+            >
+              Save now →
+            </a>
+          </div>
+        ),
         variant: "flat",
         color: "warning",
+        timeout: 9000,
       });
 
       return;

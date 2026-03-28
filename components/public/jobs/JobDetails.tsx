@@ -7,6 +7,8 @@ import { Card } from "@heroui/card";
 import JobHeader from "@/components/public/jobs/JobHeader";
 import { JobDetailsProps } from "@/types/job";
 
+import { StickyDeadlineBanner } from "../banner/StickyDeadlineBanner";
+
 import JobDescription from "./JobDescription";
 import { JobDetailsActionButtons } from "./JobDetailsActionButton";
 
@@ -38,6 +40,11 @@ const JobDetails = ({ job, isLoggedIn }: JobDetailsProps) => {
             salaryMax={job.salaryMax ?? undefined}
             salaryMin={job.salaryMin ?? undefined}
             title={job.title}
+          />
+
+          <StickyDeadlineBanner
+            isLoggedIn={isLoggedIn}
+            lastDate={job.lastDate}
           />
 
           <JobDescription content={job.description} />
