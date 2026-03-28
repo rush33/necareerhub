@@ -2,6 +2,7 @@ export const revalidate = 300;
 
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { cache } from "react";
 
 import JobDetails from "@/components/public/jobs/JobDetails";
 import { fetchJobBySlug } from "@/lib/jobs/jobs";
@@ -11,11 +12,16 @@ import { generateExcerpt } from "@/lib/seo/seo";
 import { getLocations, mapQualificationToGoogleEnum } from "@/utils/helpers";
 import { Location } from "@/types/job";
 
+const getJob = cache(async (slug: string) => {
+  return fetchJobBySlug({ slug });
+});
+
 export async function generateMetadata({
   params,
 }: JobPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const job = await fetchJobBySlug({ slug });
+
+  const job = await getJob(slug);
 
   if (!job) return { title: "Job Not Found" };
 
@@ -43,14 +49,17 @@ export async function generateMetadata({
 
 export default async function JobDetailPage({ params }: JobPageProps) {
   const { slug } = await params;
-  const supabase = await createServerSupabaseClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
 
-  const job = await fetchJobBySlug({ slug });
+  const supabase = await createServerSupabaseClient();
+
+  const jobPromise = getJob(slug);
+  const userPromise = supabase.auth.getUser();
+
+  const [job, userResult] = await Promise.all([jobPromise, userPromise]);
 
   if (!job) notFound();
+
+  const user = userResult.data.user;
 
   // Schema for Google Jobs
   const postedDate = new Date(job.createdAt).toISOString();
