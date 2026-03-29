@@ -8,10 +8,10 @@ import JobHeader from "@/components/public/jobs/JobHeader";
 import { JobDetailsProps } from "@/types/job";
 
 import { StickyDeadlineBanner } from "../banner/StickyDeadlineBanner";
+import { ChannelsBanner } from "../banner/ChannelsBanner";
 
 import JobDescription from "./JobDescription";
 import { JobDetailsActionButtons } from "./JobDetailsActionButton";
-import JoinChannels from "../banner/JoinChannels";
 
 const JobDetails = ({ job, isLoggedIn }: JobDetailsProps) => {
   return (
@@ -48,11 +48,13 @@ const JobDetails = ({ job, isLoggedIn }: JobDetailsProps) => {
             lastDate={job.lastDate}
           />
 
-          {!isLoggedIn && (
-            <JoinChannels label="Get notified about similar jobs → Join our WhatsApp Channel" />
-          )}
-
           <JobDescription content={job.description} />
+
+          {!isLoggedIn && (
+            <div className="block md:hidden">
+              <ChannelsBanner />
+            </div>
+          )}
         </div>
 
         {/* ACTION SIDEBAR */}
@@ -64,6 +66,12 @@ const JobDetails = ({ job, isLoggedIn }: JobDetailsProps) => {
             <h3 className="text-xl font-semibold">Important Links</h3>
             <JobDetailsActionButtons isLoggedIn={isLoggedIn} job={job} />
           </Card>
+
+          {!isLoggedIn && (
+            <div className="mt-4">
+              <ChannelsBanner />
+            </div>
+          )}
         </aside>
 
         {/* MOBILE STICKY ACTION BAR */}

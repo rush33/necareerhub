@@ -48,13 +48,13 @@ export default function FloatingCTA() {
       </Button>
 
       <Button
-        className="font-medium  transition-transform duration-300 bg-green-400 dark:bg-green-600 text-white
+        className="font-medium  transition-transform duration-300 bg-blue-400 dark:bg-blue-600 text-white
     "
         radius="md"
         variant="solid"
         onPress={() => setOpen(!open)}
       >
-        <FaWhatsapp className="w-5 h-5" /> Alerts
+        <FaTelegramPlane className="w-5 h-5" /> Join
       </Button>
     </div>
   );
