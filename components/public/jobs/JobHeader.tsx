@@ -91,7 +91,7 @@ export default function JobHeader({
         </span>
       </div>
 
-      <p className="mt-2 text-[13px] md:text-sm !text-gray-700 dark:!text-white">
+      <p className="mt-2 text-[13px] md:text-base !text-gray-700 dark:!text-white">
         {overview}
       </p>
     </Card>

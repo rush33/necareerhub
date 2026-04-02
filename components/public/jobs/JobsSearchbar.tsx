@@ -67,8 +67,11 @@ const JobsSearchbar = () => {
       className="relative mx-auto w-full max-w-3xl mt-6 lg:mt-0 md:mt-0"
       onSubmit={handleSubmit}
     >
-      <div className="absolute -inset-0.5 rounded-2xl blur-xl opacity-75 bg-gradient-to-r from-blue-400/40 via-violet-500/40 to-blue-400/40" />
-      <div className="absolute -inset-0.5 rounded-[30px] blur-xl opacity-30 bg-gradient-to-r from-blue-600 via-purple-600 to-blue-600 animate-pulse" />
+      {/* Base glow: Reduced from opacity-75 to opacity-40 in light mode */}
+      <div className="absolute -inset-0.5 rounded-2xl blur-xl opacity-40 dark:opacity-75 bg-gradient-to-r from-blue-400/40 via-violet-500/40 to-blue-400/40" />
+
+      {/* Pulse glow: Reduced from opacity-30 to opacity-10 in light mode */}
+      <div className="absolute -inset-0 dark:-inset-0.5 rounded-[30px] blur-md dark:blur-xl opacity-10 dark:opacity-30 bg-gradient-to-r from-blue-600 via-purple-600 to-blue-600 animate-pulse" />
 
       <div className="relative flex flex-col gap-1">
         <div className="relative flex items-center gap-2 rounded-2xl p-2 bg-white dark:bg-neutral-900/90 border border-white/20 dark:border-white/10 backdrop-blur-md">

@@ -142,7 +142,7 @@ export default function NavbarAuthClient() {
           <ThemeSwitch />
           <Button
             as={NextLink}
-            className="ml-2 font-medium bg-violet-500 dark:text-white"
+            className="ml-2  text-white font-medium bg-violet-500"
             href="/login"
             size="sm"
             variant="shadow"
