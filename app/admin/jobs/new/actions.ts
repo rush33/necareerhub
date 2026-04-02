@@ -57,7 +57,9 @@ export async function createJobPosting(
 
   const job = {
     ...parsed.data,
-    last_date: new Date(parsed.data.last_date).toISOString(),
+    last_date: new Date(
+      `${parsed.data.last_date.replace(" ", "T")}+05:30`,
+    ).toISOString(),
   };
 
   const { data, error } = await supabaseAdmin
