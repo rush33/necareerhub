@@ -88,6 +88,11 @@ export type StatePageProps = {
   searchParams: Promise<JobSearchParams>;
 };
 
+export type StateQualificationPageProps = {
+  params: Promise<{ state: string; qualification: string }>;
+  searchParams: Promise<JobSearchParams>;
+};
+
 //for frontend
 export interface JobDetails {
   id: string;

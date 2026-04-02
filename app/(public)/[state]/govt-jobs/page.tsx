@@ -11,7 +11,7 @@ import JobListingsSkeleton from "@/components/public/jobs/JobListingsSkeleton";
 import BrowseByStates from "@/components/public/brose-states/BrowseByStates";
 import { getStateName } from "@/utils/helpers";
 import { STATES_SLUGS } from "@/lib/constants/states";
-export const dynamic = "force-dynamic";
+import BrowseByStateQualification from "@/components/public/browse-state-qualification/BrowseByStateQualification";
 
 export async function generateMetadata({
   params,
@@ -58,6 +58,7 @@ export default async function StateJobsPage({
           <JobsResult searchParams={mergedParams} />
         </Suspense>
       </JobsLayoutClient>
+      <BrowseByStateQualification />
       <BrowseByStates />
     </main>
   );
