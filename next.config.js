@@ -11,6 +11,10 @@ const nextConfig = {
         source: "/:state-govt-jobs",
         destination: "/:state/govt-jobs",
       },
+      {
+        source: "/:state-govt-jobs/:qualification",
+        destination: "/:state/govt-jobs/:qualification",
+      },
     ];
   },
   images: {

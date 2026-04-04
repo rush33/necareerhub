@@ -33,7 +33,7 @@ export default function HeroAuthClient() {
       <div className="mt-4 flex justify-center">
         <div className="flex items-center justify-center gap-4 text-sm">
           <a
-            className="flex items-center gap-1.5 text-green-400 hover:opacity-80 transition-opacity underline underline-offset-4 decoration-dotted"
+            className="flex items-center gap-1.5 text-green-500 dark:text-green-400 hover:opacity-80 transition-opacity underline underline-offset-4 decoration-dotted"
             href={WHATSAPP_LINK}
             rel="noreferrer"
             target="_blank"
@@ -45,7 +45,7 @@ export default function HeroAuthClient() {
           <span className="text-default-600">•</span>
 
           <a
-            className="flex items-center gap-1.5 text-sky-400 hover:opacity-80 transition-opacity underline underline-offset-4 decoration-dotted"
+            className="flex items-center gap-1.5 text-sky-500 dark:text-sky-400 hover:opacity-80 transition-opacity underline underline-offset-4 decoration-dotted"
             href={TELEGRAM_LINK}
             rel="noreferrer"
             target="_blank"

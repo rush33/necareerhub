@@ -12,7 +12,13 @@ import StateFilter from "./StateFilter";
 import JobCategoryFilter from "./JobCategoryFilter";
 import QualificationFilter from "./QualificationFilter";
 
-const JobsFilters = ({ isStateVisible }: { isStateVisible: boolean }) => {
+const JobsFilters = ({
+  isStateVisible,
+  isQualificationVisible,
+}: {
+  isStateVisible: boolean;
+  isQualificationVisible: boolean;
+}) => {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -71,8 +77,13 @@ const JobsFilters = ({ isStateVisible }: { isStateVisible: boolean }) => {
               </>
             )}
             <JobCategoryFilter />
-            <Divider />
-            <QualificationFilter />
+
+            {isQualificationVisible && (
+              <>
+                <Divider />
+                <QualificationFilter />
+              </>
+            )}
           </CardBody>
         </Card>
       </div>

@@ -20,6 +20,7 @@ const MobileFiltersDrawer = ({
   isDrawerOpen,
   setIsDrawerOpen,
   isStateVisible,
+  isQualificationVisible,
 }: MobileFiltersProps) => {
   const router = useRouter();
   const pathname = usePathname();
@@ -68,8 +69,12 @@ const MobileFiltersDrawer = ({
               </>
             )}
             <JobCategoryFilter />
-            <Divider />
-            <QualificationFilter />
+            {isQualificationVisible && (
+              <>
+                <Divider />
+                <QualificationFilter />
+              </>
+            )}
           </div>
         </DrawerBody>
 

@@ -104,6 +104,7 @@ export function mapQualificationToGoogleEnum(
 
     case "graduate":
     case "engineering":
+    case "medical":
       return "bachelor degree";
 
     case "post_graduate":

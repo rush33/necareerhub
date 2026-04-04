@@ -79,6 +79,8 @@ export default async function JobDetailPage({ params }: JobPageProps) {
     },
   }));
 
+  const mappedCredential = mapQualificationToGoogleEnum(job.minQualification);
+
   const jsonLd = {
     "@context": "https://schema.org/",
     "@type": "JobPosting",
@@ -108,10 +110,14 @@ export default async function JobDetailPage({ params }: JobPageProps) {
         unitText: "MONTH",
       },
     },
-    educationRequirements: {
-      "@type": "EducationalOccupationalCredential",
-      credentialCategory: mapQualificationToGoogleEnum(job.minQualification),
-    },
+    ...(mappedCredential
+      ? {
+          educationRequirements: {
+            "@type": "EducationalOccupationalCredential",
+            credentialCategory: mappedCredential,
+          },
+        }
+      : {}),
   };
 
   return (

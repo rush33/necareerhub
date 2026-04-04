@@ -11,7 +11,7 @@ const Hero = () => {
       <div className="w-full max-w-5xl px-4 sm:px-4 text-center z-10">
         <h1 className={title()}>
           Never miss a{" "}
-          <span className="text-fuchsia-400 tracking-tight inline font-semibold text-3xl sm:text-3xl lg:text-5xl">
+          <span className="text-fuchsia-500 dark:text-fuchsia-400 tracking-tight inline font-semibold text-3xl sm:text-3xl lg:text-5xl">
             Government Job
           </span>{" "}
           deadline again.

@@ -1,9 +1,12 @@
 import { MetadataRoute } from "next";
 
 import { STATES_SLUGS } from "@/lib/constants/states";
+import { QUALIFICATIONS } from "@/lib/constants/qualifications";
 import { createServiceClient } from "@/lib/supabase/service";
 
-export const dynamic = "force-dynamic";
+// Cache the sitemap for 1 hour (3600 seconds) to save database reads
+export const revalidate = 3600;
+
 const BASE = process.env.NEXT_PUBLIC_SITE_URL!;
 
 type LatestStateRow = {
@@ -31,7 +34,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     {
       url: `${BASE}/blog`,
       lastModified: new Date(),
-      changeFrequency: "weekly", // Blogs update when new articles are posted
+      changeFrequency: "weekly",
       priority: 0.9,
     },
     {
@@ -46,25 +49,44 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly",
       priority: 0.5,
     },
-    // Add /contact later
   ];
 
-  // 2. State Pages
+  // 2. Fetch Latest Job Dates per State
   const { data: stateData } = await supabase.rpc("latest_job_per_state");
   const latestPerState = stateData as LatestStateRow[] | null;
 
-  const statePages: MetadataRoute.Sitemap = STATES_SLUGS.map((s) => {
-    const last = latestPerState?.find((x) => x.state === s.slug);
+  // 3. State Pages & State+Qualification Pages
+  const statePages: MetadataRoute.Sitemap = [];
+  const stateQualificationPages: MetadataRoute.Sitemap = [];
 
-    return {
+  STATES_SLUGS.forEach((s) => {
+    const last = latestPerState?.find((x) => x.state === s.slug);
+    const stateLastModified = last?.latest ? new Date(last.latest) : new Date();
+
+    // Push the base state page (e.g., /mizoram-govt-jobs)
+    statePages.push({
       url: `${BASE}/${s.slug}-govt-jobs`,
-      lastModified: last?.latest ? new Date(last.latest) : new Date(),
+      lastModified: stateLastModified,
       changeFrequency: "hourly",
       priority: 0.9,
-    };
+    });
+
+    // Loop through qualifications to create sub-routes (e.g., /mizoram-govt-jobs/graduate)
+    QUALIFICATIONS.filter((q) => q.value !== "all").forEach((q) => {
+      if (q.value === "all") return;
+
+      const qualSlug = q.value.replace("_", "-");
+
+      stateQualificationPages.push({
+        url: `${BASE}/${s.slug}-govt-jobs/${qualSlug}`,
+        lastModified: stateLastModified,
+        changeFrequency: "daily",
+        priority: 0.8,
+      });
+    });
   });
 
-  // 3. Dynamic Blog Pages
+  // 4. Dynamic Blog Pages
   const { data: blogs } = await supabase
     .from("blogs")
     .select("slug, updated_at")
@@ -78,7 +100,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     })) ?? [];
 
-  // 4. Job Pages
+  // 5. Job Pages
   const { data: jobs } = await supabase
     .from("jobs")
     .select("slug, created_at")
@@ -93,5 +115,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.7,
     })) ?? [];
 
-  return [...staticRoutes, ...statePages, ...blogPages, ...jobPages];
+  return [
+    ...staticRoutes,
+    ...statePages,
+    ...stateQualificationPages,
+    ...blogPages,
+    ...jobPages,
+  ];
 }

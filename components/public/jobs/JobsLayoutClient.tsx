@@ -14,10 +14,12 @@ export default function JobsLayoutClient({
   children,
   isSearchVisible = true,
   isStateVisible = true,
+  isQualificationVisible = true,
 }: {
   children: React.ReactNode;
   isSearchVisible?: boolean;
   isStateVisible?: boolean;
+  isQualificationVisible?: boolean;
 }) {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
@@ -43,11 +45,15 @@ export default function JobsLayoutClient({
           isDrawerOpen={isDrawerOpen}
           isStateVisible={isStateVisible}
           setIsDrawerOpen={setIsDrawerOpen}
+          isQualificationVisible={isQualificationVisible}
         />
 
         <div className="md:mt-10 grid grid-cols-1 lg:grid-cols-4 gap-8">
           <aside className="hidden lg:block lg:col-span-1">
-            <JobsFilters isStateVisible={isStateVisible} />
+            <JobsFilters
+              isStateVisible={isStateVisible}
+              isQualificationVisible={isQualificationVisible}
+            />
           </aside>
 
           {/* Server-rendered jobs go here */}
