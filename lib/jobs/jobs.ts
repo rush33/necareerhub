@@ -12,7 +12,7 @@ import { hasActiveFilters } from "@/utils/helpers";
 import { PAGE_SIZE } from "../constants/constants";
 
 import { queryExpiringJobs, queryJobs } from "./queryJobs";
-import { mapJobDetails, mapToJobCard } from "./mappers";
+import { mapJobDetails, mapToJobCardWithAuth } from "./mappers";
 
 export async function fetchJobs(
   params: JobSearchParams,
@@ -24,6 +24,10 @@ export async function fetchJobs(
   nextCursor: Cursor | null;
 }> {
   const supabase = await createServerSupabaseClient();
+  const {
+    data: { session },
+  } = await supabase.auth.getSession();
+  const isLoggedIn = !!session;
   const isFiltered = hasActiveFilters(params);
 
   // Query 1 — only on unfiltered first load
@@ -31,12 +35,12 @@ export async function fetchJobs(
   let excludeIds: string[] = [];
 
   if (!isFiltered && !cursor) {
-    const result = await queryExpiringJobs(supabase);
+    const result = await queryExpiringJobs(supabase, isLoggedIn);
 
     expiringJobs = result.jobs;
     excludeIds = result.ids;
   } else if (!isFiltered && cursor) {
-    const result = await queryExpiringJobs(supabase);
+    const result = await queryExpiringJobs(supabase, isLoggedIn);
 
     excludeIds = result.ids;
   }
@@ -50,7 +54,9 @@ export async function fetchJobs(
 
   const hasMore = data.length > PAGE_SIZE;
   const trimmedData = data.slice(0, PAGE_SIZE);
-  const jobs = trimmedData.map(mapToJobCard);
+  const jobs = trimmedData.map((job) =>
+    mapToJobCardWithAuth(job, { isLoggedIn }),
+  );
 
   const lastJob = trimmedData[trimmedData.length - 1];
   const nextCursor: Cursor | null =
@@ -123,6 +129,7 @@ export async function getSavedJobs() {
         title,
         category,
         last_date,
+        created_at,
         is_active,
         departments (
         name,
@@ -140,7 +147,7 @@ export async function getSavedJobs() {
     .filter((row) => row.jobs !== null)
     .map((row) => ({
       savedAt: row.saved_at,
-      job: mapToJobCard(row.jobs!),
+      job: mapToJobCardWithAuth(row.jobs!, { isLoggedIn: true, isSaved: true }),
     }));
 }
 

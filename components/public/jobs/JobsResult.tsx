@@ -1,12 +1,12 @@
 import { fetchJobs } from "@/lib/jobs/jobs";
-import { JobsLayoutProps } from "@/types/job";
+import { JobsResultProps } from "@/types/job";
 
 import JobsListings from "./JobsListings";
 
 export default async function JobsResult({
   searchParams,
   isGuest,
-}: JobsLayoutProps) {
+}: JobsResultProps) {
   const { jobs, hasMore, expiringJobs, nextCursor } =
     await fetchJobs(searchParams);
 
