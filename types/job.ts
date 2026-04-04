@@ -70,6 +70,7 @@ export type HomePageProps = {
 
 export type JobsLayoutProps = {
   searchParams: JobSearchParams;
+  isGuest: boolean;
 };
 export type JobSearchParams = {
   q?: string;

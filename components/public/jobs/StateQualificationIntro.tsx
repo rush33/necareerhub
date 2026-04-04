@@ -2,6 +2,8 @@
 import { Card } from "@heroui/card";
 import { useState } from "react";
 
+import TrustSignals from "./TrustSignals";
+
 interface StateQualificationIntroProps {
   state: string;
   qualification: string;
@@ -24,7 +26,7 @@ export default function StateQualificationIntro({
         {state} {qualification} Govt Jobs {currentYear} – Latest Vacancies &
         Notifications
       </h1>
-
+      <TrustSignals />
       <div className="relative">
         {/* Paragraph: 
           - Clamped to 3 lines universally unless expanded.
