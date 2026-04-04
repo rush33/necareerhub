@@ -5,6 +5,7 @@ import { Button } from "@heroui/button";
 import { useState } from "react";
 import { addToast } from "@heroui/toast";
 import { motion } from "framer-motion";
+import Link from "next/link";
 
 import { SaveJobBtnProps } from "@/types/job";
 import { toggleSaveJob } from "@/lib/jobs/saveJob.client";
@@ -47,12 +48,12 @@ const JobSaveButton = ({
             <p className="text-xs text-default-500 leading-snug">
               Save it + get a free reminder before last date
             </p>
-            <a
+            <Link
               className="shrink-0 text-xs font-semibold text-warning-600 hover:text-warning-500 underline underline-offset-4 decoration-dotted transition-colors duration-150 whitespace-nowrap"
               href="/login"
             >
               Save now →
-            </a>
+            </Link>
           </div>
         ),
         variant: "flat",
@@ -101,13 +102,13 @@ const JobSaveButton = ({
   if (isMobile) {
     return (
       <Button
-        isIconOnly
-        aria-label="Save Job"
-        className={`relative overflow-hidden ${isSaved ? savedStyles : ""}`}
+        aria-label="Save"
+        className={`w-fullrelative overflow-hidden border-2 border-default-400 ${isSaved ? savedStyles : ""}`}
         isDisabled={loading}
         variant="bordered"
         onPress={toggleSave}
       >
+        Save
         <AnimatedBookmark saved={isSaved} />
       </Button>
     );
@@ -116,7 +117,7 @@ const JobSaveButton = ({
   return (
     <Button
       aria-label="Save Job"
-      className={`text-sm relative overflow-hidden ${isSaved ? savedStyles : ""}`}
+      className={`text-sm relative overflow-hidden border-2 border-default-400   w-full ${isSaved ? savedStyles : ""}`}
       endContent={<AnimatedBookmark saved={isSaved} />}
       isDisabled={loading}
       variant="bordered"

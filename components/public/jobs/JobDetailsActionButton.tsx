@@ -18,22 +18,18 @@ export const JobDetailsActionButtons = ({
   // ---------------------------------------------------------
   if (isMobile) {
     return (
-      <div className="flex w-full items-center gap-2">
+      <div className="grid grid-cols-3 gap-2">
         <JobSaveButton
           isLoggedIn={isLoggedIn}
           isMobile={isMobile}
           jobId={job.id}
           saved={job.isSaved}
         />
-
-        <div className="flex-1">
-          <AdvertisementButton
-            advertisementUrl={job.advertisementUrl}
-            variant="bordered"
-          />
-        </div>
-
-        <ApplyButton applyUrl={job.applyUrl} />
+        <ApplyButton applyUrl={job.applyUrl} isLoggedIn={isLoggedIn} />
+        <AdvertisementButton
+          advertisementUrl={job.advertisementUrl}
+          variant="bordered"
+        />
       </div>
     );
   }
@@ -43,19 +39,23 @@ export const JobDetailsActionButtons = ({
   // ---------------------------------------------------------
   return (
     <div className="flex flex-col gap-3 w-full">
-      <div className="flex items-center gap-3 justify-around">
-        <AdvertisementButton
-          advertisementUrl={job.advertisementUrl}
-          variant="bordered"
-        />
-        <JobSaveButton
-          isLoggedIn={isLoggedIn}
-          jobId={job.id}
-          saved={job.isSaved}
-        />
+      <div className="flex items-center gap-3">
+        <div className="flex-1">
+          <AdvertisementButton
+            advertisementUrl={job.advertisementUrl}
+            variant="bordered"
+          />
+        </div>
+        <div className="flex-1">
+          <JobSaveButton
+            isLoggedIn={isLoggedIn}
+            jobId={job.id}
+            saved={job.isSaved}
+          />
+        </div>
       </div>
 
-      <ApplyButton applyUrl={job.applyUrl} />
+      <ApplyButton applyUrl={job.applyUrl} isLoggedIn={isLoggedIn} />
     </div>
   );
 };

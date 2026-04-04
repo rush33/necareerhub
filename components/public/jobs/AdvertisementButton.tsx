@@ -1,4 +1,4 @@
-import { ArrowTopRightOnSquareIcon } from "@heroicons/react/24/outline";
+import { DocumentTextIcon } from "@heroicons/react/24/outline";
 import { Button } from "@heroui/button";
 import { Popover, PopoverTrigger, PopoverContent } from "@heroui/popover";
 import Link from "next/link";
@@ -16,12 +16,13 @@ export const AdvertisementButton = ({
     return (
       <Button
         as={Link}
-        endContent={<ArrowTopRightOnSquareIcon className="h-4 w-4" />}
+        className="w-full"
+        endContent={<DocumentTextIcon className="h-4 w-4" />}
         href={advertisementUrl[0].url}
         target="_blank"
         variant={variant}
       >
-        {advertisementUrl[0].label ?? "View Advertisement"}
+        {advertisementUrl[0].label ?? "Notice"}
       </Button>
     );
   }
@@ -29,9 +30,7 @@ export const AdvertisementButton = ({
   return (
     <Popover backdrop="opaque" placement="bottom-start">
       <PopoverTrigger>
-        <Button variant={variant}>
-          View Advertisements ({advertisementUrl.length})
-        </Button>
+        <Button variant={variant}>Notice ({advertisementUrl.length})</Button>
       </PopoverTrigger>
       <PopoverContent>
         <div className="flex flex-col gap-2 p-2 min-w-[200px]">
@@ -40,7 +39,7 @@ export const AdvertisementButton = ({
               key={idx}
               as={Link}
               className="justify-start"
-              endContent={<ArrowTopRightOnSquareIcon className="h-4 w-4" />}
+              endContent={<DocumentTextIcon className="h-4 w-4" />}
               href={ad.url}
               target="_blank"
               variant="flat"
