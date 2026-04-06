@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowRightIcon } from "@heroicons/react/24/outline";
 import { Card } from "@heroui/card";
-import { Button } from "@heroui/button";
 
 import { JobCardProps } from "@/types/job";
 import {
@@ -14,7 +13,10 @@ import { LogoAvatar } from "@/components/heroui/LogoAvatar";
 import { JobChip } from "@/components/heroui/JobChip";
 import { jobCard } from "@/components/heroui/primitives";
 
+import JobCardReminderSaveAction from "./JobCardReminderSaveAction";
+
 const JobCard = ({
+  id,
   slug,
   title,
   category,
@@ -22,6 +24,8 @@ const JobCard = ({
   departmentLogo,
   departmentName,
   isActive,
+  isSaved,
+  isLoggedIn,
 }: JobCardProps) => {
   const categoryLabel = getLabelFromValue(POST_TYPE, category);
   const formattedDate = formatDate(lastDate);
@@ -29,14 +33,19 @@ const JobCard = ({
   return (
     <Card
       isBlurred
-      as={Link}
-      className={jobCard({ isBlurred: true })}
-      href={`/job/${slug}`}
+      className={`${jobCard({ isBlurred: true })} relative`}
       isDisabled={!isActive}
       shadow="none"
     >
-      <div className="flex items-start gap-3 md:gap-4">
+      <Link
+        aria-label={`Open ${title}`}
+        className="absolute inset-0 z-10"
+        href={`/job/${slug}`}
+      />
+
+      <div className="flex items-start gap-3 md:gap-5 w-full">
         <LogoAvatar alt={departmentName} size="xl" src={departmentLogo} />
+
         <div className="flex-1 min-w-0">
           <h3 className="text-base md:text-lg font-semibold text-foreground">
             {title}
@@ -54,25 +63,39 @@ const JobCard = ({
             Last date: {formattedDate} • {getDaysLeftLabel(lastDate)}
           </span>
         </div>
+
+        <div className="hidden md:flex relative z-20 flex-col items-center justify-center gap-4 self-stretch ml-auto">
+          <div className="flex items-center gap-1 text-xs font-medium text-default-500">
+            <span>View details</span>
+            <ArrowRightIcon className="h-3 w-3" />
+          </div>
+          <JobCardReminderSaveAction
+            isLoggedIn={isLoggedIn}
+            jobId={id}
+            saved={isSaved}
+          />
+        </div>
       </div>
 
-      {/* Mobile metadata */}
+      {/* mobile view */}
       <div className="flex md:hidden items-center justify-between gap-2 mt-3">
-        <span className="text-xs text-danger-600 font-medium">
+        <span className="text-[13px] text-danger-600 font-medium">
           Last Date: {formattedDate}
         </span>
         <JobChip label={categoryLabel ?? ""} type="category" />
       </div>
 
-      <Button
-        as="div"
-        className="mt-1 md:mt-0 font-medium text-default-600 md:font-normal pointer-events-none"
-        endContent={<ArrowRightIcon className="h-3 w-3" />}
-        size="sm"
-        variant="light"
-      >
-        View details
-      </Button>
+      <div className="md:hidden relative z-20 my-3 flex items-center justify-between gap-3">
+        <JobCardReminderSaveAction
+          isLoggedIn={isLoggedIn}
+          jobId={id}
+          saved={isSaved}
+        />
+        <div className="flex items-center gap-1 text-[11px] md:text-sm font-medium text-default-500">
+          <span>View details</span>
+          <ArrowRightIcon className="h-3 w-3" />
+        </div>
+      </div>
     </Card>
   );
 };

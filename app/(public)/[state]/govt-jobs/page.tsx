@@ -12,6 +12,8 @@ import BrowseByStates from "@/components/public/brose-states/BrowseByStates";
 import { getStateName } from "@/utils/helpers";
 import { STATES_SLUGS } from "@/lib/constants/states";
 import BrowseByStateQualification from "@/components/public/browse-state-qualification/BrowseByStateQualification";
+import StickyAlertsBanner from "@/components/public/jobs/StickyAlertsBanner";
+import { createServerSupabaseClient } from "@/lib/supabase/server";
 
 export async function generateMetadata({
   params,
@@ -42,6 +44,10 @@ export default async function StateJobsPage({
 }: StatePageProps) {
   const { state } = await params;
   const sp = await searchParams;
+  const supabase = await createServerSupabaseClient();
+  const {
+    data: { session },
+  } = await supabase.auth.getSession();
   const suspenseKey = JSON.stringify(sp);
   const stateObj = STATES_SLUGS.find((s) => s.slug === state);
 
@@ -55,9 +61,10 @@ export default async function StateJobsPage({
       <StateIntro state={stateName} />
       <JobsLayoutClient isSearchVisible={false} isStateVisible={false}>
         <Suspense key={suspenseKey} fallback={<JobListingsSkeleton />}>
-          <JobsResult searchParams={mergedParams} />
+          <JobsResult isGuest={!session} searchParams={mergedParams} />
         </Suspense>
       </JobsLayoutClient>
+      <StickyAlertsBanner isGuest={!session} state={stateName} />
       <BrowseByStateQualification />
       <BrowseByStates />
     </main>

@@ -13,8 +13,9 @@ import { STATES_SLUGS } from "@/lib/constants/states";
 import { QUALIFICATIONS } from "@/lib/constants/qualifications";
 import StateQualificationIntro from "@/components/public/jobs/StateQualificationIntro";
 import BrowseByStateQualification from "@/components/public/browse-state-qualification/BrowseByStateQualification";
-
+import StickyAlertsBanner from "@/components/public/jobs/StickyAlertsBanner";
 import { createServiceClient } from "@/lib/supabase/service";
+import { createServerSupabaseClient } from "@/lib/supabase/server";
 
 export async function generateMetadata({
   params,
@@ -87,6 +88,10 @@ export default async function StateQualificationPage({
 }: StateQualificationPageProps) {
   const { state, qualification } = await params;
   const sp = await searchParams;
+  const supabase = await createServerSupabaseClient();
+  const {
+    data: { session },
+  } = await supabase.auth.getSession();
 
   const originalQualValue = qualification.replace(/-/g, "_");
 
@@ -119,9 +124,10 @@ export default async function StateQualificationPage({
         isStateVisible={false}
       >
         <Suspense key={suspenseKey} fallback={<JobListingsSkeleton />}>
-          <JobsResult searchParams={mergedParams} />
+          <JobsResult isGuest={!session} searchParams={mergedParams} />
         </Suspense>
       </JobsLayoutClient>
+      <StickyAlertsBanner isGuest={!session} state={stateName} />
       <BrowseByStateQualification />
       <BrowseByStates />
     </main>

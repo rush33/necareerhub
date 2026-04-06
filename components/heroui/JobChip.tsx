@@ -27,7 +27,7 @@ export const JobChip = ({ type, label, className, ...props }: JobChipProps) => {
     },
     category: {
       color: "default" as const,
-      className: "",
+      className: "text-[10px] md:text-xs",
     },
     expired: {
       color: "danger" as const,

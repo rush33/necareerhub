@@ -1,33 +1,34 @@
 "use client";
 
-import { usePathname } from "next/navigation";
+import { Fragment } from "react";
 
 import { JobCardProps } from "@/types/job";
-import { QUALIFICATIONS } from "@/lib/constants/qualifications";
-import { getStateName } from "@/utils/helpers";
 
+import AlertsCTA from "./AlertsCTA";
 import JobCard from "./JobCard";
 
 export function MainJobsSection({
   jobs,
   hasExpiring,
+  isGuest,
+  stateName,
+  qualificationLabel,
 }: {
   jobs: JobCardProps[];
   hasExpiring: boolean;
+  isGuest: boolean;
+  stateName: string;
+  qualificationLabel?: string;
 }) {
-  const pathname = usePathname();
+  const shouldRenderCtaAfterCard = (index: number, total: number) => {
+    if (!isGuest || total === 0) return false;
+    if (total < 3) return index === total - 1;
 
-  const segment = pathname.split("/")[1] || "";
-  const qualificationSlug = pathname.split("/")[2] || null;
+    return index >= 2 && (index - 2) % 5 === 0;
+  };
 
-  const stateSlug = segment.replace("-govt-jobs", "");
-  const stateName = getStateName(stateSlug) ?? "";
-
-  const originalQual = qualificationSlug?.replace(/-/g, "_");
-  const qualLabel = QUALIFICATIONS.find((q) => q.value === originalQual)?.label;
-
-  const message = qualLabel
-    ? `There are currently no active ${qualLabel} government job vacancies in ${stateName}. New notifications are released regularly, so check back soon or explore other qualifications.`
+  const message = qualificationLabel
+    ? `There are currently no active ${qualificationLabel} government job vacancies in ${stateName}. New notifications are released regularly, so check back soon or explore other qualifications.`
     : `There are currently no active government job vacancies in ${stateName}. New notifications are released regularly, so check back soon.`;
 
   return (
@@ -42,10 +43,18 @@ export function MainJobsSection({
 
       <div className="flex flex-col gap-4">
         {jobs.length > 0 ? (
-          jobs.map((job) => (
-            <div key={job.id} className="w-full contents">
-              <JobCard {...job} />
-            </div>
+          jobs.map((job, index) => (
+            <Fragment key={job.id}>
+              <div className="w-full">
+                <JobCard {...job} />
+              </div>
+              {shouldRenderCtaAfterCard(index, jobs.length) && (
+                <AlertsCTA
+                  qualification={qualificationLabel}
+                  state={stateName}
+                />
+              )}
+            </Fragment>
           ))
         ) : (
           <div className="flex flex-col items-center justify-center text-center py-12 w-full">

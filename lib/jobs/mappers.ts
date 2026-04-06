@@ -12,6 +12,13 @@ import {
 } from "@/types/job";
 
 export function mapToJobCard(job: DbJobCardRow): JobCardProps {
+  return mapToJobCardWithAuth(job, { isLoggedIn: false });
+}
+
+export function mapToJobCardWithAuth(
+  job: DbJobCardRow,
+  { isLoggedIn, isSaved }: { isLoggedIn: boolean; isSaved?: boolean },
+): JobCardProps {
   const dept = Array.isArray(job.departments)
     ? job.departments[0]
     : job.departments;
@@ -23,6 +30,13 @@ export function mapToJobCard(job: DbJobCardRow): JobCardProps {
     category: job.category,
     lastDate: job.last_date,
     isActive: job.is_active,
+    isLoggedIn,
+    isSaved:
+      typeof isSaved === "boolean"
+        ? isSaved
+        : Array.isArray(job.saved_jobs)
+          ? job.saved_jobs.length > 0
+          : false,
     createdAt: job.created_at,
     departmentName: dept?.name ?? "",
     departmentLogo: dept?.image_url ?? "",

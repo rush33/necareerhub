@@ -30,11 +30,6 @@ const JobDetails = ({ job, isLoggedIn }: JobDetailsProps) => {
       <div className="max-w-7xl mx-auto pb-24 grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* MAIN CONTENT */}
         <div className="lg:col-span-2 space-y-6">
-          {!isLoggedIn && (
-            <div className="block md:hidden">
-              <ChannelsBanner />
-            </div>
-          )}
           <JobHeader
             applicationFee={job.applicationFee}
             category={job.category}
@@ -54,6 +49,11 @@ const JobDetails = ({ job, isLoggedIn }: JobDetailsProps) => {
           />
 
           <JobDescription content={job.description} />
+          {!isLoggedIn && (
+            <div className="block md:hidden">
+              <ChannelsBanner />
+            </div>
+          )}
         </div>
 
         {/* ACTION SIDEBAR */}

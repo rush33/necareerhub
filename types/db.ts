@@ -23,6 +23,7 @@ export type DbJobCardRow = {
     name: string;
     image_url: string;
   } | null;
+  saved_jobs?: { job_id: string; user_id?: string }[];
 };
 
 export type DbSavedJobRow = {

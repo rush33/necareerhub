@@ -2,6 +2,8 @@
 import { Card } from "@heroui/card";
 import { useState } from "react";
 
+import TrustSignals from "./TrustSignals";
+
 export default function StateIntro({ state }: { state: string }) {
   const [isExpanded, setIsExpanded] = useState(false);
   const currentYear = new Date().getFullYear();
@@ -15,7 +17,7 @@ export default function StateIntro({ state }: { state: string }) {
       <h1 className="text-lg md:text-2xl font-bold mb-2">
         {state} Govt Jobs {currentYear} – Latest Vacancies & Notifications
       </h1>
-
+      <TrustSignals />
       <div className="relative">
         {/* Paragraph: 
           - Clamped to 3 lines universally unless expanded.

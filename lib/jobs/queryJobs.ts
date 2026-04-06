@@ -10,7 +10,7 @@ import {
   PAGE_SIZE,
 } from "../constants/constants";
 
-import { mapToJobCard } from "./mappers";
+import { mapToJobCardWithAuth } from "./mappers";
 
 const JOB_SELECT = `
   id,
@@ -20,6 +20,10 @@ const JOB_SELECT = `
   last_date,
   created_at,
   is_active,
+  saved_jobs!left (
+    job_id,
+    user_id
+  ),
   departments (
     name,
     image_url
@@ -107,6 +111,7 @@ export function queryJobs(
 
 export async function queryExpiringJobs(
   supabase: SupabaseClient<Database>,
+  isLoggedIn: boolean,
 ): Promise<{
   jobs: JobCardProps[];
   ids: string[];
@@ -127,7 +132,7 @@ export async function queryExpiringJobs(
 
   if (error || !data) return { jobs: [], ids: [] };
 
-  const jobs = data.map(mapToJobCard);
+  const jobs = data.map((job) => mapToJobCardWithAuth(job, { isLoggedIn }));
   const ids = jobs.map((j) => j.id);
 
   return { jobs, ids };
