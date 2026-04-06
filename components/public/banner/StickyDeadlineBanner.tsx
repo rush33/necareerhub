@@ -2,6 +2,7 @@
 import { BellIcon, BookmarkIcon } from "@heroicons/react/24/outline";
 
 import { YellowBanner } from "./YellowBanner";
+import Link from "next/link";
 
 interface StickyDeadlineBannerProps {
   lastDate: string | null;
@@ -56,12 +57,12 @@ export function StickyDeadlineBanner({
               </p>
             </div>
 
-            <a
+            <Link
               className="shrink-0 text-xs font-semibold underline underline-offset-4 decoration-dotted hover:opacity-75 transition-opacity whitespace-nowrap"
               href="/login"
             >
               Save now →
-            </a>
+            </Link>
           </div>
         </YellowBanner>
       </div>
