@@ -1,37 +1,21 @@
-import { Card, CardBody } from "@heroui/card";
-import { Skeleton } from "@heroui/skeleton";
-
 import { title } from "@/components/heroui/primitives";
+import BlogCardSkeleton from "@/components/skeleton-loaders/BlogCardSkeleton";
 
-export default function BlogsLoading() {
+export default function BlogLoading() {
+  const skeletons = Array.from({ length: 5 });
+
   return (
-    <div className="mx-auto max-w-4xl px-4 space-y-6">
-      <h1 className={title()}>Blog</h1>
+    <div className="mx-auto max-w-4xl space-y-6">
+      {/* Real headers remain visible immediately */}
+      <h1 className={`${title()} text-center`}>Blog</h1>
+      <p className="text-default-500 text-sm px-2 md:pt-3 md:text-base">
+        Articles, updates, and tips on government job notifications.
+      </p>
 
-      <div className="grid gap-4 mt-10">
-        {[...Array(3)].map((_, index) => (
-          <Card
-            key={index}
-            isBlurred
-            className="
-              border border-default-200
-              bg-background/60 backdrop-blur-md
-            "
-          >
-            <CardBody className="p-5 space-y-3">
-              {/* Title Skeleton */}
-              <div className="space-y-2">
-                <Skeleton className="h-5 w-4/5 rounded-lg md:h-6" />
-                <Skeleton className="h-5 w-2/3 rounded-lg md:hidden" />
-              </div>
-
-              {/* Author Info Skeleton */}
-              <div className="flex items-center gap-3">
-                <Skeleton className="hidden h-8 w-8 rounded-full md:block" />
-                <Skeleton className="h-4 w-32 rounded-lg" />
-              </div>
-            </CardBody>
-          </Card>
+      {/* Grid perfectly matches your real layout */}
+      <div className="grid gap-4 mt-6 md:mt-10">
+        {skeletons.map((_, index) => (
+          <BlogCardSkeleton key={index} />
         ))}
       </div>
     </div>

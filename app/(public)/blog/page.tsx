@@ -1,7 +1,6 @@
 import { Card, CardBody } from "@heroui/card";
 import { Avatar } from "@heroui/avatar";
 import Link from "next/link";
-import Image from "next/image";
 
 import { title } from "@/components/heroui/primitives";
 import { getBlogs } from "@/lib/blogs/blogs";
@@ -12,8 +11,11 @@ export default async function BlogPage() {
   if (!blogs) return <div>No blogs right now.</div>;
 
   return (
-    <div className="mx-auto max-w-4xl px-4 space-y-6">
+    <div className="mx-auto max-w-4xl space-y-6">
       <h1 className={`${title()} text-center`}>Blog</h1>
+      <p className="text-default-500 text-sm px-2 md:pt-3 md:text-base">
+        Articles, updates, and tips on government job notifications.
+      </p>
 
       <div className="grid gap-4 mt-6 md:mt-10">
         {blogs.map((blog) => (
@@ -35,24 +37,25 @@ export default async function BlogPage() {
                   {blog.title}
                 </h2>
 
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-1">
                   <Avatar
-                    ImgComponent={Image}
-                    className="flex-shrink-0"
+                    showFallback
+                    alt="Author Avatar"
                     imgProps={{
-                      width: 32,
-                      height: 32,
-                      sizes: "32px",
+                      width: 28,
+                      height: 28,
+                      loading: "lazy",
+                      decoding: "async",
+                      className: "h-8 w-8 rounded-full object-cover",
                     }}
-                    name={blog.author.name ?? "Author Picture"}
-                    size="sm"
-                    src={blog.author.avatar || undefined}
+                    src={
+                      blog.author.avatar
+                        ? `${blog.author.avatar}?width=64&quality=30`
+                        : undefined
+                    }
                   />
-                  <p className="text-sm text-default-600">
-                    <span className="inline-block md:hidden">by:</span>
-                    {"  "}
-                    {blog.author.name}
-                  </p>
+
+                  <p className="text-sm text-default-600">{blog.author.name}</p>
                 </div>
               </CardBody>
             </Card>

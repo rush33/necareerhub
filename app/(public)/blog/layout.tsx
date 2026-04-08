@@ -14,5 +14,5 @@ export default function BlogLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <section className="mt-6">{children}</section>;
+  return <section className="mt-3">{children}</section>;
 }
