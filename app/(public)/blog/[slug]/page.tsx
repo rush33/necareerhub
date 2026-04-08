@@ -1,6 +1,5 @@
 import { Avatar } from "@heroui/avatar";
 import { Metadata } from "next";
-import Image from "next/image";
 
 import { getBlogBySlug } from "@/lib/blogs/blogs";
 import { BlogPageProps } from "@/types/blog";
@@ -8,6 +7,7 @@ import { formatDate } from "@/utils/helpers";
 import NotFound from "@/components/public/not-found/NotFound";
 import { generateExcerpt } from "@/lib/seo/seo";
 import AlertsCTA from "@/components/public/jobs/AlertsCTA";
+import { createServerSupabaseClient } from "@/lib/supabase/server";
 
 export async function generateMetadata({
   params,
@@ -43,6 +43,10 @@ export async function generateMetadata({
 export default async function BlogPage({ params }: BlogPageProps) {
   const { slug } = await params;
   const blog = await getBlogBySlug(slug);
+  const supabase = await createServerSupabaseClient();
+  const {
+    data: { session },
+  } = await supabase.auth.getSession();
 
   if (!blog) return <NotFound label="Blog" />;
 
@@ -57,16 +61,20 @@ export default async function BlogPage({ params }: BlogPageProps) {
 
           <div className="mt-6 flex items-center gap-4">
             <Avatar
-              ImgComponent={Image}
-              className="hidden md:block"
+              showFallback
+              alt="Author Avatar"
               imgProps={{
                 width: 32,
                 height: 32,
-                sizes: "32px",
+                loading: "lazy",
+                decoding: "async",
+                className: "h-10 w-10 rounded-full object-cover",
               }}
-              name={blog.author.name ?? ""}
-              size="sm"
-              src={blog.author.avatar || undefined}
+              src={
+                blog.author.avatar
+                  ? `${blog.author.avatar}?width=64&quality=30`
+                  : undefined
+              }
             />
             <div className="flex flex-col text-left">
               <span className="font-semibold text-foreground text-sm">
@@ -98,9 +106,11 @@ export default async function BlogPage({ params }: BlogPageProps) {
           />
         </section>
       </article>
-      <div className="my-5 mx-auto max-w-3xl px-4 text-pretty">
-        <AlertsCTA state="" />
-      </div>
+      {!session && (
+        <div className="my-5 mx-auto max-w-3xl px-4 text-pretty">
+          <AlertsCTA state="" />
+        </div>
+      )}
     </>
   );
 }
