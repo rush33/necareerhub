@@ -144,7 +144,7 @@ export function hasActiveFilters(params: JobSearchParams): boolean {
 export const getOptimizedImage = (url?: string, width = 80) => {
   if (!url) return undefined;
 
-  return `${url}?width=${width}&resize=contain&quality=40&format=webp`;
+  return `${url}?width=${width}&resize=contain&quality=40`;
 };
 
 export const getDaysLeft = (date: string | Date) => {

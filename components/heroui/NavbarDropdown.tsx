@@ -1,4 +1,5 @@
 "use client";
+/* eslint-disable @next/next/no-img-element */
 
 import {
   Dropdown,
@@ -7,9 +8,7 @@ import {
   DropdownItem,
 } from "@heroui/dropdown";
 import { Button } from "@heroui/button";
-import NextLink from "next/link";
 import { useRef } from "react";
-import Image from "next/image";
 import { ChevronDownIcon } from "@heroicons/react/24/outline";
 
 import { ThemeSwitch } from "@/components/heroui/theme-switch";
@@ -52,11 +51,13 @@ export function NavbarProfileDropdown({
           variant="light"
         >
           {isAvatarUrl ? (
-            <Image
+            <img
               alt={userName}
-              className="rounded-full object-cover shrink-0"
+              className="h-[26px] w-[26px] rounded-full object-cover shrink-0"
+              decoding="async"
               height={26}
-              src={avatar}
+              loading="lazy"
+              src={`${avatar}?width=52&quality=30&format=webp`}
               width={26}
             />
           ) : (
@@ -80,18 +81,6 @@ export function NavbarProfileDropdown({
               <ThemeSwitch ref={switchRef} />
             </div>
           </div>
-        </DropdownItem>
-
-        <DropdownItem key="saved" as={NextLink} href="/saved">
-          Saved Jobs
-        </DropdownItem>
-
-        <DropdownItem key="blog" as={NextLink} href="/blog">
-          Blog
-        </DropdownItem>
-
-        <DropdownItem key="about" as={NextLink} href="/about">
-          About
         </DropdownItem>
 
         <DropdownItem key="logout" color="danger" onPress={handleLogout}>
