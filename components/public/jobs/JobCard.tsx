@@ -13,7 +13,7 @@ import { LogoAvatar } from "@/components/heroui/LogoAvatar";
 import { JobChip } from "@/components/heroui/JobChip";
 import { jobCard } from "@/components/heroui/primitives";
 
-import JobCardReminderSaveAction from "./JobCardReminderSaveAction";
+import JobCardActions from "./JobCardActions";
 
 const JobCard = ({
   id,
@@ -29,6 +29,7 @@ const JobCard = ({
 }: JobCardProps) => {
   const categoryLabel = getLabelFromValue(POST_TYPE, category);
   const formattedDate = formatDate(lastDate);
+  const daysLeft = getDaysLeftLabel(lastDate);
 
   return (
     <Card
@@ -41,6 +42,7 @@ const JobCard = ({
         aria-label={`Open ${title}`}
         className="absolute inset-0 z-10"
         href={`/job/${slug}`}
+        prefetch={false}
       />
 
       <div className="flex items-start gap-3 md:gap-5 w-full">
@@ -52,7 +54,7 @@ const JobCard = ({
             {!isActive && <JobChip label="Job Expired" type="expired" />}
           </h3>
 
-          <div className="hidden md:flex flex-wrap items-center gap-2 mt-2">
+          <div className="hidden md:inline-flex items-center gap-2 mt-2">
             <p className="text-sm text-default-600">
               Posted by: {departmentName}
             </p>
@@ -60,24 +62,22 @@ const JobCard = ({
           </div>
 
           <span className="hidden md:block mt-2 text-sm text-danger-600 font-medium">
-            Last date: {formattedDate} • {getDaysLeftLabel(lastDate)}
+            Last date: {formattedDate} • {daysLeft}
           </span>
         </div>
 
+        {/* Desktop Actions */}
         <div className="hidden md:flex relative z-20 flex-col items-center justify-center gap-4 self-stretch ml-auto">
           <div className="flex items-center gap-1 text-xs font-medium text-default-500">
             <span>View details</span>
             <ArrowRightIcon className="h-3 w-3" />
           </div>
-          <JobCardReminderSaveAction
-            isLoggedIn={isLoggedIn}
-            jobId={id}
-            saved={isSaved}
-          />
+
+          <JobCardActions isLoggedIn={isLoggedIn} jobId={id} saved={isSaved} />
         </div>
       </div>
 
-      {/* mobile view */}
+      {/* Mobile View */}
       <div className="flex md:hidden items-center justify-between gap-2 mt-3">
         <span className="text-[13px] text-danger-600 font-medium">
           Last Date: {formattedDate}
@@ -86,11 +86,8 @@ const JobCard = ({
       </div>
 
       <div className="md:hidden relative z-20 my-3 flex items-center justify-between gap-3">
-        <JobCardReminderSaveAction
-          isLoggedIn={isLoggedIn}
-          jobId={id}
-          saved={isSaved}
-        />
+        <JobCardActions isLoggedIn={isLoggedIn} jobId={id} saved={isSaved} />
+
         <div className="flex items-center gap-1 text-[11px] md:text-sm font-medium text-default-500">
           <span>View details</span>
           <ArrowRightIcon className="h-3 w-3" />
