@@ -27,7 +27,7 @@ const JobDetails = ({ job, isLoggedIn }: JobDetailsProps) => {
         </Button>
       </div>
 
-      <div className="max-w-7xl mx-auto pb-24 grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="max-w-7xl mx-auto pb-12 md:pb-24 grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* MAIN CONTENT */}
         <div className="lg:col-span-2 space-y-6">
           <JobHeader
@@ -47,6 +47,12 @@ const JobDetails = ({ job, isLoggedIn }: JobDetailsProps) => {
             isLoggedIn={isLoggedIn}
             lastDate={job.lastDate}
           />
+
+          <div>
+            <span className="text-yellow-600 dark:text-yellow-400 underline underline-offset-4 decoration-dotted decoration-yellow-400/50 text-xs md:text-sm mb-5">
+              🔔 Hint: Save this job to get a reminder before last date.
+            </span>
+          </div>
 
           <JobDescription content={job.description} />
           {!isLoggedIn && (
@@ -75,7 +81,7 @@ const JobDetails = ({ job, isLoggedIn }: JobDetailsProps) => {
 
         {/* MOBILE STICKY ACTION BAR */}
         <div className="fixed bottom-0 left-0 right-0 z-50 lg:hidden">
-          <div className="border-t border-default-200 bg-content1 px-3 py-2">
+          <div className="dark:bg-[#0f0d18] border-t border-default-200 bg-content1 px-3 py-2">
             <JobDetailsActionButtons
               isMobile
               isLoggedIn={isLoggedIn}
