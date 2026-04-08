@@ -24,8 +24,11 @@ export default async function SavedJobsPage() {
   }
 
   return (
-    <div className="mx-auto max-w-4xl px-4 space-y-6">
+    <div className="mx-auto max-w-4xl space-y-6">
       <h1 className={title()}>Saved Jobs</h1>
+      <p className="text-default-500 text-sm px-2 md:pt-3 md:text-base">
+        Jobs you&apos;ve bookmarked for later.
+      </p>
 
       <div className="grid gap-4 mt-4 md:mt-10">
         <div className="flex flex-col gap-4">
