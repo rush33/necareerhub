@@ -11,17 +11,28 @@ import {
 
 const tabs = [
   { href: "/", label: "Home", Icon: HomeIcon },
-  { href: "/resources", label: "Resources", Icon: GlobeAltIcon },
+  {
+    href: "/resources",
+    label: "Resources",
+    Icon: GlobeAltIcon,
+    aliases: ["/blog"],
+  },
   { href: "/saved", label: "Saved", Icon: BookmarkIcon },
 ];
 
 export default function BottomNavbar() {
   const pathname = usePathname();
 
-  const isActive = (href: string) => {
-    if (href === "/") return pathname === "/" || pathname === "/";
+  const isActive = (tab: (typeof tabs)[0]) => {
+    const { href, aliases = [] } = tab;
 
-    return pathname === href || pathname.startsWith(`${href}/`);
+    if (pathname === href) return true;
+
+    if (href !== "/" && pathname.startsWith(`${href}/`)) return true;
+
+    return aliases.some(
+      (alias) => pathname === alias || pathname.startsWith(`${alias}/`),
+    );
   };
 
   return (
@@ -30,8 +41,9 @@ export default function BottomNavbar() {
         className="flex justify-around items-center h-[72px] px-2 pb-1 bg-white 
     dark:bg-[#0f0d18] border-t  dark:border-white/[0.06]  border-gray-200"
       >
-        {tabs.map(({ href, label, Icon }) => {
-          const active = isActive(href);
+        {tabs.map((tab) => {
+          const { href, label, Icon } = tab;
+          const active = isActive(tab);
 
           return (
             <NextLink

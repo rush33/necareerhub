@@ -32,21 +32,19 @@ export default async function BlogPage() {
               "
               shadow="none"
             >
-              <CardBody className="p-5 space-y-3">
+              <CardBody className="p-5 space-y-1">
                 <h2 className="text-lg md:text-xl font-semibold text-foreground leading-snug">
                   {blog.title}
                 </h2>
 
-                <div className="flex items-center gap-1">
+                <div className="flex items-center gap-2 mt-1">
                   <Avatar
                     showFallback
                     alt="Author Avatar"
+                    className="h-6 w-6 text-tiny"
                     imgProps={{
-                      width: 28,
-                      height: 28,
                       loading: "lazy",
                       decoding: "async",
-                      className: "h-8 w-8 rounded-full object-cover",
                     }}
                     src={
                       blog.author.avatar
@@ -54,8 +52,9 @@ export default async function BlogPage() {
                         : undefined
                     }
                   />
-
-                  <p className="text-sm text-default-600">{blog.author.name}</p>
+                  <p className="text-xs md:text-sm text-default-600">
+                    {blog.author.name}
+                  </p>
                 </div>
               </CardBody>
             </Card>
