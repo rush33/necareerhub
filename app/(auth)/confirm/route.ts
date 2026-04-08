@@ -41,25 +41,6 @@ export async function GET(request: NextRequest) {
         return NextResponse.redirect(`${origin}/auth-code-error`);
       }
     }
-    // else if (token_hash && type) {
-    //   // Fallback: Handles magic links clicked directly from the email
-    //   const { error } = await supabase.auth.verifyOtp(
-    //     type === "email"
-    //       ? { email: searchParams.get("email") ?? "", token: token_hash, type }
-    //       : { token_hash, type },
-    //   );
-
-    //   if (error) {
-    //     Sentry.captureException(error, {
-    //       tags: { service: "auth", operation: "verifyOtp" },
-    //       extra: { type, token_hash },
-    //     });
-
-    //     return NextResponse.redirect(`${origin}/auth-code-error`);
-    //   }
-    // }
-    // If neither code nor token_hash is present, we assume the session
-    // was just established client-side via our OTP form.
 
     /**
      * STEP 2: Fetch user to verify session exists

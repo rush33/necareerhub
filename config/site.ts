@@ -29,10 +29,6 @@ export const siteConfig = {
       href: "/",
     },
     {
-      label: "Saved Jobs",
-      href: "/saved",
-    },
-    {
       label: "Blog",
       href: "/blog",
     },
