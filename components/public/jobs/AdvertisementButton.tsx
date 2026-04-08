@@ -30,7 +30,9 @@ export const AdvertisementButton = ({
   return (
     <Popover backdrop="opaque" placement="bottom-start">
       <PopoverTrigger>
-        <Button variant={variant}>Notice ({advertisementUrl.length})</Button>
+        <Button className="w-full" variant={variant}>
+          Notice ({advertisementUrl.length})
+        </Button>
       </PopoverTrigger>
       <PopoverContent>
         <div className="flex flex-col gap-2 p-2 min-w-[200px]">

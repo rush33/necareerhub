@@ -24,7 +24,7 @@ export default function JobCardReminderSaveAction({
   if (!isLoggedIn) {
     return (
       <button
-        className="relative text-xs md:text-sm text-yellow-400 decoration-dotted underline underline-offset-4 whitespace-nowrap inline-flex items-center gap-1.5 disabled:opacity-50"
+        className="relative text-xs md:text-sm dark:text-yellow-300 text-yellow-600 decoration-dotted underline underline-offset-4 whitespace-nowrap inline-flex items-center gap-1.5 disabled:opacity-50 cursor-pointer"
         disabled={loading}
         onClick={toggleSave}
       >

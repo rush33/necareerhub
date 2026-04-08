@@ -1,6 +1,6 @@
 import { NavbarContent, NavbarItem } from "@heroui/navbar";
 
-import { ThemeSwitch } from "./theme-switch";
+import { ThemeSwitch } from "../heroui/theme-switch";
 
 export function ProfileDropdownSkeleton() {
   return (
