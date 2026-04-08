@@ -1,11 +1,29 @@
-import { Navbar } from "@/components/heroui/navbar";
-import Footer from "@/components/heroui/Footer";
+import type { ReactNode } from "react";
+import type { SessionUser } from "@/types/job";
 
-export default function PublicLayout({
+import Footer from "@/components/heroui/Footer";
+import Header from "@/components/heroui/Header";
+import BottomNavbar from "@/components/heroui/BottomNavbar";
+import { createServerSupabaseClient } from "@/lib/supabase/server";
+
+export default async function PublicLayout({
   children,
 }: {
-  children: React.ReactNode;
+  children: ReactNode;
 }) {
+  const supabase = await createServerSupabaseClient();
+  const {
+    data: { session },
+  } = await supabase.auth.getSession();
+
+  const user: SessionUser = session?.user
+    ? {
+        id: session.user.id,
+        name: session.user.user_metadata?.name?.split(" ")[0] || "Profile",
+        avatar: session.user.user_metadata?.avatar_url || "",
+      }
+    : null;
+
   return (
     <div className="relative flex min-h-screen flex-col">
       {/* Background glow effects */}
@@ -14,12 +32,17 @@ export default function PublicLayout({
 
       {/* Content */}
       <div className="relative z-10 flex min-h-screen flex-col">
-        <Navbar />
+        <Header user={user} />
 
-        <main className="container mx-auto max-w-7xl px-6 pt-6 flex-grow">
+        <main
+          className={`container mx-auto max-w-7xl px-6 pt-4 flex-grow ${
+            user ? "pb-16 md:pb-0" : ""
+          }`}
+        >
           {children}
         </main>
       </div>
+      {user ? <BottomNavbar /> : null}
       <Footer />
     </div>
   );

@@ -30,7 +30,7 @@ const Footer = () => {
 
   return (
     <footer className="relative mt-auto border-t border-divider bg-transparent">
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-24 md:pb-8">
         <div className="flex flex-col md:flex-row items-center justify-between gap-4">
           {/* Links */}
           <nav className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">

@@ -38,7 +38,7 @@ export const LogoAvatar = ({
         loading: "lazy",
       }}
       radius="full"
-      src={getOptimizedImage(src, width)}
+      src={`${src}?width=36&quality=25`}
       {...props}
     />
   );

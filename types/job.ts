@@ -100,6 +100,12 @@ export type StateQualificationPageProps = {
   searchParams: Promise<JobSearchParams>;
 };
 
+export type JobCardActionsProps = {
+  isLoggedIn: boolean;
+  jobId: string;
+  saved: boolean;
+};
+
 //for frontend
 export interface JobDetails {
   id: string;

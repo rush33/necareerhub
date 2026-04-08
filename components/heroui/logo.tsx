@@ -1,23 +1,26 @@
+/* eslint-disable @next/next/no-img-element */
 "use client";
 
-import Image from "next/image";
 import NextLink from "next/link";
 
 const Logo = () => {
   return (
     <NextLink className="flex items-center gap-1" href="/">
-      <Image
-        priority
+      <img
         alt="NE Career Hub logo"
-        className="block dark:hidden"
+        className="block dark:hidden h-[30px] w-[30px]"
+        decoding="async"
+        fetchPriority="high"
         height={30}
         src="/logo-light.png"
         width={30}
       />
-      <Image
-        priority
+
+      <img
         alt="NE Career Hub logo"
-        className="hidden dark:block"
+        className="hidden dark:block h-[30px] w-[30px]"
+        decoding="async"
+        fetchPriority="high"
         height={30}
         src="/logo-dark.png"
         width={30}

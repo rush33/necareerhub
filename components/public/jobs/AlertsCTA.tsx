@@ -21,13 +21,11 @@ export default function AlertsCTA({
       <section className="rounded-xl p-2 sm:px-6 md:flex md:justify-between ">
         <div>
           <p className="font-semibold text-lg md:text-lg">
-            🔔 Don&apos;t miss{" "}
-            <span className="dark:text-amber-400 font-bold">last date</span>{" "}
-            like others
+            🔔 Don&apos;t miss <span className="font-bold">last date</span> like
+            others
           </p>
           <p className="mt-1 text-default-600 text-sm md:text-md">
-            {`Get ${stateLabel} Govt job alerts instantly`} <br />
-            {`Based on your qualification`}
+            {`Get ${stateLabel} govt job alerts instantly in your email`} <br />
           </p>
         </div>
 

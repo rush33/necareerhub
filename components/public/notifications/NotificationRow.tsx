@@ -1,6 +1,5 @@
 import type { Notification } from "@/types/notifications";
 
-import Image from "next/image";
 import NextLink from "next/link";
 
 import NotificationContent from "./NotificationContent";
@@ -13,6 +12,10 @@ type Props = {
 };
 
 export function NotificationRow({ item, isUnread, onPress, onClose }: Props) {
+  const imageUrl = item.job?.department?.image_url
+    ? `${item.job.department.image_url}?width=72&quality=35`
+    : null;
+
   return (
     <NextLink
       className={[
@@ -30,17 +33,17 @@ export function NotificationRow({ item, isUnread, onPress, onClose }: Props) {
         {isUnread && (
           <span className="absolute -left-2.5 top-1/2 -translate-y-1/2 h-3 w-0.5 rounded-full bg-primary" />
         )}
-        {item.job?.department?.image_url ? (
-          <Image
-            alt={item.job.title ?? "avatar"}
-            className="rounded-full shrink-0 object-cover"
-            height={36}
-            priority={isUnread}
-            quality={60}
-            sizes="36px"
-            src={item.job.department.image_url}
-            style={{ height: "auto" }}
-            width={36}
+
+        {imageUrl ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            alt={item.job?.title ?? "avatar"}
+            className="h-9 w-9 rounded-full object-cover shrink-0"
+            decoding="async"
+            height={12}
+            loading={isUnread ? "eager" : "lazy"}
+            src={imageUrl}
+            width={12}
           />
         ) : (
           <div className="h-9 w-9 rounded-full bg-default-200 flex items-center justify-center text-sm text-default-500">

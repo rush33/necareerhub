@@ -9,6 +9,8 @@ import { fontSans } from "@/config/fonts";
 import { siteConfig } from "@/config/site";
 import ScrollToTop from "@/components/heroui/Scroll";
 import InstagramBanner from "@/components/public/banner/InstagramBanner";
+import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { SuspendedPostHogPageView } from "@/components/PostHogPageView";
 
 import { Providers } from "./providers";
 
@@ -79,15 +81,23 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   const gaId = process.env.NEXT_PUBLIC_GA_ID;
+  const supabase = await createServerSupabaseClient();
+  const {
+    data: { session },
+  } = await supabase.auth.getSession();
 
   return (
-    <html suppressHydrationWarning lang="en">
+    <html
+      suppressHydrationWarning
+      data-auth={session ? "true" : "false"}
+      lang="en"
+    >
       <body
         className={clsx(
           "min-h-screen bg-background text-foreground font-sans antialiased",
@@ -96,6 +106,7 @@ export default function RootLayout({
       >
         <InstagramBanner />
         <Providers themeProps={{ attribute: "class", defaultTheme: "dark" }}>
+          <SuspendedPostHogPageView />
           <ScrollToTop />
           {children}
         </Providers>

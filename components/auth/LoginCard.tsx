@@ -192,12 +192,10 @@ export default function LoginCard() {
       <CardBody className="gap-4 p-6 sm:p-8">
         <div>
           <h2 className="hidden md:block text-xl font-semibold sm:text-2xl">
-            Welcome to NE Career Hub
+            NE Career Hub
           </h2>
           <p className="text-sm mt-1 md:mt-3 text-default-600">
-            {step === "email"
-              ? "Create account with Google or email OTP"
-              : `Enter the 6-digit code sent to ${email}`}
+            {step === "email" ? "" : `Enter the 6-digit code sent to ${email}`}
           </p>
         </div>
 
@@ -242,7 +240,7 @@ export default function LoginCard() {
                 isLoading={loading}
                 type="submit"
               >
-                Send OTP
+                Continue with email
               </Button>
             </form>
           </>
@@ -251,9 +249,9 @@ export default function LoginCard() {
         {step === "otp" && (
           <div className="space-y-4">
             <OTPInput
+              disabled={loading}
               hasError={!!otpError}
               onComplete={handleVerifyOtp}
-              disabled={loading}
             />
             {otpError && (
               <p className="text-sm text-danger-500 text-center">{otpError}</p>
@@ -266,7 +264,7 @@ export default function LoginCard() {
 
             {loading && (
               <div className="flex justify-center">
-                <span className="text-xs md:text-sm text-green-500">
+                <span className="text-xs md:text-sm font-medium shimmer-loading">
                   Verifying, please wait...
                 </span>
               </div>
@@ -315,7 +313,7 @@ export default function LoginCard() {
         )}
 
         <p className="text-center text-xs text-default-600">
-          🔒 Secure & passwordless access
+          🔒 Secure & passwordless
         </p>
       </CardBody>
     </Card>
