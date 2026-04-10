@@ -48,11 +48,13 @@ const JobDetails = ({ job, isLoggedIn }: JobDetailsProps) => {
             lastDate={job.lastDate}
           />
 
-          <div>
-            <span className="text-yellow-600 dark:text-yellow-400 underline underline-offset-4 decoration-dotted decoration-yellow-400/50 text-xs md:text-sm mb-5">
-              🔔 Hint: Save this job to get a reminder before last date.
-            </span>
-          </div>
+          {isLoggedIn && (
+            <div>
+              <span className="text-yellow-600 dark:text-yellow-400 underline underline-offset-4 decoration-dotted decoration-yellow-400/50 text-xs md:text-sm mb-5">
+                🔔 Hint: Save this job to get a reminder before last date.
+              </span>
+            </div>
+          )}
 
           <JobDescription content={job.description} />
           {!isLoggedIn && (
