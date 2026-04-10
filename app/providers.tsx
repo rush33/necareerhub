@@ -9,6 +9,7 @@ import { useRouter } from "next/navigation";
 import { ThemeProvider as NextThemesProvider } from "next-themes";
 
 import { PostHogProvider } from "@/components/PostHogProvider";
+import { PostHogAuthSync } from "@/components/PostHogAuthSync";
 
 export interface ProvidersProps {
   children: React.ReactNode;
@@ -28,6 +29,7 @@ export function Providers({ children, themeProps }: ProvidersProps) {
 
   return (
     <PostHogProvider>
+      <PostHogAuthSync />
       <HeroUIProvider navigate={router.push}>
         <ToastProvider placement="bottom-right" toastOffset={65} />
         <NextThemesProvider {...themeProps}>{children}</NextThemesProvider>

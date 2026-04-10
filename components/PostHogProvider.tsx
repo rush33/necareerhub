@@ -6,11 +6,21 @@ import { useEffect } from "react";
 
 export function PostHogProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
-    posthog.init(process.env.NEXT_PUBLIC_POSTHOG_KEY!, {
-      api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST,
-      ui_host: "https://eu.posthog.com",
+    const key = process.env.NEXT_PUBLIC_POSTHOG_KEY;
+
+    if (!key) return;
+
+    posthog.init(key, {
+      // Use first-party ingestion endpoint (proxied via Next.js rewrites).
+      api_host: "/ingest",
+      ui_host:
+        process.env.NEXT_PUBLIC_POSTHOG_UI_HOST || "https://eu.posthog.com",
       capture_pageview: false,
       capture_pageleave: true,
+      autocapture: true,
+      capture_performance: true,
+      person_profiles: "identified_only",
+      persistence: "localStorage+cookie",
     });
   }, []);
 
