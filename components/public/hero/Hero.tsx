@@ -23,15 +23,15 @@ const Hero = () => {
           </h1>
           <p className="text-sm md:text-base mt-5 text-default-500 text-center leading-relaxed">
             ✉️{" "}
-            <span className="text-fuchsia-400 underline underline-offset-4 decoration-dotted decoration-fuchsia-400/50">
+            <span className="dark:text-fuchsia-400 text-fuchsia-600 underline underline-offset-4 decoration-dotted decoration-fuchsia-400/50">
               Instant email
             </span>{" "}
             when a matching job is posted. <br />⏰{" "}
-            <span className="text-fuchsia-400 underline underline-offset-4 decoration-dotted decoration-fuchsia-400/50">
+            <span className="dark:text-fuchsia-400 text-fuchsia-600 underline underline-offset-4 decoration-dotted decoration-fuchsia-400/50">
               Reminders
             </span>{" "}
             before last date <br />
-            <span className="text-white font-medium underline underline-offset-4 decoration-wavy decoration-fuchsia-500/60">
+            <span className="dark:text-white text-black font-medium underline underline-offset-4 decoration-wavy decoration-fuchsia-500/60">
               so you never miss out.
             </span>
           </p>
