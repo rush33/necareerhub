@@ -18,7 +18,7 @@ export const JobDetailsActionButtons = ({
   // ---------------------------------------------------------
   if (isMobile) {
     return (
-      <div className="grid grid-cols-3 gap-2 pb-18">
+      <div className={`grid grid-cols-3 gap-2 ${isLoggedIn ? "pb-18" : ""}`}>
         <JobSaveButton
           isLoggedIn={isLoggedIn}
           isMobile={isMobile}
