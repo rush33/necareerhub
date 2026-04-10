@@ -1,8 +1,8 @@
 "use client";
 import { BellIcon, BookmarkIcon } from "@heroicons/react/24/outline";
+import Link from "next/link";
 
 import { YellowBanner } from "./YellowBanner";
-import Link from "next/link";
 
 interface StickyDeadlineBannerProps {
   lastDate: string | null;

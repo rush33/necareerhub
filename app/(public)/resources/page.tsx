@@ -1,6 +1,9 @@
-import { Metadata } from "next";
 import Link from "next/link";
-import { BookOpenIcon, AcademicCapIcon, PresentationChartBarIcon } from "@heroicons/react/24/outline";
+import {
+  BookOpenIcon,
+  AcademicCapIcon,
+  PresentationChartBarIcon,
+} from "@heroicons/react/24/outline";
 
 import { title } from "@/components/heroui/primitives";
 

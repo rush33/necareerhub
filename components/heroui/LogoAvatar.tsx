@@ -1,8 +1,5 @@
 import { Avatar, AvatarProps } from "@heroui/avatar";
-import Image from "next/image";
 import { cn } from "@heroui/theme";
-
-import { getOptimizedImage } from "@/utils/helpers";
 
 import { jobAvatar } from "./primitives";
 

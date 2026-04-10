@@ -43,16 +43,16 @@ export default function JobsLayoutClient({
         {/* Mobile Drawer */}
         <MobileFiltersDrawer
           isDrawerOpen={isDrawerOpen}
+          isQualificationVisible={isQualificationVisible}
           isStateVisible={isStateVisible}
           setIsDrawerOpen={setIsDrawerOpen}
-          isQualificationVisible={isQualificationVisible}
         />
 
         <div className="md:mt-10 grid grid-cols-1 lg:grid-cols-4 gap-8">
           <aside className="hidden lg:block lg:col-span-1">
             <JobsFilters
-              isStateVisible={isStateVisible}
               isQualificationVisible={isQualificationVisible}
+              isStateVisible={isStateVisible}
             />
           </aside>
 
