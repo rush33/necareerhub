@@ -43,7 +43,7 @@ export async function generateMetadata({
     .from("jobs")
     .select("*", { count: "exact", head: true })
     .eq("state", state)
-    .eq("qualification", originalQualValue)
+    .eq("min_qualification", originalQualValue)
     .eq("is_active", true);
 
   const hasJobs = (count ?? 0) > 0;
