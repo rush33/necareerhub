@@ -24,7 +24,8 @@ const jobs = [
 export default function JobList() {
   return (
     <div className="rounded-xl border border-neutral-800 overflow-hidden">
-      <table className="w-full text-sm">
+      <div className="overflow-x-auto">
+        <table className="w-full text-sm min-w-[520px]">
         <thead className="bg-neutral-900 text-neutral-400">
           <tr>
             <th className="text-left px-4 py-3">Job Title</th>
@@ -67,6 +68,7 @@ export default function JobList() {
           ))}
         </tbody>
       </table>
+      </div>
     </div>
   );
 }
