@@ -30,20 +30,6 @@ export function useNotifications(userId: string) {
     setIsLoading(false);
   }, [userId, supabase]);
 
-  const markSingleRead = useCallback(
-    async (id: string) => {
-      await supabase
-        .from("notifications")
-        .update({ is_read: true })
-        .eq("id", id);
-      setNotifications((prev) =>
-        prev.map((n) => (n.id === id ? { ...n, is_read: true } : n)),
-      );
-      setUnreadCount((prev) => Math.max(prev - 1, 0));
-    },
-    [supabase],
-  );
-
   const markAllAsRead = useCallback(async () => {
     if (unreadCount === 0) return;
     await supabase
@@ -82,7 +68,6 @@ export function useNotifications(userId: string) {
     notifications,
     unreadCount,
     isLoading,
-    markSingleRead,
     markAllAsRead,
   };
 }

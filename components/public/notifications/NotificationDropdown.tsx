@@ -3,7 +3,6 @@
 import type { Notification } from "@/types/notifications";
 
 import { BellAlertIcon } from "@heroicons/react/24/solid";
-import { CheckIcon } from "@heroicons/react/24/outline";
 import { Button } from "@heroui/button";
 import { Chip } from "@heroui/chip";
 import { Popover, PopoverContent, PopoverTrigger } from "@heroui/popover";
@@ -16,27 +15,36 @@ type Props = {
   notifications: Notification[];
   unreadCount: number;
   isLoading: boolean;
-  markSingleRead: (id: string) => Promise<void>;
-  markAllAsRead: () => Promise<void>;
+  markAllAsRead: () => void;
 };
 
 export function NotificationDropdown({
   notifications,
   unreadCount,
   isLoading,
-  markSingleRead,
   markAllAsRead,
 }: Props) {
   const [isOpen, setIsOpen] = useState(false);
   const unread = notifications.filter((n) => !n.is_read);
   const read = notifications.filter((n) => n.is_read);
 
+  const handleOpenChange = (nextOpen: boolean) => {
+    setIsOpen(nextOpen);
+  };
+
+  const handleClose = () => {
+    if (unreadCount > 0) {
+      markAllAsRead();
+    }
+  };
+
   return (
     <Popover
       isOpen={isOpen}
       offset={12}
       placement="bottom-end"
-      onOpenChange={setIsOpen}
+      onClose={handleClose}
+      onOpenChange={handleOpenChange}
     >
       <PopoverTrigger>
         <Button
@@ -57,7 +65,7 @@ export function NotificationDropdown({
       </PopoverTrigger>
 
       <PopoverContent className="p-0 w-[360px] overflow-hidden rounded-2xl border border-default-200/60 shadow-2xl bg-content1">
-        <Header unreadCount={unreadCount} onMarkAll={markAllAsRead} />
+        <Header unreadCount={unreadCount} />
 
         <ScrollShadow hideScrollBar className="max-h-[420px]">
           {isLoading ? (
@@ -72,7 +80,6 @@ export function NotificationDropdown({
                       isUnread
                       item={item}
                       onClose={() => setIsOpen(false)}
-                      onPress={() => markSingleRead(item.id)}
                     />
                   ))}
                 </Section>
@@ -101,14 +108,7 @@ export function NotificationDropdown({
 }
 
 // Internal sub-components
-
-function Header({
-  unreadCount,
-  onMarkAll,
-}: {
-  unreadCount: number;
-  onMarkAll: () => void;
-}) {
+function Header({ unreadCount }: { unreadCount: number }) {
   return (
     <div className="flex items-center justify-between py-2 border-b border-default-100 w-full pr-2 pl-4">
       <div className="flex items-center gap-2">
@@ -129,15 +129,6 @@ function Header({
           </Chip>
         )}
       </div>
-      <Button
-        className="text-xs text-default-400 hover:text-foreground h-7 px-2"
-        size="sm"
-        startContent={<CheckIcon className="h-3.5 w-3.5" />}
-        variant="light"
-        onPress={onMarkAll}
-      >
-        Mark all read
-      </Button>
     </div>
   );
 }

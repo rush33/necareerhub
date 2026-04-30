@@ -31,9 +31,6 @@ const Hero = () => {
               Reminders
             </span>{" "}
             before last date <br />
-            <span className="dark:text-white text-black font-medium underline underline-offset-4 decoration-wavy decoration-fuchsia-500/60">
-              so you never miss out.
-            </span>
           </p>
           <div className="w-full max-w-3xl mx-auto mt-6">
             <Button
