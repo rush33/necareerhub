@@ -12,7 +12,7 @@ const Logo = () => {
         decoding="async"
         fetchPriority="high"
         height={30}
-        src="/logo-light.png"
+        src="/logo-light.webp"
         width={30}
       />
 
@@ -22,7 +22,7 @@ const Logo = () => {
         decoding="async"
         fetchPriority="high"
         height={30}
-        src="/logo-dark.png"
+        src="/logo-dark.webp"
         width={30}
       />
       <p className="font-bold text-inherit">NE Career Hub</p>
