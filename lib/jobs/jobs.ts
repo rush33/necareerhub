@@ -62,7 +62,7 @@ export async function fetchJobs(
   const nextCursor: Cursor | null =
     hasMore && lastJob
       ? {
-          created_at: isFiltered ? lastJob.last_date : lastJob.created_at,
+          created_at: lastJob.created_at,
           id: lastJob.id,
         }
       : null;
