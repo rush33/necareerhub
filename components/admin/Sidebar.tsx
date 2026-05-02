@@ -9,6 +9,7 @@ import {
   DocumentTextIcon,
   PencilSquareIcon,
   XMarkIcon,
+  ChatBubbleLeftRightIcon,
 } from "@heroicons/react/24/outline";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -23,33 +24,47 @@ const NAV_SECTIONS = [
   {
     label: "Job Listings",
     items: [
-      { href: "/admin/jobs",     label: "All Jobs",        Icon: BriefcaseIcon },
-      { href: "/admin/jobs/new", label: "Add New Job",     Icon: PlusIcon },
+      { href: "/admin/jobs", label: "All Jobs", Icon: BriefcaseIcon },
+      { href: "/admin/jobs/new", label: "Add New Job", Icon: PlusIcon },
     ],
   },
   {
     label: "Departments",
     items: [
-      { href: "/admin/departments",       label: "All Departments",    Icon: BuildingOffice2Icon },
-      { href: "/admin/departments/new",   label: "Add New Department", Icon: PlusIcon },
+      {
+        href: "/admin/departments",
+        label: "All Departments",
+        Icon: BuildingOffice2Icon,
+      },
+      {
+        href: "/admin/departments/new",
+        label: "Add New Department",
+        Icon: PlusIcon,
+      },
     ],
   },
   {
     label: "Blog",
     items: [
-      { href: "/admin/blogs",  label: "Manage Blogs",  Icon: DocumentTextIcon },
-      { href: "/blog/write",   label: "Write a Blog",  Icon: PencilSquareIcon },
+      { href: "/admin/blogs", label: "Manage Blogs", Icon: DocumentTextIcon },
+      { href: "/blog/write", label: "Write a Blog", Icon: PencilSquareIcon },
+    ],
+  },
+  {
+    label: "Community",
+    items: [
+      {
+        href: "/admin/feedback",
+        label: "User Feedback",
+        Icon: ChatBubbleLeftRightIcon,
+      },
     ],
   },
 ];
 
 // ─── Inner content (shared between desktop sidebar and mobile drawer) ─────────
 
-function SidebarContent({
-  onNavigate,
-}: {
-  onNavigate?: () => void;
-}) {
+function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
 
   const linkClass = (href: string) =>
@@ -123,6 +138,7 @@ export default function Sidebar({ mobileOpen, onMobileClose }: SidebarProps) {
     } else {
       document.body.style.overflow = "";
     }
+
     return () => {
       document.body.style.overflow = "";
     };

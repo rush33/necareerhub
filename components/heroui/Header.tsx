@@ -23,6 +23,8 @@ import {
   SunIcon,
   MoonIcon,
   BriefcaseIcon,
+  ChatBubbleLeftRightIcon,
+  HeartIcon,
 } from "@heroicons/react/24/outline";
 import { useTheme } from "next-themes";
 
@@ -83,9 +85,20 @@ export default function Header({ user }: HeaderProps) {
                   linkStyles({ color: "foreground" }),
                   "text-sm data-[active=true]:text-primary data-[active=true]:font-medium",
                 )}
-                href="/about"
+                href="/feedback"
               >
-                About
+                Feedback
+              </NextLink>
+            </NavbarItem>
+            <NavbarItem>
+              <NextLink
+                className={clsx(
+                  linkStyles({ color: "foreground" }),
+                  "text-sm data-[active=true]:text-primary data-[active=true]:font-medium",
+                )}
+                href="/donate"
+              >
+                Donate
               </NextLink>
             </NavbarItem>
           </ul>
@@ -119,9 +132,20 @@ export default function Header({ user }: HeaderProps) {
                   linkStyles({ color: "foreground" }),
                   "text-sm data-[active=true]:text-primary data-[active=true]:font-medium",
                 )}
-                href="/about"
+                href="/feedback"
               >
-                About
+                Feedback
+              </NextLink>
+            </NavbarItem>
+            <NavbarItem>
+              <NextLink
+                className={clsx(
+                  linkStyles({ color: "foreground" }),
+                  "text-sm data-[active=true]:text-primary data-[active=true]:font-medium",
+                )}
+                href="/donate"
+              >
+                Donate
               </NextLink>
             </NavbarItem>
           </ul>
@@ -199,6 +223,28 @@ export default function Header({ user }: HeaderProps) {
               >
                 <QuestionMarkCircleIcon className="w-6 h-6" />
                 About Us
+              </NextLink>
+            </NavbarMenuItem>
+
+            <NavbarMenuItem>
+              <NextLink
+                className="flex items-center gap-3 w-full py-3 px-2 rounded-xl text-foreground transition-all duration-200 text-lg font-medium"
+                href="/feedback"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                <ChatBubbleLeftRightIcon className="w-6 h-6" />
+                Feedback
+              </NextLink>
+            </NavbarMenuItem>
+
+            <NavbarMenuItem>
+              <NextLink
+                className="flex items-center gap-3 w-full py-3 px-2 rounded-xl text-foreground transition-all duration-200 text-lg font-medium"
+                href="/donate"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                <HeartIcon className="w-6 h-6" />
+                Donate
               </NextLink>
             </NavbarMenuItem>
 
