@@ -5,6 +5,7 @@ import { Card, CardBody, CardHeader } from "@heroui/card";
 import { Button } from "@heroui/button";
 import { Progress } from "@heroui/progress";
 import { Checkbox } from "@heroui/checkbox";
+import { usePostHog } from "posthog-js/react";
 
 import {
   JOB_CATEGORIES,
@@ -15,6 +16,7 @@ import { PreferencesPageProps } from "@/types/onboarding";
 import { savePreferences } from "./actions";
 
 export default function PreferencesPage({ userName }: PreferencesPageProps) {
+  const posthog = usePostHog();
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
   const [error, setError] = useState("");
   const [isPending, startTransition] = useTransition();
@@ -39,6 +41,11 @@ export default function PreferencesPage({ userName }: PreferencesPageProps) {
 
       if (result?.error) {
         setError(result.error);
+      } else {
+        posthog.capture("onboarding_completed", {
+          categories: selectedCategories,
+          category_count: selectedCategories.length,
+        });
       }
     });
   }

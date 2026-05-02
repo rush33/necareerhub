@@ -89,19 +89,15 @@ export function queryJobs(
     .order("id", { ascending: false });
 
   if (cursor) {
-    if (isFiltered) {
-      query = query.or(
-        `last_date.gt.${cursor.created_at},and(last_date.eq.${cursor.created_at},id.lt.${cursor.id})`,
-      );
-    } else {
-      query = query.or(
-        `created_at.lt.${cursor.created_at},and(created_at.eq.${cursor.created_at},id.lt.${cursor.id})`,
-      );
-    }
+    query = query.or(
+      `created_at.lt.${cursor.created_at},and(created_at.eq.${cursor.created_at},id.lt.${cursor.id})`,
+    );
   }
 
   if (excludeIds.length > 0) {
-    query = query.not("id", "in", `(${excludeIds.join(",")})`);
+    const formattedIds = excludeIds.map((id) => `"${id}"`).join(",");
+
+    query = query.not("id", "in", `(${formattedIds})`);
   }
 
   query = applyFilters(query, params);

@@ -45,6 +45,8 @@ export function useNotifications(userId: string) {
     if (!userId) return;
     fetchNotifications();
 
+    /*
+    // Realtime subscription kept for future use.
     // unique id per subscription instance to avoid name collision
     const channelId = `notifications:${userId}:${crypto.randomUUID()}`;
 
@@ -58,9 +60,13 @@ export function useNotifications(userId: string) {
         },
       )
       .subscribe();
+    */
 
     return () => {
+      /*
+      // Re-enable when moving back to realtime notifications.
       supabase.removeChannel(channel);
+      */
     };
   }, [userId, supabase, fetchNotifications]);
 

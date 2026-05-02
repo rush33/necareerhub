@@ -13,6 +13,10 @@ const nextConfig = {
         destination: `${posthogHost}/static/:path*`,
       },
       {
+        source: "/ingest/array/:path*",
+        destination: `${posthogHost}/array/:path*`,
+      },
+      {
         source: "/ingest/:path*",
         destination: `${posthogHost}/:path*`,
       },
