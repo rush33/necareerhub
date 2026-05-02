@@ -10,6 +10,7 @@ import {
 import { Button } from "@heroui/button";
 import { useRef } from "react";
 import { ChevronDownIcon } from "@heroicons/react/24/outline";
+import { useRouter } from "next/navigation";
 
 import { ThemeSwitch } from "@/components/heroui/theme-switch";
 
@@ -24,6 +25,7 @@ export function NavbarProfileDropdown({
   avatar,
   onLogout,
 }: NavbarProfileDropdownProps) {
+  const router = useRouter();
   const switchRef = useRef<HTMLInputElement>(null);
 
   const initials = userName
@@ -81,6 +83,22 @@ export function NavbarProfileDropdown({
               <ThemeSwitch ref={switchRef} />
             </div>
           </div>
+        </DropdownItem>
+
+        <DropdownItem
+          key="feedback"
+          className="sm:hidden"
+          onPress={() => router.push("/feedback")}
+        >
+          Feedback
+        </DropdownItem>
+
+        <DropdownItem
+          key="donate"
+          className="sm:hidden"
+          onPress={() => router.push("/donate")}
+        >
+          Donate
         </DropdownItem>
 
         <DropdownItem key="logout" color="danger" onPress={handleLogout}>
