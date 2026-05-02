@@ -5,10 +5,12 @@ import { Button } from "@heroui/button";
 import { Input } from "@heroui/input";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useRef, useState } from "react";
+import { usePostHog } from "posthog-js/react";
 
 import { MIN_SEARCH_LENGTH } from "@/lib/constants/constants";
 
 const JobsSearchbar = () => {
+  const posthog = usePostHog();
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -39,6 +41,7 @@ const JobsSearchbar = () => {
     router.push(`/?${params.toString()}`, { scroll: false });
     lastSubmittedRef.current = trimmed;
     setIsError(false);
+    if (trimmed) posthog.capture("jobs_searched", { query: trimmed });
   }
 
   function handleClearIfEmpty(nextValue: string) {

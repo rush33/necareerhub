@@ -7,6 +7,7 @@ import { Card, CardBody } from "@heroui/card";
 import { Divider } from "@heroui/divider";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import { Button } from "@heroui/button";
+import { usePostHog } from "posthog-js/react";
 
 import StateFilter from "./StateFilter";
 import JobCategoryFilter from "./JobCategoryFilter";
@@ -19,6 +20,7 @@ const JobsFilters = ({
   isStateVisible: boolean;
   isQualificationVisible: boolean;
 }) => {
+  const posthog = usePostHog();
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -44,6 +46,7 @@ const JobsFilters = ({
     router.replace(query ? `${pathname}?${query}` : pathname, {
       scroll: false,
     });
+    posthog.capture("jobs_filter_cleared");
   };
 
   return (
