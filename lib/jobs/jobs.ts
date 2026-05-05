@@ -7,16 +7,11 @@ import {
   JobSearchParams,
   ReelWithJob,
 } from "@/types/job";
-import { DbSavedJobRow } from "@/types/db";
+import { DbReelJobRow, DbSavedJobRow } from "@/types/db";
 
 import { PAGE_SIZE } from "../constants/constants";
 
-import {
-  DbReelJobRow,
-  queryExpiringJobs,
-  queryJobs,
-  queryJobsFromReels,
-} from "./queryJobs";
+import { queryExpiringJobs, queryJobs, queryJobsFromReels } from "./queryJobs";
 import { mapJobDetails, mapToJobCardWithAuth } from "./mappers";
 
 export type ViewMode = "home" | "state" | "filtered";
@@ -198,6 +193,7 @@ export async function fetchJobsFromReels(): Promise<{
   if (error) {
     // eslint-disable-next-line no-console
     console.log("Reels jobs fetch error:", error.message);
+
     return { reels: [], error: error.message };
   }
 
