@@ -16,6 +16,7 @@ export interface JobCardProps {
   title: string;
   slug: string;
   category: string;
+  state: string;
   lastDate: string;
   createdAt: string;
   departmentName: string;
@@ -38,6 +39,24 @@ export interface JobListingProps {
   hasMore: boolean;
   searchParams: JobSearchParams;
   expiringJobs: JobCardProps[];
+  viewMode: "home" | "state" | "filtered";
+  currentState?: string;
+}
+
+export interface ReelJob {
+  id: string;
+  title: string;
+  slug: string;
+  company: string | null;
+  location: string | null;
+  url: string | null;
+  description: string | null;
+}
+
+export interface ReelWithJob {
+  id: string;
+  created_at: string;
+  jobs: ReelJob;
 }
 
 export type LabelledLink = {
@@ -77,6 +96,8 @@ export type JobsLayoutProps = {
 export type JobsResultProps = {
   searchParams: JobSearchParams;
   isGuest: boolean;
+  initialViewMode: "home" | "state";
+  currentState?: string;
 };
 export type JobSearchParams = {
   q?: string;
@@ -176,4 +197,4 @@ export type SessionUser = {
   avatar: string;
 } | null;
 
-export type Cursor = { created_at: string; id: string };
+export type Cursor = { created_at: string; id: string; state?: string };

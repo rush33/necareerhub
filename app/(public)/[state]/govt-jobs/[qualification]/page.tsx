@@ -124,7 +124,12 @@ export default async function StateQualificationPage({
         isStateVisible={false}
       >
         <Suspense key={suspenseKey} fallback={<JobListingsSkeleton />}>
-          <JobsResult isGuest={!session} searchParams={mergedParams} />
+          <JobsResult
+            currentState={state}
+            initialViewMode="state"
+            isGuest={!session}
+            searchParams={mergedParams}
+          />
         </Suspense>
       </JobsLayoutClient>
       <StickyAlertsBanner isGuest={!session} state={stateName} />

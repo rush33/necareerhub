@@ -9,16 +9,18 @@ import JobCard from "./JobCard";
 
 export function MainJobsSection({
   jobs,
-  hasExpiring,
+  hasExpiring = false,
   isGuest,
   stateName,
   qualificationLabel,
+  sectionTitle,
 }: {
   jobs: JobCardProps[];
-  hasExpiring: boolean;
+  hasExpiring?: boolean;
   isGuest: boolean;
   stateName: string;
   qualificationLabel?: string;
+  sectionTitle?: string;
 }) {
   const shouldRenderCtaAfterCard = (index: number, total: number) => {
     if (!isGuest || total === 0) return false;
@@ -33,6 +35,13 @@ export function MainJobsSection({
 
   return (
     <>
+      {sectionTitle && (
+        <div className="flex items-center gap-3">
+          <span className="text-md md:text-lg font-semibold text-default-500">
+            {sectionTitle}
+          </span>
+        </div>
+      )}
       {hasExpiring && (
         <div className="flex items-center gap-3">
           <span className="text-md md:text-lg font-semibold text-default-500">

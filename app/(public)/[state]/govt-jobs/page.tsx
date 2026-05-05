@@ -61,7 +61,12 @@ export default async function StateJobsPage({
       <StateIntro state={stateName} />
       <JobsLayoutClient isSearchVisible={false} isStateVisible={false}>
         <Suspense key={suspenseKey} fallback={<JobListingsSkeleton />}>
-          <JobsResult isGuest={!session} searchParams={mergedParams} />
+          <JobsResult
+            currentState={state}
+            initialViewMode="state"
+            isGuest={!session}
+            searchParams={mergedParams}
+          />
         </Suspense>
       </JobsLayoutClient>
       <StickyAlertsBanner isGuest={!session} state={stateName} />

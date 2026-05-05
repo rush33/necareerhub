@@ -2,7 +2,7 @@ import { SupabaseClient } from "@supabase/supabase-js";
 
 import { Database } from "@/database.types";
 import { Cursor, JobCardProps, JobSearchParams } from "@/types/job";
-import { getQualificationRank, hasActiveFilters } from "@/utils/helpers";
+import { getQualificationRank } from "@/utils/helpers";
 
 import {
   EXPIRING_DAYS,
@@ -17,6 +17,7 @@ const JOB_SELECT = `
   slug,
   title,
   category,
+  state,
   last_date,
   created_at,
   is_active,
@@ -75,23 +76,35 @@ export function queryJobs(
   params: JobSearchParams,
   excludeIds: string[],
   cursor: Cursor | undefined,
+  prioritizeStateResults = false,
 ) {
-  const isFiltered = hasActiveFilters(params);
-
   let query = supabase
     .from("jobs")
     .select(JOB_SELECT, { count: "exact", head: false })
     .eq("is_active", true)
     .limit(PAGE_SIZE + 1);
 
-  query = query
-    .order("created_at", { ascending: false })
-    .order("id", { ascending: false });
+  if (prioritizeStateResults) {
+    query = query
+      .order("state", { ascending: false })
+      .order("created_at", { ascending: false })
+      .order("id", { ascending: false });
+  } else {
+    query = query
+      .order("created_at", { ascending: false })
+      .order("id", { ascending: false });
+  }
 
   if (cursor) {
-    query = query.or(
-      `created_at.lt.${cursor.created_at},and(created_at.eq.${cursor.created_at},id.lt.${cursor.id})`,
-    );
+    if (prioritizeStateResults && cursor.state) {
+      query = query.or(
+        `state.lt.${cursor.state},and(state.eq.${cursor.state},created_at.lt.${cursor.created_at}),and(state.eq.${cursor.state},created_at.eq.${cursor.created_at},id.lt.${cursor.id})`,
+      );
+    } else {
+      query = query.or(
+        `created_at.lt.${cursor.created_at},and(created_at.eq.${cursor.created_at},id.lt.${cursor.id})`,
+      );
+    }
   }
 
   if (excludeIds.length > 0) {
@@ -103,6 +116,15 @@ export function queryJobs(
   query = applyFilters(query, params);
 
   return query;
+}
+
+export function queryJobsFromReels(supabase: SupabaseClient<Database>) {
+  return supabase
+    .from("ig_reels")
+    .select(
+      "id, created_at, job_id, jobs!ig_reels_job_id_fkey(id, title, slug)",
+    )
+    .order("created_at", { ascending: false });
 }
 
 export async function queryExpiringJobs(
