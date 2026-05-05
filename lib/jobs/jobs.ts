@@ -5,19 +5,28 @@ import {
   JobCardProps,
   JobDetails,
   JobSearchParams,
+  ReelWithJob,
 } from "@/types/job";
 import { DbSavedJobRow } from "@/types/db";
-import { hasActiveFilters } from "@/utils/helpers";
 
 import { PAGE_SIZE } from "../constants/constants";
 
-import { queryExpiringJobs, queryJobs } from "./queryJobs";
+import {
+  DbReelJobRow,
+  queryExpiringJobs,
+  queryJobs,
+  queryJobsFromReels,
+} from "./queryJobs";
 import { mapJobDetails, mapToJobCardWithAuth } from "./mappers";
+
+export type ViewMode = "home" | "state" | "filtered";
 
 export async function fetchJobs(
   params: JobSearchParams,
   cursor?: Cursor,
+  initialViewMode: "home" | "state" = "home",
 ): Promise<{
+  viewMode: ViewMode;
   jobs: JobCardProps[];
   expiringJobs: JobCardProps[];
   hasMore: boolean;
@@ -28,28 +37,47 @@ export async function fetchJobs(
     data: { session },
   } = await supabase.auth.getSession();
   const isLoggedIn = !!session;
-  const isFiltered = hasActiveFilters(params);
+  const hasStateFilter = Boolean(params.state && params.state !== "all");
+  const hasOtherFilters = Boolean(
+    params.q ||
+      params.category ||
+      (params.qualification && params.qualification !== "all"),
+  );
+  const shouldUseFilteredMode =
+    hasOtherFilters || (initialViewMode === "home" && hasStateFilter);
+  const mode: ViewMode = shouldUseFilteredMode ? "filtered" : initialViewMode;
+  const shouldPrioritizeStateResults = mode === "state" && hasStateFilter;
 
-  // Query 1 — only on unfiltered first load
   let expiringJobs: JobCardProps[] = [];
   let excludeIds: string[] = [];
 
-  if (!isFiltered && !cursor) {
+  if (mode === "home" && !cursor) {
     const result = await queryExpiringJobs(supabase, isLoggedIn);
 
     expiringJobs = result.jobs;
     excludeIds = result.ids;
-  } else if (!isFiltered && cursor) {
+  } else if (mode === "home" && cursor) {
     const result = await queryExpiringJobs(supabase, isLoggedIn);
 
     excludeIds = result.ids;
   }
 
-  // Query 2 — always runs
-  const { data, error } = await queryJobs(supabase, params, excludeIds, cursor);
+  const { data, error } = await queryJobs(
+    supabase,
+    params,
+    excludeIds,
+    cursor,
+    shouldPrioritizeStateResults,
+  );
 
   if (error || !data) {
-    return { jobs: [], expiringJobs, hasMore: false, nextCursor: null };
+    return {
+      viewMode: mode,
+      jobs: [],
+      expiringJobs,
+      hasMore: false,
+      nextCursor: null,
+    };
   }
 
   const hasMore = data.length > PAGE_SIZE;
@@ -64,10 +92,17 @@ export async function fetchJobs(
       ? {
           created_at: lastJob.created_at,
           id: lastJob.id,
+          state: shouldPrioritizeStateResults ? lastJob.state : undefined,
         }
       : null;
 
-  return { jobs, expiringJobs, hasMore: nextCursor !== null, nextCursor };
+  return {
+    viewMode: mode,
+    jobs,
+    expiringJobs,
+    hasMore: nextCursor !== null,
+    nextCursor,
+  };
 }
 
 export async function fetchJobBySlug({
@@ -128,6 +163,7 @@ export async function getSavedJobs() {
         slug,
         title,
         category,
+        state,
         last_date,
         created_at,
         is_active,
@@ -149,6 +185,41 @@ export async function getSavedJobs() {
       savedAt: row.saved_at,
       job: mapToJobCardWithAuth(row.jobs!, { isLoggedIn: true, isSaved: true }),
     }));
+}
+
+export async function fetchJobsFromReels(): Promise<{
+  reels: ReelWithJob[];
+  error: string | null;
+}> {
+  const supabase = await createServerSupabaseClient();
+  const { data, error } =
+    await queryJobsFromReels(supabase).overrideTypes<DbReelJobRow[]>();
+
+  if (error) {
+    // eslint-disable-next-line no-console
+    console.log("Reels jobs fetch error:", error.message);
+    return { reels: [], error: error.message };
+  }
+
+  const reels: ReelWithJob[] = (data || [])
+    .map((row) => {
+      const nestedJob = Array.isArray(row.jobs) ? row.jobs[0] : row.jobs;
+
+      if (!nestedJob?.id || !nestedJob.slug || !nestedJob.title) return null;
+
+      return {
+        id: row.id,
+        created_at: row.created_at,
+        jobs: {
+          id: nestedJob.id,
+          title: nestedJob.title,
+          slug: nestedJob.slug,
+        },
+      };
+    })
+    .filter((item): item is ReelWithJob => item !== null);
+
+  return { reels, error: null };
 }
 
 export function mergeStateIntoSearchParams(

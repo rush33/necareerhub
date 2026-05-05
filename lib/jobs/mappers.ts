@@ -28,6 +28,7 @@ export function mapToJobCardWithAuth(
     slug: job.slug,
     title: job.title,
     category: job.category,
+    state: job.state,
     lastDate: job.last_date,
     isActive: job.is_active,
     isLoggedIn,

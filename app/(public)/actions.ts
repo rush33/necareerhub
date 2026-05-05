@@ -6,6 +6,7 @@ import { Cursor, JobSearchParams } from "@/types/job";
 export async function loadMoreJobs(
   searchParams: JobSearchParams,
   cursor: Cursor,
+  initialViewMode: "home" | "state",
 ) {
-  return fetchJobs(searchParams, cursor);
+  return fetchJobs(searchParams, cursor, initialViewMode);
 }

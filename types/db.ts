@@ -16,6 +16,7 @@ export type DbJobCardRow = {
   slug: string;
   title: string;
   category: string;
+  state: string;
   last_date: string;
   created_at: string;
   is_active: boolean;
@@ -70,4 +71,29 @@ export type DbJobDetails = {
     image_url: string;
   } | null;
   saved_jobs: { job_id: string }[];
+};
+
+export type DbReelJobRow = {
+  id: string;
+  created_at: string;
+  jobs:
+    | {
+        id: string;
+        title: string | null;
+        slug: string | null;
+        company: string | null;
+        location: string | null;
+        url: string | null;
+        description: string | null;
+      }
+    | {
+        id: string;
+        title: string | null;
+        slug: string | null;
+        company: string | null;
+        location: string | null;
+        url: string | null;
+        description: string | null;
+      }[]
+    | null;
 };

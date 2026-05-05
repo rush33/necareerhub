@@ -6,18 +6,25 @@ import JobsListings from "./JobsListings";
 export default async function JobsResult({
   searchParams,
   isGuest,
+  initialViewMode,
+  currentState,
 }: JobsResultProps) {
-  const { jobs, hasMore, expiringJobs, nextCursor } =
-    await fetchJobs(searchParams);
+  const { jobs, hasMore, expiringJobs, nextCursor, viewMode } = await fetchJobs(
+    searchParams,
+    undefined,
+    initialViewMode,
+  );
 
   return (
     <JobsListings
+      currentState={currentState}
       expiringJobs={expiringJobs}
       hasMore={hasMore}
       initialCursor={nextCursor ?? null}
       isGuest={isGuest}
       jobs={jobs}
       searchParams={searchParams}
+      viewMode={viewMode}
     />
   );
 }

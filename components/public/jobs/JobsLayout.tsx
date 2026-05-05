@@ -17,7 +17,12 @@ export default async function JobsLayout({ searchParams }: JobsLayoutProps) {
   return (
     <JobsLayoutClient>
       <Suspense key={suspenseKey} fallback={<JobListingsSkeleton />}>
-        <JobsResult isGuest={!session} searchParams={searchParams} />
+        <JobsResult
+          currentState="all"
+          initialViewMode="home"
+          isGuest={!session}
+          searchParams={searchParams}
+        />
       </Suspense>
     </JobsLayoutClient>
   );
