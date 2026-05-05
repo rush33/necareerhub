@@ -21,6 +21,14 @@ export const metadata: Metadata = {
       "Browse jobs shared on our reels and choose the one you want to view in detail.",
     url: pageUrl,
     type: "website",
+    images: [
+      {
+        url: "https://bawriuwufiehjzgdfyev.supabase.co/storage/v1/object/public/metadata-images/opengraph.png",
+        width: 1200,
+        height: 630,
+        alt: "NE Career Hub Preview",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
