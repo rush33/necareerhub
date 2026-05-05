@@ -56,6 +56,7 @@ export default function BottomNavbar() {
                   : "text-default-400 hover:text-default-300",
               )}
               href={href}
+              prefetch={false}
             >
               <Icon className="h-5 w-5 stroke-[1.7]" />
               <span className="text-[10px] font-medium tracking-wide">

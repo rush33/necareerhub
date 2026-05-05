@@ -5,7 +5,7 @@ import NextLink from "next/link";
 
 const Logo = () => {
   return (
-    <NextLink className="flex items-center gap-1" href="/">
+    <NextLink className="flex items-center gap-1" href="/" prefetch={false}>
       <img
         alt="NE Career Hub logo"
         className="block dark:hidden h-[30px] w-[30px]"

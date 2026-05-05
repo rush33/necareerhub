@@ -11,13 +11,12 @@ export function PostHogProvider({ children }: { children: React.ReactNode }) {
     if (!key) return;
 
     posthog.init(key, {
-      // Use first-party ingestion endpoint (proxied via Next.js rewrites).
-      api_host: "/ingest",
+      api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST || "https://us.i.posthog.com",
       ui_host:
         process.env.NEXT_PUBLIC_POSTHOG_UI_HOST || "https://eu.posthog.com",
       capture_pageview: false,
       capture_pageleave: true,
-      autocapture: true,
+      autocapture: false,
       capture_performance: true,
       person_profiles: "identified_only",
       persistence: "localStorage+cookie",

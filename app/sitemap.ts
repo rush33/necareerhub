@@ -4,8 +4,8 @@ import { STATES_SLUGS } from "@/lib/constants/states";
 import { QUALIFICATIONS } from "@/lib/constants/qualifications";
 import { createServiceClient } from "@/lib/supabase/service";
 
-// Cache the sitemap for 1 hour (3600 seconds) to save database reads
-export const revalidate = 3600;
+// Cache sitemap for 24 hours to reduce bot-triggered ISR churn
+export const revalidate = 86400;
 
 const BASE = process.env.NEXT_PUBLIC_SITE_URL!;
 
@@ -22,7 +22,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     {
       url: BASE,
       lastModified: new Date(),
-      changeFrequency: "hourly",
+      changeFrequency: "daily",
       priority: 1,
     },
     {
@@ -67,7 +67,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     statePages.push({
       url: `${BASE}/${s.slug}-govt-jobs`,
       lastModified: stateLastModified,
-      changeFrequency: "hourly",
+      changeFrequency: "daily",
       priority: 0.9,
     });
 

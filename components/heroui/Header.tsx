@@ -75,6 +75,7 @@ export default function Header({ user }: HeaderProps) {
                   "text-sm data-[active=true]:text-primary data-[active=true]:font-medium",
                 )}
                 href="/blog"
+                prefetch={false}
               >
                 Blog
               </NextLink>
@@ -86,6 +87,7 @@ export default function Header({ user }: HeaderProps) {
                   "text-sm data-[active=true]:text-primary data-[active=true]:font-medium",
                 )}
                 href="/feedback"
+                prefetch={false}
               >
                 Feedback
               </NextLink>
@@ -97,6 +99,7 @@ export default function Header({ user }: HeaderProps) {
                   "text-sm data-[active=true]:text-primary data-[active=true]:font-medium",
                 )}
                 href="/donate"
+                prefetch={false}
               >
                 Donate
               </NextLink>
@@ -111,6 +114,7 @@ export default function Header({ user }: HeaderProps) {
                   "text-sm data-[active=true]:text-primary data-[active=true]:font-medium",
                 )}
                 href="/saved"
+                prefetch={false}
               >
                 Saved Jobs
               </NextLink>
@@ -122,6 +126,7 @@ export default function Header({ user }: HeaderProps) {
                   "text-sm data-[active=true]:text-primary data-[active=true]:font-medium",
                 )}
                 href="/resources"
+                prefetch={false}
               >
                 Resources
               </NextLink>
@@ -133,6 +138,7 @@ export default function Header({ user }: HeaderProps) {
                   "text-sm data-[active=true]:text-primary data-[active=true]:font-medium",
                 )}
                 href="/feedback"
+                prefetch={false}
               >
                 Feedback
               </NextLink>
@@ -144,6 +150,7 @@ export default function Header({ user }: HeaderProps) {
                   "text-sm data-[active=true]:text-primary data-[active=true]:font-medium",
                 )}
                 href="/donate"
+                prefetch={false}
               >
                 Donate
               </NextLink>
@@ -177,6 +184,7 @@ export default function Header({ user }: HeaderProps) {
                 as={NextLink}
                 className="text-white font-medium bg-violet-500"
                 href="/login"
+                prefetch={false}
                 size="sm"
                 variant="shadow"
               >
@@ -197,6 +205,7 @@ export default function Header({ user }: HeaderProps) {
               <NextLink
                 className="flex items-center gap-3 w-full py-3 px-2 rounded-xl text-foreground transition-all duration-200 text-lg font-medium"
                 href="/"
+                prefetch={false}
                 onClick={() => setIsMenuOpen(false)}
               >
                 <BriefcaseIcon className="w-6 h-6" />
@@ -208,6 +217,7 @@ export default function Header({ user }: HeaderProps) {
               <NextLink
                 className="flex items-center gap-3 w-full py-3 px-2 rounded-xl text-foreground transition-all duration-200 text-lg font-medium"
                 href="/blog"
+                prefetch={false}
                 onClick={() => setIsMenuOpen(false)}
               >
                 <BookOpenIcon className="w-6 h-6" />
@@ -219,6 +229,7 @@ export default function Header({ user }: HeaderProps) {
               <NextLink
                 className="flex items-center gap-3 w-full py-3 px-2 rounded-xl text-foreground transition-all duration-200 text-lg font-medium"
                 href="/about"
+                prefetch={false}
                 onClick={() => setIsMenuOpen(false)}
               >
                 <QuestionMarkCircleIcon className="w-6 h-6" />
@@ -230,6 +241,7 @@ export default function Header({ user }: HeaderProps) {
               <NextLink
                 className="flex items-center gap-3 w-full py-3 px-2 rounded-xl text-foreground transition-all duration-200 text-lg font-medium"
                 href="/feedback"
+                prefetch={false}
                 onClick={() => setIsMenuOpen(false)}
               >
                 <ChatBubbleLeftRightIcon className="w-6 h-6" />
@@ -241,6 +253,7 @@ export default function Header({ user }: HeaderProps) {
               <NextLink
                 className="flex items-center gap-3 w-full py-3 px-2 rounded-xl text-foreground transition-all duration-200 text-lg font-medium"
                 href="/donate"
+                prefetch={false}
                 onClick={() => setIsMenuOpen(false)}
               >
                 <HeartIcon className="w-6 h-6" />
