@@ -1,4 +1,4 @@
-export const revalidate = 86400;
+// export const revalidate = 86400;
 
 import BrowseByStates from "@/components/public/brose-states/BrowseByStates";
 import FloatingCTAClient from "@/components/public/cta/FloatingCTAClient";

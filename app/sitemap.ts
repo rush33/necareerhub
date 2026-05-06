@@ -5,7 +5,7 @@ import { QUALIFICATIONS } from "@/lib/constants/qualifications";
 import { createServiceClient } from "@/lib/supabase/service";
 
 // Cache sitemap for 24 hours to reduce bot-triggered ISR churn
-export const revalidate = 86400;
+// export const revalidate = 86400;
 
 const BASE = process.env.NEXT_PUBLIC_SITE_URL!;
 
