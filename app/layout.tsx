@@ -18,6 +18,9 @@ export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL || "https://necareerhub.in",
   ),
+  other: {
+    "google-adsense-account": "ca-pub-5443883642969751",
+  },
   title: {
     default: "NE Career Hub | Discover Govt Jobs Across Northeast India",
     template: "%s | NE Career Hub",
@@ -54,7 +57,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     images: [
       {
-        url: "https://bawriuwufiehjzgdfyev.supabase.co/storage/v1/object/public/metadata-images/opengraph.png",
+        url: "https://bawriuwufiehjzgdfyev.supabase.co/storage/v1/object/public/FF-images/opengraph.png",
         width: 1200,
         height: 630,
         alt: "NE Career Hub Preview",
