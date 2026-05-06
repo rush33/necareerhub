@@ -2,11 +2,12 @@
 
 import { useState } from "react";
 import { Button } from "@heroui/button";
-import { AdjustmentsHorizontalIcon } from "@heroicons/react/24/outline";
+import { ChevronRightIcon } from "@heroicons/react/24/outline";
 
 import MobileFiltersDrawer from "@/components/heroui/MobileFiltersDrawer";
 
 import JobsFilters from "../filters/JobsFilters";
+import QuickStatePills from "../filters/QuickStatePills";
 
 import JobsSearchbar from "./JobsSearchbar";
 
@@ -28,18 +29,20 @@ export default function JobsLayoutClient({
       {isSearchVisible && <JobsSearchbar />}
 
       <div className="max-w-7xl mx-auto px-0.5 sm:px-6 lg:px-8">
-        {/* Filter Toggle for Mobile */}
-        <div className="lg:hidden mt-6 mb-4">
+        {/* Filter row for Mobile */}
+        <div className="lg:hidden mt-6 mb-4 flex items-center gap-3">
           <Button
-            className="bg-content1 border border-default-100"
+            className="bg-content1 border border-default-100 shrink-0"
+            endContent={<ChevronRightIcon className="w-4 h-4" />}
             radius="lg"
-            startContent={<AdjustmentsHorizontalIcon className="w-5 h-5" />}
             variant="bordered"
             onPress={() => setIsDrawerOpen(true)}
           >
             Job Filters
           </Button>
+          {isStateVisible && <QuickStatePills className="flex-1" />}
         </div>
+
         {/* Mobile Drawer */}
         <MobileFiltersDrawer
           isDrawerOpen={isDrawerOpen}
@@ -56,8 +59,15 @@ export default function JobsLayoutClient({
             />
           </aside>
 
-          {/* Server-rendered jobs go here */}
-          {children}
+          <div className="lg:col-span-3 space-y-6">
+            {isStateVisible && (
+              <div className="hidden lg:block">
+                <QuickStatePills />
+              </div>
+            )}
+            {/* Server-rendered jobs go here */}
+            {children}
+          </div>
         </div>
       </div>
     </section>
