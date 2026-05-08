@@ -50,7 +50,7 @@ export const ApplyButton = ({
               openGuestGate(applyUrl[0].url);
             }}
           >
-            Apply
+            {applyUrl[0].label ?? "Apply"}
           </Button>
           <ApplyGateModal
             isOpen={isGateOpen}

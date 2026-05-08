@@ -8,6 +8,7 @@ import NotFound from "@/components/public/not-found/NotFound";
 import { generateExcerpt } from "@/lib/seo/seo";
 import AlertsCTA from "@/components/public/jobs/AlertsCTA";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
+import AdBanner from "@/components/public/banner/AdBanner";
 
 export async function generateMetadata({
   params,
@@ -111,6 +112,9 @@ export default async function BlogPage({ params }: BlogPageProps) {
           <AlertsCTA state="" />
         </div>
       )}
+      <div className="my-5 max-w-3xl">
+        <AdBanner />
+      </div>
     </>
   );
 }
