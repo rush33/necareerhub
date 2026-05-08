@@ -28,7 +28,7 @@ export default function StickyAlertsBanner({
 
       const scrollProgress = window.scrollY / scrollableHeight;
 
-      setIsVisible(scrollProgress >= 0.5);
+      setIsVisible(scrollProgress >= 0.1);
     };
 
     updateVisibility();
