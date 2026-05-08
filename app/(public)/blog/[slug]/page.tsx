@@ -112,7 +112,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
           <AlertsCTA state="" />
         </div>
       )}
-      <div className="my-5 max-w-3xl">
+      <div className="md-5 md:mb-10">
         <AdBanner />
       </div>
     </>
