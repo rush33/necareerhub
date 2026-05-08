@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import Script from "next/script";
 
 export const metadata: Metadata = {
   title: "NE Career Hub Blog – Application Guides & Exam Tips",
@@ -14,5 +15,16 @@ export default function BlogLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <section className="mt-3">{children}</section>;
+  return (
+    <>
+      <Script
+        async
+        crossOrigin="anonymous"
+        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5443883642969751"
+        strategy="beforeInteractive"
+      />
+      {/* <script>(adsbygoogle = window.adsbygoogle || []).push({});</cript> */}
+      <section className="mt-3">{children}</section>
+    </>
+  );
 }
