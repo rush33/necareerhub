@@ -1,8 +1,6 @@
 import "@/styles/globals.css";
 import clsx from "clsx";
 import { Metadata } from "next";
-import { Analytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import { GoogleAnalytics } from "@next/third-parties/google";
 
 import { fontSans } from "@/config/fonts";
@@ -120,8 +118,6 @@ export default async function RootLayout({
           {children}
         </Providers>
 
-        <Analytics />
-        <SpeedInsights />
         {gaId ? <GoogleAnalytics gaId={gaId} /> : null}
       </body>
     </html>
