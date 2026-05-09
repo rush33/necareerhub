@@ -52,9 +52,7 @@ export async function fetchJobs(
     expiringJobs = result.jobs;
     excludeIds = result.ids;
   } else if (mode === "home" && cursor) {
-    const result = await queryExpiringJobs(supabase, isLoggedIn);
-
-    excludeIds = result.ids;
+    excludeIds = cursor.excludeIds ?? [];
   }
 
   const { data, error } = await queryJobs(
@@ -88,6 +86,7 @@ export async function fetchJobs(
           created_at: lastJob.created_at,
           id: lastJob.id,
           state: shouldPrioritizeStateResults ? lastJob.state : undefined,
+          excludeIds: excludeIds.length > 0 ? excludeIds : undefined,
         }
       : null;
 

@@ -197,4 +197,9 @@ export type SessionUser = {
   avatar: string;
 } | null;
 
-export type Cursor = { created_at: string; id: string; state?: string };
+export type Cursor = {
+  created_at: string;
+  id: string;
+  state?: string;
+  excludeIds?: string[];
+};
