@@ -6,7 +6,6 @@ import { addToast } from "@heroui/toast";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { useState } from "react";
-import { usePostHog } from "posthog-js/react";
 
 import { toggleSaveJob } from "@/lib/jobs/saveJob.client";
 
@@ -37,7 +36,6 @@ export function useJobSaveState({
   saved: boolean;
   isLoggedIn: boolean;
 }) {
-  const posthog = usePostHog();
   const [isSaved, setIsSaved] = useState(saved);
   const [loading, setLoading] = useState(false);
 
@@ -78,7 +76,6 @@ export function useJobSaveState({
       const result = await toggleSaveJob(jobId, previous);
 
       setIsSaved(result);
-      posthog.capture(result ? "job_saved" : "job_unsaved", { job_id: jobId });
 
       if (result) {
         addToast({

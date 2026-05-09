@@ -10,4 +10,4 @@ export const EXPIRING_LIMIT = 5;
 export const MIN_SEARCH_LENGTH = 3;
 
 export const NE_CAREERHUB_LOGO_URL =
-  "https://bawriuwufiehjzgdfyev.supabase.co/storage/v1/object/public/metadata-images/logo-dark.png";
+  "https://assets.necareerhub.in/opengraph.png";

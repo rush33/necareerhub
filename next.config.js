@@ -3,23 +3,10 @@
 const supabaseHostname = process.env.NEXT_PUBLIC_SUPABASE_URL
   ? new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).hostname
   : "";
-const posthogHost = process.env.NEXT_PUBLIC_POSTHOG_HOST || "https://us.i.posthog.com";
 
 const nextConfig = {
   async rewrites() {
     return [
-      {
-        source: "/ingest/static/:path*",
-        destination: `${posthogHost}/static/:path*`,
-      },
-      {
-        source: "/ingest/array/:path*",
-        destination: `${posthogHost}/array/:path*`,
-      },
-      {
-        source: "/ingest/:path*",
-        destination: `${posthogHost}/:path*`,
-      },
       {
         source: "/:state-govt-jobs",
         destination: "/:state/govt-jobs",
@@ -35,13 +22,11 @@ const nextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: supabaseHostname,
-        port: "",
-        pathname: "/storage/v1/object/public/**",
+        hostname: "lh3.googleusercontent.com",
       },
       {
         protocol: "https",
-        hostname: "lh3.googleusercontent.com",
+        hostname: "assets.necareerhub.in",
       },
     ],
   },

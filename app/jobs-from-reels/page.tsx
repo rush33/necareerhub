@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { fetchJobsFromReels } from "@/lib/jobs/jobs";
 
 import JobList from "./JobList";
+import { NE_CAREERHUB_LOGO_URL } from "@/lib/constants/constants";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://necareerhub.in";
 const pagePath = "/jobs-from-reels";
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "https://bawriuwufiehjzgdfyev.supabase.co/storage/v1/object/public/metadata-images/opengraph.png",
+        url: NE_CAREERHUB_LOGO_URL,
         width: 1200,
         height: 630,
         alt: "NE Career Hub Preview",

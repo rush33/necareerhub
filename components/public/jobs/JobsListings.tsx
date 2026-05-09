@@ -85,7 +85,11 @@ const JobsListings = ({
             />
           )}
           {jobs.length === 0 && (
-            <MainJobsSection isGuest={isGuest} jobs={[]} stateName={stateName} />
+            <MainJobsSection
+              isGuest={isGuest}
+              jobs={[]}
+              stateName={stateName}
+            />
           )}
         </>
       )}
@@ -94,9 +98,9 @@ const JobsListings = ({
         <MainJobsSection
           isGuest={isGuest}
           jobs={jobs}
+          qualificationLabel={qualificationLabel}
           sectionTitle="Search Results"
           stateName={stateName}
-          qualificationLabel={qualificationLabel}
         />
       )}
 

@@ -143,7 +143,7 @@ export default async function Image({ params }: { params: { slug: string } }) {
             ) : (
               <img
                 alt="NE Career Hub"
-                src={NE_CAREERHUB_LOGO_URL}
+                src={{ NE_CAREERHUB_LOGO_URL }}
                 style={{ width: "100%", height: "100%", objectFit: "cover" }}
               />
             )}

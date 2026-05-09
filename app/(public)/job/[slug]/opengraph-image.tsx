@@ -1,8 +1,8 @@
 import { ImageResponse } from "next/og";
 
 import { getJobForOG } from "@/lib/jobs/saveJob.client";
-import { NE_CAREERHUB_LOGO_URL } from "@/lib/constants/constants";
 import { cleanJobTitle, formatDate } from "@/utils/helpers";
+import { NE_CAREERHUB_LOGO_URL } from "@/lib/constants/constants";
 
 export const size = {
   width: 1200,

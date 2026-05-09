@@ -1,8 +1,6 @@
 import "@/styles/globals.css";
 import clsx from "clsx";
 import { Metadata } from "next";
-import { Analytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import { GoogleAnalytics } from "@next/third-parties/google";
 
 import { fontSans } from "@/config/fonts";
@@ -10,9 +8,9 @@ import { siteConfig } from "@/config/site";
 import ScrollToTop from "@/components/heroui/Scroll";
 import InstagramBanner from "@/components/public/banner/InstagramBanner";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
-import { SuspendedPostHogPageView } from "@/components/PostHogPageView";
 
 import { Providers } from "./providers";
+import { NE_CAREERHUB_LOGO_URL } from "@/lib/constants/constants";
 
 export const metadata: Metadata = {
   metadataBase: new URL(
@@ -57,7 +55,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     images: [
       {
-        url: "https://bawriuwufiehjzgdfyev.supabase.co/storage/v1/object/public/FF-images/opengraph.png",
+        url: NE_CAREERHUB_LOGO_URL,
         width: 1200,
         height: 630,
         alt: "NE Career Hub Preview",
@@ -115,13 +113,10 @@ export default async function RootLayout({
             enableSystem: true,
           }}
         >
-          <SuspendedPostHogPageView />
           <ScrollToTop />
           {children}
         </Providers>
 
-        <Analytics />
-        <SpeedInsights />
         {gaId ? <GoogleAnalytics gaId={gaId} /> : null}
       </body>
     </html>

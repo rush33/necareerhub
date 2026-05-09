@@ -14,7 +14,6 @@ import { QUALIFICATIONS } from "@/lib/constants/qualifications";
 import StateQualificationIntro from "@/components/public/jobs/StateQualificationIntro";
 import BrowseByStateQualification from "@/components/public/browse-state-qualification/BrowseByStateQualification";
 import StickyAlertsBanner from "@/components/public/jobs/StickyAlertsBanner";
-import { createServiceClient } from "@/lib/supabase/service";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 
 export async function generateMetadata({
@@ -36,30 +35,16 @@ export async function generateMetadata({
     };
   }
 
-  // ✅ fetch count only (fast)
-  const supabase = createServiceClient();
-
-  const { count } = await supabase
-    .from("jobs")
-    .select("*", { count: "exact", head: true })
-    .eq("state", state)
-    .eq("min_qualification", originalQualValue)
-    .eq("is_active", true);
-
-  const hasJobs = (count ?? 0) > 0;
-
   return {
     title: `${qualLabel} Govt Jobs in ${stateName} 2026 | Latest Vacancies`,
-    description: hasJobs
-      ? `Apply for ${qualLabel.toLowerCase()} government jobs in ${stateName}. Latest vacancies, eligibility and updates.`
-      : `Currently no ${qualLabel.toLowerCase()} jobs in ${stateName}. Check back soon or explore other qualifications.`,
+    description: `Apply for ${qualLabel.toLowerCase()} government jobs in ${stateName}. Latest vacancies, eligibility and updates.`,
 
     alternates: {
       canonical: `/${state}-govt-jobs/${qualification}`,
     },
 
     robots: {
-      index: hasJobs, // 🔥 key fix
+      index: true,
       follow: true,
     },
   };
