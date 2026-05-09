@@ -8,9 +8,9 @@ import { siteConfig } from "@/config/site";
 import ScrollToTop from "@/components/heroui/Scroll";
 import InstagramBanner from "@/components/public/banner/InstagramBanner";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { NE_CAREERHUB_LOGO_URL } from "@/lib/constants/constants";
 
 import { Providers } from "./providers";
-import { NE_CAREERHUB_LOGO_URL } from "@/lib/constants/constants";
 
 export const metadata: Metadata = {
   metadataBase: new URL(

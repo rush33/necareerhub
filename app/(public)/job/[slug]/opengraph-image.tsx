@@ -65,7 +65,6 @@ export default async function Image({ params }: { params: { slug: string } }) {
               boxShadow: "0 4px 32px rgba(192,0,26,0.45)",
             }}
           >
-            {/* eslint-disable @next/next/no-img-element */}
             <img
               alt={job.title}
               src={job.department_logo}
@@ -131,7 +130,6 @@ export default async function Image({ params }: { params: { slug: string } }) {
               fontSize: 22,
             }}
           >
-            {/* eslint-disable @next/next/no-img-element */}
             <img
               alt="NE Career Hub"
               src={NE_CAREERHUB_LOGO_URL}
