@@ -8,7 +8,6 @@ import { siteConfig } from "@/config/site";
 import ScrollToTop from "@/components/heroui/Scroll";
 import InstagramBanner from "@/components/public/banner/InstagramBanner";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
-import { SuspendedPostHogPageView } from "@/components/PostHogPageView";
 
 import { Providers } from "./providers";
 
@@ -113,7 +112,6 @@ export default async function RootLayout({
             enableSystem: true,
           }}
         >
-          <SuspendedPostHogPageView />
           <ScrollToTop />
           {children}
         </Providers>

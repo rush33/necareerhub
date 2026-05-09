@@ -5,7 +5,6 @@ import { Card, CardBody, CardHeader } from "@heroui/card";
 import { Button } from "@heroui/button";
 import { Input } from "@heroui/input";
 import { Progress } from "@heroui/progress";
-import { usePostHog } from "posthog-js/react";
 
 import DropdownField from "@/components/heroui/DropdownField";
 import { EXCLUSIVE_STATE_OPTIONS } from "@/lib/constants/states";
@@ -13,7 +12,6 @@ import { EXCLUSIVE_STATE_OPTIONS } from "@/lib/constants/states";
 import { saveProfile } from "./actions";
 
 export default function ProfilePage({ userName }: { userName: string }) {
-  const posthog = usePostHog();
   const [error, setError] = useState("");
   const [selectedState, setSelectedState] = useState("");
   const [isPending, startTransition] = useTransition();
@@ -29,10 +27,6 @@ export default function ProfilePage({ userName }: { userName: string }) {
 
       if (result?.error) {
         setError(result.error);
-      } else {
-        posthog.capture("onboarding_profile_submitted", {
-          state: selectedState,
-        });
       }
     });
   }

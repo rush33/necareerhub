@@ -15,7 +15,6 @@ import {
 } from "@heroui/modal";
 import Link from "next/link";
 import { useState } from "react";
-import { usePostHog } from "posthog-js/react";
 
 export const ApplyButton = ({
   applyUrl,
@@ -24,17 +23,12 @@ export const ApplyButton = ({
   applyUrl: { url: string; label?: string }[];
   isLoggedIn: boolean;
 }) => {
-  const posthog = usePostHog();
   const [isGateOpen, setIsGateOpen] = useState(false);
   const [selectedUrl, setSelectedUrl] = useState<string>("");
 
   if (applyUrl.length === 0) return null;
 
   const openGuestGate = (url: string) => {
-    posthog.capture("job_apply_clicked", {
-      is_logged_in: false,
-      url_count: applyUrl.length,
-    });
     setSelectedUrl(url);
     setIsGateOpen(true);
   };
@@ -68,12 +62,6 @@ export const ApplyButton = ({
         endContent={<ArrowTopRightOnSquareIcon className="h-4 w-4" />}
         href={applyUrl[0].url}
         target="_blank"
-        onPress={() =>
-          posthog.capture("job_apply_clicked", {
-            is_logged_in: true,
-            url_count: 1,
-          })
-        }
       >
         {applyUrl[0].label ?? "Apply"}
       </Button>
@@ -101,12 +89,6 @@ export const ApplyButton = ({
                   href={ad.url}
                   target="_blank"
                   variant="flat"
-                  onPress={() =>
-                    posthog.capture("job_apply_clicked", {
-                      is_logged_in: true,
-                      url_count: applyUrl.length,
-                    })
-                  }
                 >
                   {ad.label ?? `Link ${idx + 1}`}
                 </Button>

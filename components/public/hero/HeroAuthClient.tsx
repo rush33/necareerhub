@@ -5,7 +5,6 @@ import { useEffect, useState } from "react";
 import { HiMiniBellAlert } from "react-icons/hi2";
 import Link from "next/link";
 import { FaWhatsapp, FaTelegram } from "react-icons/fa";
-import { usePostHog } from "posthog-js/react";
 
 import { createClient } from "@/lib/supabase/client";
 import { AuthState } from "@/types/job";
@@ -18,7 +17,6 @@ import { TELEGRAM_LINK, WHATSAPP_LINK } from "@/lib/constants/constants";
 // - true  → confirmed logged in
 
 export default function HeroAuthClient() {
-  const posthog = usePostHog();
   const [isLoggedIn, setIsLoggedIn] = useState<AuthState>(null);
 
   useEffect(() => {
@@ -84,7 +82,6 @@ export default function HeroAuthClient() {
           href="/login"
           startContent={<HiMiniBellAlert className="w-4 h-4" />}
           variant="solid"
-          onPress={() => posthog.capture("hero_signup_cta_clicked")}
         >
           Sign up to enable alerts
         </Button>
