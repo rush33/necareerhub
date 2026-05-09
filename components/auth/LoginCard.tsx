@@ -22,7 +22,7 @@ const RESEND_COOLDOWN = 30;
 export default function LoginCard() {
   const [step, setStep] = useState<Step>("email");
   const [email, setEmail] = useState("");
-  const [otp, setOtp] = useState("");
+  const [, setOtp] = useState("");
   const [emailError, setEmailError] = useState("");
   const [otpError, setOtpError] = useState("");
   const [loading, setLoading] = useState(false);

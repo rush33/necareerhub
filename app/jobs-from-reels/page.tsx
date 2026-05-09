@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 import { fetchJobsFromReels } from "@/lib/jobs/jobs";
+import { NE_CAREERHUB_LOGO_URL } from "@/lib/constants/constants";
 
 import JobList from "./JobList";
-import { NE_CAREERHUB_LOGO_URL } from "@/lib/constants/constants";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://necareerhub.in";
 const pagePath = "/jobs-from-reels";
