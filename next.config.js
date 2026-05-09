@@ -22,13 +22,11 @@ const nextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: supabaseHostname,
-        port: "",
-        pathname: "/storage/v1/object/public/**",
+        hostname: "lh3.googleusercontent.com",
       },
       {
         protocol: "https",
-        hostname: "lh3.googleusercontent.com",
+        hostname: "assets.necareerhub.in",
       },
     ],
   },

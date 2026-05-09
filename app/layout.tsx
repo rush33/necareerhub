@@ -10,6 +10,7 @@ import InstagramBanner from "@/components/public/banner/InstagramBanner";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 
 import { Providers } from "./providers";
+import { NE_CAREERHUB_LOGO_URL } from "@/lib/constants/constants";
 
 export const metadata: Metadata = {
   metadataBase: new URL(
@@ -54,7 +55,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     images: [
       {
-        url: "https://bawriuwufiehjzgdfyev.supabase.co/storage/v1/object/public/FF-images/opengraph.png",
+        url: NE_CAREERHUB_LOGO_URL,
         width: 1200,
         height: 630,
         alt: "NE Career Hub Preview",
