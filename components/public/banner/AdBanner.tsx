@@ -5,9 +5,11 @@ import * as Sentry from "@sentry/nextjs";
 const AdBanner = () => {
   useEffect(() => {
     try {
-      (window.adsbygoogle = window.adsbygoogle || []).push({});
-    } catch (error) {
-      Sentry.captureException(error, {
+      if (typeof window !== "undefined") {
+        (window.adsbygoogle = window.adsbygoogle || []).push({});
+      }
+    } catch (err) {
+      Sentry.captureException(err, {
         tags: {
           feature: "google ads",
         },

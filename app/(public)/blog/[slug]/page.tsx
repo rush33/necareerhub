@@ -51,10 +51,37 @@ export default async function BlogPage({ params }: BlogPageProps) {
 
   if (!blog) return <NotFound label="Blog" />;
 
+  const contentHtml = blog.content;
+  const pMatches = Array.from(contentHtml.matchAll(/<\/p>/gi));
+
+  let topContent = contentHtml;
+  let bottomContent = "";
+  let showMiddleAd = false;
+
+  if (pMatches.length >= 4) {
+    const middleIndex = Math.floor(pMatches.length / 2);
+    const splitPosition = pMatches[middleIndex].index + 4;
+
+    topContent = contentHtml.substring(0, splitPosition);
+    bottomContent = contentHtml.substring(splitPosition);
+    showMiddleAd = true;
+  }
+
+  const proseClasses = `
+    prose dark:prose-invert
+    prose-p:leading-7 lg:prose-p:leading-8
+    prose-p:my-5
+    prose-headings:tracking-tight
+    prose-h2:mt-10 prose-h2:mb-4
+    prose-h3:mt-8 prose-h3:mb-3
+    prose-strong:text-foreground
+    prose-base sm:prose-base lg:prose-lg
+    prose-a:no-underline hover:prose-a:underline
+  `;
+
   return (
     <>
       <article className="md:py-10 ">
-        {/* HERO HEADER */}
         <header className="mx-auto max-w-3xl px-4">
           <h1 className="text-2xl font-bold tracking-tight sm:text-4xl md:text-4xl">
             {blog.title}
@@ -90,30 +117,36 @@ export default async function BlogPage({ params }: BlogPageProps) {
           <hr className="my-8 border-default-200" />
         </header>
 
-        {/* CONTENT COLUMN */}
         <section className="mx-auto max-w-3xl px-4 text-pretty">
           <div
-            dangerouslySetInnerHTML={{ __html: blog.content }}
-            className="
-            prose dark:prose-invert
-            prose-p:leading-7 lg:prose-p:leading-8
-            prose-p:my-5
-            prose-headings:tracking-tight
-            prose-h2:mt-10 prose-h2:mb-4
-            prose-h3:mt-8 prose-h3:mb-3
-            prose-strong:text-foreground
-            prose-base sm:prose-base lg:prose-lg
-            prose-a:no-underline hover:prose-a:underline"
+            dangerouslySetInnerHTML={{ __html: topContent }}
+            className={proseClasses}
           />
+
+          {showMiddleAd && (
+            <div className="my-8 min-h-[280px] w-full block overflow-hidden">
+              <AdBanner key={`${slug}-middle`} />
+            </div>
+          )}
+
+          {showMiddleAd && (
+            <div
+              dangerouslySetInnerHTML={{ __html: bottomContent }}
+              className={proseClasses}
+            />
+          )}
         </section>
       </article>
+
       {!session && (
         <div className="my-5 mx-auto max-w-3xl px-4 text-pretty">
           <AlertsCTA state="" />
         </div>
       )}
-      <div className="md-5 md:mb-10">
-        <AdBanner />
+
+      {/* BOTTOM AD */}
+      <div className="mt-5 md:mb-10 min-h-[280px] w-full block overflow-hidden">
+        <AdBanner key={`${slug}-bottom`} />
       </div>
     </>
   );
