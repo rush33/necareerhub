@@ -11,6 +11,7 @@ import { DbReelJobRow, DbSavedJobRow } from "@/types/db";
 
 import { PAGE_SIZE } from "../constants/constants";
 import { getCachedJobDetail, setCachedJobDetail } from "../redis/jobs";
+import { createAdminSupabaseClient } from "../supabase/admin";
 
 import { queryExpiringJobs, queryJobs, queryJobsFromReels } from "./queryJobs";
 import { mapJobDetails, mapToJobCardWithAuth } from "./mappers";
@@ -115,7 +116,7 @@ export async function fetchJobBySlug({
   }
 
   // ── 2. Cache miss: fetch from Supabase ───────────────────────────
-  const supabase = await createServerSupabaseClient();
+  const supabase = createAdminSupabaseClient();
 
   const { data, error } = await supabase
     .from("jobs")
