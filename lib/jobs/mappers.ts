@@ -70,7 +70,7 @@ export function mapJobDetails(data: DbJobDetails): JobDetails {
     state: data.state,
     subCategory: data.sub_category,
     applicationFee: data.application_fee,
-    isSaved: data.saved_jobs.length > 0,
+    isSaved: (data.saved_jobs?.length ?? 0) > 0,
     salaryMax: data.salary_max ?? undefined,
     salaryMin: data.salary_min ?? undefined,
   };

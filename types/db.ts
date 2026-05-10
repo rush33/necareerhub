@@ -70,7 +70,7 @@ export type DbJobDetails = {
     name: string;
     image_url: string;
   } | null;
-  saved_jobs: { job_id: string }[];
+  saved_jobs?: { job_id: string }[];
 };
 
 export type DbReelJobRow = {

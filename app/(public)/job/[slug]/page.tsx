@@ -61,6 +61,18 @@ export default async function JobDetailPage({ params }: JobPageProps) {
 
   const user = userResult.data.user;
 
+  let isSaved = false;
+
+  if (user) {
+    const { data: savedJob } = await supabase
+      .from("saved_jobs")
+      .select("job_id")
+      .eq("job_id", job.id)
+      .maybeSingle();
+
+    isSaved = !!savedJob;
+  }
+
   // Schema for Google Jobs
   const postedDate = new Date(job.createdAt).toISOString();
   const expiryDate = job.lastDate
@@ -126,7 +138,7 @@ export default async function JobDetailPage({ params }: JobPageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         type="application/ld+json"
       />
-      <JobDetails isLoggedIn={!!user} job={job} />
+      <JobDetails isLoggedIn={!!user} job={{ ...job, isSaved }} />
     </>
   );
 }

@@ -141,7 +141,7 @@ export async function queryExpiringJobs(
 
   const { data, error } = await supabase
     .from("jobs")
-    .select(JOB_SELECT, { count: "exact", head: false })
+    .select(JOB_SELECT)
     .eq("is_active", true)
     .gte("last_date", now)
     .lte("last_date", cutoff)
