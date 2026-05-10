@@ -1,84 +1,148 @@
 "use client";
 
-import { forwardRef } from "react";
-import { VisuallyHidden } from "@react-aria/visually-hidden";
-import { SwitchProps, useSwitch } from "@heroui/switch";
-import { useTheme } from "next-themes";
-import { useIsSSR } from "@react-aria/ssr";
+import { useEffect, useMemo, useState } from "react";
+import { Button } from "@heroui/button";
+import {
+  Dropdown,
+  DropdownItem,
+  DropdownMenu,
+  DropdownTrigger,
+} from "@heroui/dropdown";
 import clsx from "clsx";
-import { MoonIcon, SunIcon } from "@heroicons/react/24/solid";
+import {
+  ChevronDownIcon,
+  ComputerDesktopIcon,
+  MoonIcon,
+  SunIcon,
+} from "@heroicons/react/24/outline";
+import { useTheme } from "next-themes";
 
-export interface ThemeSwitchProps {
+type ThemeMode = "light" | "dark" | "system";
+
+const THEME_LABELS: Record<ThemeMode, string> = {
+  light: "Light",
+  dark: "Dark",
+  system: "System",
+};
+
+interface ThemeSwitchProps {
   className?: string;
-  classNames?: SwitchProps["classNames"];
+  fullWidth?: boolean;
+  showLabel?: boolean;
 }
 
-export const ThemeSwitch = forwardRef<HTMLInputElement, ThemeSwitchProps>(
-  ({ className, classNames }, ref) => {
-    const { theme, setTheme } = useTheme();
-    const isSSR = useIsSSR();
+function getThemeIcon(theme: ThemeMode, resolvedTheme: string | undefined) {
+  if (theme === "system") {
+    return <ComputerDesktopIcon className="h-5 w-5" />;
+  }
 
-    const onChange = () => {
-      theme === "light" ? setTheme("dark") : setTheme("light");
-    };
+  if ((resolvedTheme ?? theme) === "dark") {
+    return <MoonIcon className="h-5 w-5" />;
+  }
 
-    const {
-      Component,
-      slots,
-      isSelected,
-      getBaseProps,
-      getInputProps,
-      getWrapperProps,
-    } = useSwitch({
-      isSelected: theme === "light" || isSSR,
-      "aria-label": `Switch to ${
-        theme === "light" || isSSR ? "dark" : "light"
-      } mode`,
-      onChange,
-    });
+  return <SunIcon className="h-5 w-5" />;
+}
 
-    return (
-      <Component
-        {...getBaseProps({
-          className: clsx(
-            "px-px transition-opacity hover:opacity-80 cursor-pointer",
+export function ThemeSwitch({
+  className,
+  fullWidth = false,
+  showLabel = false,
+}: ThemeSwitchProps) {
+  const { theme, setTheme, resolvedTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const selectedTheme = useMemo<ThemeMode>(() => {
+    if (!mounted) {
+      return "system";
+    }
+
+    if (theme === "light" || theme === "dark" || theme === "system") {
+      return theme;
+    }
+
+    return "system";
+  }, [mounted, theme]);
+
+  const selectedKeys = useMemo(
+    () => new Set<ThemeMode>([selectedTheme]),
+    [selectedTheme],
+  );
+
+  const buttonLabel = useMemo(() => {
+    if (selectedTheme !== "system") {
+      return THEME_LABELS[selectedTheme];
+    }
+
+    if (!mounted || !resolvedTheme) {
+      return "System";
+    }
+
+    return `System (${THEME_LABELS[resolvedTheme as "light" | "dark"]})`;
+  }, [mounted, resolvedTheme, selectedTheme]);
+
+  return (
+    <Dropdown placement="bottom-end">
+      <DropdownTrigger>
+        <Button
+          className={clsx(
+            "text-default-600",
+            fullWidth && "w-full justify-between",
             className,
-            classNames?.base,
-          ),
-        })}
-      >
-        <VisuallyHidden>
-          <input {...getInputProps()} ref={ref} />
-        </VisuallyHidden>
-
-        <div
-          {...getWrapperProps()}
-          className={slots.wrapper({
-            class: clsx(
-              [
-                "w-auto h-auto",
-                "bg-transparent",
-                "rounded-lg",
-                "flex items-center justify-center",
-                "group-data-[selected=true]:bg-transparent",
-                "!text-default-500",
-                "pt-px",
-                "px-0",
-                "mx-0",
-              ],
-              classNames?.wrapper,
-            ),
-          })}
-        >
-          {!isSelected || isSSR ? (
-            <SunIcon className="w-6 h-6" />
-          ) : (
-            <MoonIcon className="w-5 h-5" />
           )}
-        </div>
-      </Component>
-    );
-  },
-);
+          endContent={
+            showLabel ? <ChevronDownIcon className="h-4 w-4 shrink-0" /> : null
+          }
+          isIconOnly={!showLabel}
+          radius="full"
+          size="sm"
+          variant="light"
+        >
+          {showLabel ? (
+            <div className="flex items-center gap-2">
+              {getThemeIcon(selectedTheme, resolvedTheme)}
+              <span>{buttonLabel}</span>
+            </div>
+          ) : (
+            getThemeIcon(selectedTheme, resolvedTheme)
+          )}
+        </Button>
+      </DropdownTrigger>
 
-ThemeSwitch.displayName = "ThemeSwitch";
+      <DropdownMenu
+        disallowEmptySelection
+        aria-label="Theme"
+        selectedKeys={selectedKeys}
+        selectionMode="single"
+        onAction={(key) => setTheme(String(key))}
+      >
+        <DropdownItem
+          key="light"
+          startContent={<SunIcon className="h-4 w-4" />}
+        >
+          Light
+        </DropdownItem>
+        <DropdownItem
+          key="dark"
+          startContent={<MoonIcon className="h-4 w-4" />}
+        >
+          Dark
+        </DropdownItem>
+        <DropdownItem
+          key="system"
+          description={
+            mounted && resolvedTheme
+              ? `Following ${resolvedTheme} mode`
+              : "Match your device preference"
+          }
+          startContent={<ComputerDesktopIcon className="h-4 w-4" />}
+        >
+          System
+        </DropdownItem>
+      </DropdownMenu>
+    </Dropdown>
+  );
+}

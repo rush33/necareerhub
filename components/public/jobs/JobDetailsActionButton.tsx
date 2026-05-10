@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 import { JobDetailsProps } from "@/types/job";
 
 import { AdvertisementButton } from "./AdvertisementButton";
@@ -8,10 +10,14 @@ export const JobDetailsActionButtons = ({
   job,
   isMobile = false,
   isLoggedIn,
+  saveAction,
+  mobileSaveAction,
 }: {
   job: JobDetailsProps["job"];
   isMobile?: boolean;
   isLoggedIn: boolean;
+  saveAction?: ReactNode;
+  mobileSaveAction?: ReactNode;
 }) => {
   // ---------------------------------------------------------
   // 1. MOBILE LAYOUT:
@@ -19,12 +25,14 @@ export const JobDetailsActionButtons = ({
   if (isMobile) {
     return (
       <div className={`grid grid-cols-3 gap-2 ${isLoggedIn ? "pb-18" : ""}`}>
-        <JobSaveButton
-          isLoggedIn={isLoggedIn}
-          isMobile={isMobile}
-          jobId={job.id}
-          saved={job.isSaved}
-        />
+        {mobileSaveAction ?? (
+          <JobSaveButton
+            isLoggedIn={isLoggedIn}
+            isMobile={isMobile}
+            jobId={job.id}
+            saved={job.isSaved}
+          />
+        )}
         <ApplyButton applyUrl={job.applyUrl} isLoggedIn={isLoggedIn} />
         <AdvertisementButton
           advertisementUrl={job.advertisementUrl}
@@ -47,11 +55,13 @@ export const JobDetailsActionButtons = ({
           />
         </div>
         <div className="flex-1">
-          <JobSaveButton
-            isLoggedIn={isLoggedIn}
-            jobId={job.id}
-            saved={job.isSaved}
-          />
+          {saveAction ?? (
+            <JobSaveButton
+              isLoggedIn={isLoggedIn}
+              jobId={job.id}
+              saved={job.isSaved}
+            />
+          )}
         </div>
       </div>
 

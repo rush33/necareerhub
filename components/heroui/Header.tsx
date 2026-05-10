@@ -20,13 +20,10 @@ import clsx from "clsx";
 import {
   BookOpenIcon,
   QuestionMarkCircleIcon,
-  SunIcon,
-  MoonIcon,
   BriefcaseIcon,
   ChatBubbleLeftRightIcon,
   HeartIcon,
 } from "@heroicons/react/24/outline";
-import { useTheme } from "next-themes";
 
 import { createClient } from "@/lib/supabase/client";
 import Logo from "@/components/heroui/logo";
@@ -43,7 +40,6 @@ interface HeaderProps {
 export default function Header({ user }: HeaderProps) {
   const router = useRouter();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const { theme, setTheme } = useTheme();
 
   const handleLogout = async () => {
     const supabase = createClient();
@@ -268,19 +264,11 @@ export default function Header({ user }: HeaderProps) {
 
             {/* Theme Switch Row */}
             <NavbarMenuItem>
-              <button
-                className="flex items-center gap-3 w-full py-3 px-2 rounded-xl text-foreground text-lg font-medium"
-                onClick={() => {
-                  theme === "light" ? setTheme("dark") : setTheme("light");
-                }}
-              >
-                {theme === "light" ? (
-                  <MoonIcon className="w-6 h-6" />
-                ) : (
-                  <SunIcon className="w-6 h-6" />
-                )}
-                Toggle theme
-              </button>
+              <ThemeSwitch
+                fullWidth
+                showLabel
+                className="w-full justify-between px-2 text-foreground text-lg font-medium"
+              />
             </NavbarMenuItem>
 
             <NavbarMenuItem>

@@ -3,16 +3,24 @@
 
 import {
   Dropdown,
+  DropdownSection,
   DropdownTrigger,
   DropdownMenu,
   DropdownItem,
 } from "@heroui/dropdown";
 import { Button } from "@heroui/button";
-import { useRef } from "react";
-import { ChevronDownIcon } from "@heroicons/react/24/outline";
+import {
+  ChevronDownIcon,
+  ComputerDesktopIcon,
+  MoonIcon,
+  SunIcon,
+  ChatBubbleLeftIcon,
+  HeartIcon,
+  ArrowRightStartOnRectangleIcon,
+  CheckIcon,
+} from "@heroicons/react/24/outline";
 import { useRouter } from "next/navigation";
-
-import { ThemeSwitch } from "@/components/heroui/theme-switch";
+import { useTheme } from "next-themes";
 
 interface NavbarProfileDropdownProps {
   userName: string;
@@ -26,7 +34,7 @@ export function NavbarProfileDropdown({
   onLogout,
 }: NavbarProfileDropdownProps) {
   const router = useRouter();
-  const switchRef = useRef<HTMLInputElement>(null);
+  const { resolvedTheme, theme, setTheme } = useTheme();
 
   const initials = userName
     ? userName.split(" ")[0].charAt(0).toUpperCase()
@@ -34,13 +42,10 @@ export function NavbarProfileDropdown({
   const isAvatarUrl = Boolean(
     avatar && (avatar.startsWith("http") || avatar.startsWith("/")),
   );
-  const handleLogout = () => {
-    onLogout();
-  };
 
-  const handleThemeRowClick = () => {
-    switchRef.current?.click();
-  };
+  const selectedTheme = theme ?? "system";
+
+  const checkIcon = <CheckIcon className="h-4 w-4" />;
 
   return (
     <Dropdown placement="bottom-end">
@@ -71,23 +76,42 @@ export function NavbarProfileDropdown({
       </DropdownTrigger>
 
       <DropdownMenu aria-label="Profile Actions">
-        <DropdownItem
-          key="theme"
-          className="h-12"
-          textValue="Toggle theme"
-          onPress={handleThemeRowClick}
-        >
-          <div className="flex items-center justify-between w-full h-full gap-2">
-            <span>Toggle theme</span>
-            <div className="pointer-events-none">
-              <ThemeSwitch ref={switchRef} />
-            </div>
-          </div>
-        </DropdownItem>
+        <DropdownSection showDivider title="Theme">
+          <DropdownItem
+            key="theme-light"
+            endContent={selectedTheme === "light" ? checkIcon : null}
+            startContent={<SunIcon className="h-4 w-4" />}
+            onPress={() => setTheme("light")}
+          >
+            Light
+          </DropdownItem>
+          <DropdownItem
+            key="theme-dark"
+            endContent={selectedTheme === "dark" ? checkIcon : null}
+            startContent={<MoonIcon className="h-4 w-4" />}
+            onPress={() => setTheme("dark")}
+          >
+            Dark
+          </DropdownItem>
+          <DropdownItem
+            key="theme-system"
+            description={
+              resolvedTheme
+                ? `Following ${resolvedTheme} mode`
+                : "Match your device"
+            }
+            endContent={selectedTheme === "system" ? checkIcon : null}
+            startContent={<ComputerDesktopIcon className="h-4 w-4" />}
+            onPress={() => setTheme("system")}
+          >
+            System
+          </DropdownItem>
+        </DropdownSection>
 
         <DropdownItem
           key="feedback"
           className="sm:hidden"
+          startContent={<ChatBubbleLeftIcon className="h-4 w-4" />}
           onPress={() => router.push("/feedback")}
         >
           Feedback
@@ -96,12 +120,18 @@ export function NavbarProfileDropdown({
         <DropdownItem
           key="donate"
           className="sm:hidden"
+          startContent={<HeartIcon className="h-4 w-4" />}
           onPress={() => router.push("/donate")}
         >
           Donate
         </DropdownItem>
 
-        <DropdownItem key="logout" color="danger" onPress={handleLogout}>
+        <DropdownItem
+          key="logout"
+          color="danger"
+          startContent={<ArrowRightStartOnRectangleIcon className="h-4 w-4" />}
+          onPress={onLogout}
+        >
           Logout
         </DropdownItem>
       </DropdownMenu>

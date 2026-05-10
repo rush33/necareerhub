@@ -10,6 +10,8 @@ import {
 import { DbReelJobRow, DbSavedJobRow } from "@/types/db";
 
 import { PAGE_SIZE } from "../constants/constants";
+import { getCachedJobDetail, setCachedJobDetail } from "../redis/jobs";
+import { createAdminSupabaseClient } from "../supabase/admin";
 
 import { queryExpiringJobs, queryJobs, queryJobsFromReels } from "./queryJobs";
 import { mapJobDetails, mapToJobCardWithAuth } from "./mappers";
@@ -102,7 +104,19 @@ export async function fetchJobs(
 export async function fetchJobBySlug({
   slug,
 }: FetchJobWithIdParams): Promise<JobDetails | null> {
-  const supabase = await createServerSupabaseClient();
+  // ── 1. Cache read ────────────────────────────────────────────────
+  const cached = await getCachedJobDetail(slug);
+
+  if (cached) {
+    // Raw rows are cached before mapping; isSaved is always false here —
+    // the client's useJobSaveState hook manages the real state.
+    const mapped = mapJobDetails(cached as Parameters<typeof mapJobDetails>[0]);
+
+    return { ...mapped, isSaved: false };
+  }
+
+  // ── 2. Cache miss: fetch from Supabase ───────────────────────────
+  const supabase = createAdminSupabaseClient();
 
   const { data, error } = await supabase
     .from("jobs")
@@ -128,20 +142,20 @@ export async function fetchJobBySlug({
       departments (
         name,
         image_url
-      ),
-      saved_jobs!left ( job_id )`,
+      )`,
     )
     .eq("slug", slug)
     .eq("is_active", true)
     .single();
 
-  if (error) {
-    return null;
-  }
+  if (error || !data) return null;
 
-  if (!data) return null;
+  // ── 3. Store raw data in Redis, then map ─────────────────────────
+  await setCachedJobDetail(slug, data);
 
-  return mapJobDetails(data);
+  const mapped = mapJobDetails(data as Parameters<typeof mapJobDetails>[0]);
+
+  return { ...mapped, isSaved: false };
 }
 
 export async function getSavedJobs() {

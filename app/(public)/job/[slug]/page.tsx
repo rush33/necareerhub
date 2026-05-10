@@ -1,8 +1,9 @@
-// export const revalidate = 86400;
+export const revalidate = 86400;
+export const dynamicParams = true;
 
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { cache } from "react";
+import { Suspense, cache } from "react";
 
 import JobDetails from "@/components/public/jobs/JobDetails";
 import { fetchJobBySlug } from "@/lib/jobs/jobs";
@@ -11,10 +12,26 @@ import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { generateExcerpt } from "@/lib/seo/seo";
 import { getLocations, mapQualificationToGoogleEnum } from "@/utils/helpers";
 import { Location } from "@/types/job";
+import UserJobActions from "@/app/(public)/job/[slug]/UserJobActions";
+import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 
 const getJob = cache(async (slug: string) => {
   return fetchJobBySlug({ slug });
 });
+
+export async function generateStaticParams() {
+  const supabase = createAdminSupabaseClient();
+  const { data } = await supabase
+    .from("jobs")
+    .select("slug")
+    .eq("is_active", true)
+    .order("created_at", { ascending: false })
+    .limit(200);
+
+  return (data ?? []).map((job) => ({
+    slug: job.slug,
+  }));
+}
 
 export async function generateMetadata({
   params,
@@ -126,7 +143,20 @@ export default async function JobDetailPage({ params }: JobPageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         type="application/ld+json"
       />
-      <JobDetails isLoggedIn={!!user} job={job} />
+      <JobDetails
+        isLoggedIn={!!user}
+        job={{ ...job, isSaved: false }}
+        mobileSaveAction={
+          <Suspense fallback={<div className="h-10" />}>
+            <UserJobActions isMobile jobId={job.id} />
+          </Suspense>
+        }
+        saveAction={
+          <Suspense fallback={<div className="h-10" />}>
+            <UserJobActions jobId={job.id} />
+          </Suspense>
+        }
+      />
     </>
   );
 }
