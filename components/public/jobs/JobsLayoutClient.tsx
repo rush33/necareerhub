@@ -33,12 +33,12 @@ export default function JobsLayoutClient({
         <div className="lg:hidden mt-6 mb-4 flex items-center gap-3">
           <Button
             className="bg-content1 border border-default-100 shrink-0"
-            endContent={<ChevronRightIcon className="w-4 h-4" />}
             radius="lg"
             variant="bordered"
             onPress={() => setIsDrawerOpen(true)}
           >
             Job Filters
+            <ChevronRightIcon className="w-3 h-3" />
           </Button>
           {isStateVisible && <QuickStatePills className="flex-1" />}
         </div>
