@@ -3,37 +3,42 @@
 import slugify from "slugify";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { S3Client, PutObjectCommand } from "@aws-sdk/client-s3";
 
 import { supabaseAdmin } from "@/lib/supabase/admin";
+
+const r2 = new S3Client({
+  region: "auto",
+  endpoint: `https://${process.env.CLOUDFLARE_R2_ACCOUNT_ID}.r2.cloudflarestorage.com`,
+  credentials: {
+    accessKeyId: process.env.CLOUDFLARE_R2_ACCESS_KEY_ID!,
+    secretAccessKey: process.env.CLOUDFLARE_R2_SECRET_ACCESS_KEY!,
+  },
+});
 
 export async function createDepartment(formData: FormData) {
   const name = formData.get("name") as string;
   const logoFile = formData.get("logo") as File;
 
   if (!name) throw new Error("Department name required");
-  if (!logoFile || logoFile.size === 0) {
-    throw new Error("Logo required");
-  }
+  if (!logoFile || logoFile.size === 0) throw new Error("Logo required");
 
   const slug = slugify(name, { lower: true, strict: true });
-
   const ext = logoFile.name.split(".").pop();
   const filePath = `${slug}.${ext}`;
 
-  const { error: uploadError } = await supabaseAdmin.storage
-    .from("necareers")
-    .upload(filePath, logoFile, {
-      upsert: true,
-      contentType: logoFile.type,
-    });
+  const buffer = Buffer.from(await logoFile.arrayBuffer());
 
-  if (uploadError) throw uploadError;
+  await r2.send(
+    new PutObjectCommand({
+      Bucket: process.env.CLOUDFLARE_R2_BUCKET_NAME!,
+      Key: filePath,
+      Body: buffer,
+      ContentType: logoFile.type,
+    }),
+  );
 
-  const { data } = supabaseAdmin.storage
-    .from("necareers")
-    .getPublicUrl(filePath);
-
-  const image_url = data.publicUrl;
+  const image_url = `https://assets.necareerhub.in/${filePath}`;
 
   const { error } = await supabaseAdmin.from("departments").insert({
     name,
