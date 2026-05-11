@@ -49,6 +49,10 @@ const MobileFiltersDrawer = ({
 
   return (
     <Drawer
+      classNames={{
+        wrapper: "z-[10000]",
+        backdrop: "z-[9999]",
+      }}
       isOpen={isDrawerOpen}
       placement="left"
       size="xs"
