@@ -5,18 +5,6 @@ const supabaseHostname = process.env.NEXT_PUBLIC_SUPABASE_URL
   : "";
 
 const nextConfig = {
-  async rewrites() {
-    return [
-      {
-        source: "/:state-govt-jobs",
-        destination: "/:state/govt-jobs",
-      },
-      {
-        source: "/:state-govt-jobs/:qualification",
-        destination: "/:state/govt-jobs/:qualification",
-      },
-    ];
-  },
   images: {
     qualities: [60, 75, 90],
     remotePatterns: [
