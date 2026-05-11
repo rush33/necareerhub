@@ -2,18 +2,43 @@
 
 import { useEffect, useState } from "react";
 
+import { createClient } from "@/lib/supabase/client";
+
 import { ChannelsBanner } from "../banner/ChannelsBanner";
 
 interface StickyAlertsBannerProps {
   state: string;
-  isGuest: boolean;
   ctaHref?: string;
 }
 
-export default function StickyAlertsBanner({
-  isGuest,
-}: StickyAlertsBannerProps) {
+export default function StickyAlertsBanner({}: StickyAlertsBannerProps) {
+  const [isGuest, setIsGuest] = useState(true);
+  const [isAuthResolved, setIsAuthResolved] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const supabase = createClient();
+    let isMounted = true;
+
+    void supabase.auth.getSession().then(({ data: { session } }) => {
+      if (!isMounted) return;
+      setIsGuest(!session);
+      setIsAuthResolved(true);
+    });
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (!isMounted) return;
+      setIsGuest(!session);
+      setIsAuthResolved(true);
+    });
+
+    return () => {
+      isMounted = false;
+      subscription.unsubscribe();
+    };
+  }, []);
 
   useEffect(() => {
     const updateVisibility = () => {
@@ -41,6 +66,7 @@ export default function StickyAlertsBanner({
     };
   }, []);
 
+  if (!isAuthResolved) return null;
   if (!isGuest || !isVisible) return null;
 
   return (

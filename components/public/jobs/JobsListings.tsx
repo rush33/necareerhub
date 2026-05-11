@@ -1,9 +1,10 @@
 "use client";
 import { Button } from "@heroui/button";
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 
 import { Cursor, JobListingProps } from "@/types/job";
 import { loadMoreJobs } from "@/app/(public)/actions";
+import { createClient } from "@/lib/supabase/client";
 import { QUALIFICATIONS } from "@/lib/constants/qualifications";
 import { getStateName } from "@/utils/helpers";
 
@@ -18,12 +19,62 @@ const JobsListings = ({
   viewMode,
   currentState,
   initialCursor,
-  isGuest,
+  isGuest: initialIsGuest,
 }: JobListingProps & { initialCursor: Cursor | null; isGuest: boolean }) => {
-  const [jobs, setJobs] = useState(initialJobs);
+  const [currentJobs, setCurrentJobs] = useState(initialJobs);
+  const [isGuest, setIsGuest] = useState(initialIsGuest);
+  const [isAuthLoading, setIsAuthLoading] = useState(true);
   const [hasMore, setHasMore] = useState(initialHasMore);
   const [isPending, startTransition] = useTransition();
   const [cursor, setCursor] = useState<Cursor | null>(initialCursor);
+
+  useEffect(() => {
+    setCurrentJobs(initialJobs);
+  }, [initialJobs]);
+
+  useEffect(() => {
+    setHasMore(initialHasMore);
+    setCursor(initialCursor);
+  }, [initialHasMore, initialCursor]);
+
+  useEffect(() => {
+    const hydrateAuthState = async () => {
+      const supabase = createClient();
+
+      const {
+        data: { session },
+      } = await supabase.auth.getSession();
+
+      if (!session) {
+        setIsAuthLoading(false);
+
+        return;
+      }
+
+      setIsGuest(false);
+
+      const { data: savedJobs } = await supabase
+        .from("saved_jobs")
+        .select("job_id")
+        .eq("user_id", session.user.id);
+
+      const savedJobIds = new Set(
+        (savedJobs ?? []).map((s) => String(s.job_id)),
+      );
+
+      setCurrentJobs((prevJobs) =>
+        prevJobs.map((job) => ({
+          ...job,
+          isLoggedIn: true,
+          isSaved: savedJobIds.has(String(job.id)),
+        })),
+      );
+
+      setIsAuthLoading(false);
+    };
+
+    void hydrateAuthState();
+  }, []);
 
   const showExpiring = viewMode === "home" && expiringJobs.length > 0;
   const stateName = getStateName(searchParams.state ?? "") ?? "State";
@@ -41,15 +92,15 @@ const JobsListings = ({
         viewMode === "state" ? "state" : "home",
       );
 
-      setJobs((prev) => [...prev, ...result.jobs]);
+      setCurrentJobs((prev) => [...prev, ...result.jobs]);
       setHasMore(result.hasMore);
       setCursor(result.nextCursor ?? null);
     });
   };
 
   const splitState = currentState ?? searchParams.state ?? "";
-  const stateJobs = jobs.filter((job) => job.state === splitState);
-  const allIndiaJobs = jobs.filter((job) => job.state === "all");
+  const stateJobs = currentJobs.filter((job) => job.state === splitState);
+  const allIndiaJobs = currentJobs.filter((job) => job.state === "all");
 
   return (
     <main className="lg:col-span-3 space-y-6">
@@ -58,8 +109,9 @@ const JobsListings = ({
           {showExpiring && <ExpiringJobsSection jobs={expiringJobs} />}
           <MainJobsSection
             hasExpiring={showExpiring}
+            isAuthLoading={isAuthLoading}
             isGuest={isGuest}
-            jobs={jobs}
+            jobs={currentJobs}
             qualificationLabel={qualificationLabel}
             stateName={stateName}
           />
@@ -70,6 +122,7 @@ const JobsListings = ({
         <>
           {stateJobs.length > 0 && (
             <MainJobsSection
+              isAuthLoading={isAuthLoading}
               isGuest={isGuest}
               jobs={stateJobs}
               sectionTitle={`${stateName} State Level Jobs`}
@@ -78,14 +131,16 @@ const JobsListings = ({
           )}
           {allIndiaJobs.length > 0 && (
             <MainJobsSection
+              isAuthLoading={isAuthLoading}
               isGuest={isGuest}
               jobs={allIndiaJobs}
               sectionTitle="All India Jobs"
               stateName={stateName}
             />
           )}
-          {jobs.length === 0 && (
+          {currentJobs.length === 0 && (
             <MainJobsSection
+              isAuthLoading={isAuthLoading}
               isGuest={isGuest}
               jobs={[]}
               stateName={stateName}
@@ -96,15 +151,16 @@ const JobsListings = ({
 
       {viewMode === "filtered" && (
         <MainJobsSection
+          isAuthLoading={isAuthLoading}
           isGuest={isGuest}
-          jobs={jobs}
+          jobs={currentJobs}
           qualificationLabel={qualificationLabel}
           sectionTitle="Search Results"
           stateName={stateName}
         />
       )}
 
-      {hasMore && jobs.length > 0 && (
+      {hasMore && currentJobs.length > 0 && (
         <div className="flex justify-center mt-4">
           <Button
             color="secondary"

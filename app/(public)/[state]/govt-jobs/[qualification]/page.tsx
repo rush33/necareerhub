@@ -1,12 +1,9 @@
-import { Suspense } from "react";
 import { Metadata } from "next";
 
 import { StateQualificationPageProps } from "@/types/job";
-import { mergeStateIntoSearchParams } from "@/lib/jobs/jobs";
-import JobsResult from "@/components/public/jobs/JobsResult";
+import JobsResultClient from "@/components/public/jobs/JobsResultClient";
 import NotFound from "@/components/public/not-found/NotFound";
 import JobsLayoutClient from "@/components/public/jobs/JobsLayoutClient";
-import JobListingsSkeleton from "@/components/public/jobs/JobListingsSkeleton";
 import BrowseByStates from "@/components/public/brose-states/BrowseByStates";
 import { getStateName } from "@/utils/helpers";
 import { STATES_SLUGS } from "@/lib/constants/states";
@@ -14,7 +11,12 @@ import { QUALIFICATIONS } from "@/lib/constants/qualifications";
 import StateQualificationIntro from "@/components/public/jobs/StateQualificationIntro";
 import BrowseByStateQualification from "@/components/public/browse-state-qualification/BrowseByStateQualification";
 import StickyAlertsBanner from "@/components/public/jobs/StickyAlertsBanner";
-import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { supabaseAdmin } from "@/lib/supabase/admin";
+import { queryJobs } from "@/lib/jobs/queryJobs";
+import { PAGE_SIZE } from "@/lib/constants/constants";
+import { mapToJobCardWithAuth } from "@/lib/jobs/mappers";
+
+export const revalidate = 3600;
 
 export async function generateMetadata({
   params,
@@ -69,21 +71,11 @@ export async function generateStaticParams() {
 
 export default async function StateQualificationPage({
   params,
-  searchParams,
 }: StateQualificationPageProps) {
   const { state, qualification } = await params;
-  const sp = await searchParams;
-  const supabase = await createServerSupabaseClient();
-  const {
-    data: { session },
-  } = await supabase.auth.getSession();
 
   const originalQualValue = qualification.replace(/-/g, "_");
 
-  const suspenseKey = JSON.stringify({
-    ...sp,
-    qualification: originalQualValue,
-  });
   const stateObj = STATES_SLUGS.find((s) => s.slug === state);
 
   const qualLabel = QUALIFICATIONS.filter((q) => q.value !== "all").find(
@@ -94,11 +86,31 @@ export default async function StateQualificationPage({
   if (!qualLabel) return <NotFound label="Qualification" />;
 
   const stateName = getStateName(state) ?? "";
-
-  const mergedParams = mergeStateIntoSearchParams(state, {
-    ...sp,
+  const searchParams = {
+    state,
     qualification: originalQualValue,
-  });
+  };
+  const { data, error } = await queryJobs(
+    supabaseAdmin,
+    searchParams,
+    [],
+    undefined,
+    false,
+  );
+  const safeData = error || !data ? [] : data;
+  const hasMore = safeData.length > PAGE_SIZE;
+  const trimmedData = safeData.slice(0, PAGE_SIZE);
+  const jobs = trimmedData.map((job) =>
+    mapToJobCardWithAuth(job, { isLoggedIn: false }),
+  );
+  const lastJob = trimmedData[trimmedData.length - 1];
+  const nextCursor =
+    hasMore && lastJob
+      ? {
+          created_at: lastJob.created_at,
+          id: lastJob.id,
+        }
+      : null;
 
   return (
     <main>
@@ -108,16 +120,20 @@ export default async function StateQualificationPage({
         isSearchVisible={false}
         isStateVisible={false}
       >
-        <Suspense key={suspenseKey} fallback={<JobListingsSkeleton />}>
-          <JobsResult
-            currentState={state}
-            initialViewMode="state"
-            isGuest={!session}
-            searchParams={mergedParams}
-          />
-        </Suspense>
+        <JobsResultClient
+          baseSearchParams={searchParams}
+          currentState={state}
+          initialData={{
+            jobs,
+            expiringJobs: [],
+            hasMore,
+            nextCursor,
+            viewMode: "filtered",
+          }}
+          initialViewMode="state"
+        />
       </JobsLayoutClient>
-      <StickyAlertsBanner isGuest={!session} state={stateName} />
+      <StickyAlertsBanner state={stateName} />
       <BrowseByStateQualification />
       <BrowseByStates />
     </main>
