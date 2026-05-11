@@ -10,3 +10,10 @@ export async function loadMoreJobs(
 ) {
   return fetchJobs(searchParams, cursor, initialViewMode);
 }
+
+export async function fetchJobsForFilters(
+  searchParams: JobSearchParams,
+  initialViewMode: "home" | "state",
+) {
+  return fetchJobs(searchParams, undefined, initialViewMode);
+}

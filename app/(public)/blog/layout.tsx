@@ -21,9 +21,8 @@ export default function BlogLayout({
         async
         crossOrigin="anonymous"
         src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5443883642969751"
-        strategy="beforeInteractive"
+        strategy="afterInteractive"
       />
-      {/* <script>(adsbygoogle = window.adsbygoogle || []).push({});</cript> */}
       <section className="mt-3">{children}</section>
     </>
   );

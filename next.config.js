@@ -30,15 +30,10 @@ const nextConfig = {
       },
     ],
   },
-  headers: async () => [
-    {
-      source: "/job/:slug",
-      headers: [{ key: "x-cache-status", value: "HIT" }],
-    },
-  ],
 };
 
 module.exports = nextConfig;
+
 
 // Injected content via Sentry wizard below
 

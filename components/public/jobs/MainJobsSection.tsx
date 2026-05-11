@@ -11,6 +11,7 @@ export function MainJobsSection({
   jobs,
   hasExpiring = false,
   isGuest,
+  isAuthLoading = false,
   stateName,
   qualificationLabel,
   sectionTitle,
@@ -18,11 +19,13 @@ export function MainJobsSection({
   jobs: JobCardProps[];
   hasExpiring?: boolean;
   isGuest: boolean;
+  isAuthLoading?: boolean;
   stateName: string;
   qualificationLabel?: string;
   sectionTitle?: string;
 }) {
   const shouldRenderCtaAfterCard = (index: number, total: number) => {
+    if (isAuthLoading) return false;
     if (!isGuest || total === 0) return false;
     if (total < 3) return index === total - 1;
 
@@ -55,10 +58,11 @@ export function MainJobsSection({
           jobs.map((job, index) => (
             <Fragment key={job.id}>
               <div className="w-full">
-                <JobCard {...job} />
+                <JobCard {...job} isAuthLoading={isAuthLoading} />
               </div>
               {shouldRenderCtaAfterCard(index, jobs.length) && (
                 <AlertsCTA
+                  isGuest={isGuest}
                   qualification={qualificationLabel}
                   state={stateName}
                 />

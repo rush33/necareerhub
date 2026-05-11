@@ -36,7 +36,7 @@ export default function BottomNavbar() {
   };
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-[9999] md:hidden">
+    <nav className="fixed bottom-0 left-0 right-0 z-[60] md:hidden">
       <div
         className="flex justify-around items-center h-[72px] px-2 pb-1 bg-white 
     dark:bg-[#0f0d18] border-t  dark:border-white/[0.06]  border-gray-200"

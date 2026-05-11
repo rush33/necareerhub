@@ -1,12 +1,19 @@
-import { Suspense } from "react";
 import { Metadata } from "next";
 
+import StateIntro from "@/components/public/jobs/StateIntro";
 import { StatePageProps } from "@/types/job";
+import JobsResultClient from "@/components/public/jobs/JobsResultClient";
+import NotFound from "@/components/public/not-found/NotFound";
+import JobsLayoutClient from "@/components/public/jobs/JobsLayoutClient";
+import BrowseByStates from "@/components/public/brose-states/BrowseByStates";
 import { getStateName } from "@/utils/helpers";
 import { STATES_SLUGS } from "@/lib/constants/states";
-import JobListSkeleton from "@/components/public/jobs/JobListingsSkeleton";
-
-import JobListServer from "./JobListServer";
+import BrowseByStateQualification from "@/components/public/browse-state-qualification/BrowseByStateQualification";
+import StickyAlertsBanner from "@/components/public/jobs/StickyAlertsBanner";
+import { supabaseAdmin } from "@/lib/supabase/admin";
+import { queryJobs } from "@/lib/jobs/queryJobs";
+import { PAGE_SIZE } from "@/lib/constants/constants";
+import { mapToJobCardWithAuth } from "@/lib/jobs/mappers";
 
 export const revalidate = 3600;
 
@@ -33,13 +40,57 @@ export async function generateStaticParams() {
   }));
 }
 
-export default async function StateJobsPage({
-  params,
-  searchParams,
-}: StatePageProps) {
+export default async function StateJobsPage({ params }: StatePageProps) {
+  const { state } = await params;
+  const stateObj = STATES_SLUGS.find((s) => s.slug === state);
+
+  if (!stateObj) return <NotFound label="State" />;
+
+  const stateName = getStateName(state) ?? "";
+  const searchParams = { state };
+  const { data, error } = await queryJobs(
+    supabaseAdmin,
+    searchParams,
+    [],
+    undefined,
+    true,
+  );
+  const safeData = error || !data ? [] : data;
+  const hasMore = safeData.length > PAGE_SIZE;
+  const trimmedData = safeData.slice(0, PAGE_SIZE);
+  const jobs = trimmedData.map((job) =>
+    mapToJobCardWithAuth(job, { isLoggedIn: false }),
+  );
+  const lastJob = trimmedData[trimmedData.length - 1];
+  const nextCursor =
+    hasMore && lastJob
+      ? {
+          created_at: lastJob.created_at,
+          id: lastJob.id,
+          state: lastJob.state,
+        }
+      : null;
+
   return (
-    <Suspense fallback={<JobListSkeleton />}>
-      <JobListServer params={params} searchParams={searchParams} />
-    </Suspense>
+    <main>
+      <StateIntro state={stateName} />
+      <JobsLayoutClient isSearchVisible={false} isStateVisible={false}>
+        <JobsResultClient
+          baseSearchParams={searchParams}
+          currentState={state}
+          initialData={{
+            jobs,
+            expiringJobs: [],
+            hasMore,
+            nextCursor,
+            viewMode: "state",
+          }}
+          initialViewMode="state"
+        />
+      </JobsLayoutClient>
+      <StickyAlertsBanner state={stateName} />
+      <BrowseByStateQualification />
+      <BrowseByStates />
+    </main>
   );
 }

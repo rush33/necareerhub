@@ -26,7 +26,8 @@ const JobCard = ({
   isActive,
   isSaved,
   isLoggedIn,
-}: JobCardProps) => {
+  isAuthLoading = false,
+}: JobCardProps & { isAuthLoading?: boolean }) => {
   const categoryLabel = getLabelFromValue(POST_TYPE, category);
   const formattedDate = formatDate(lastDate);
   const daysLeft = getDaysLeftLabel(lastDate);
@@ -73,7 +74,12 @@ const JobCard = ({
             <ArrowRightIcon className="h-3 w-3" />
           </div>
 
-          <JobCardActions isLoggedIn={isLoggedIn} jobId={id} saved={isSaved} />
+          <JobCardActions
+            isAuthLoading={isAuthLoading}
+            isLoggedIn={isLoggedIn}
+            jobId={id}
+            saved={isSaved}
+          />
         </div>
       </div>
 
@@ -86,7 +92,12 @@ const JobCard = ({
       </div>
 
       <div className="md:hidden relative z-20 my-3 flex items-center justify-between gap-3">
-        <JobCardActions isLoggedIn={isLoggedIn} jobId={id} saved={isSaved} />
+        <JobCardActions
+          isAuthLoading={isAuthLoading}
+          isLoggedIn={isLoggedIn}
+          jobId={id}
+          saved={isSaved}
+        />
 
         <div className="flex items-center gap-1 text-[11px] md:text-sm font-medium text-default-500">
           <span>View details</span>

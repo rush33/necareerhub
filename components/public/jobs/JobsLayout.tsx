@@ -1,37 +1,29 @@
-import { Cursor, JobCardProps, JobSearchParams } from "@/types/job";
+import { Suspense } from "react";
 
+import { JobsLayoutProps } from "@/types/job";
+import { createServerSupabaseClient } from "@/lib/supabase/server";
+
+import JobListingsSkeleton from "./JobListingsSkeleton";
 import JobsLayoutClient from "./JobsLayoutClient";
-import JobsListings from "./JobsListings";
+import JobsResult from "./JobsResult";
 
-type JobsLayoutProps = {
-  searchParams: JobSearchParams;
-  user: { id: string } | null;
-  jobs: {
-    viewMode: "home" | "state" | "filtered";
-    jobs: JobCardProps[];
-    expiringJobs: JobCardProps[];
-    hasMore: boolean;
-    nextCursor: Cursor | null;
-  };
-};
+export default async function JobsLayout({ searchParams }: JobsLayoutProps) {
+  const supabase = await createServerSupabaseClient();
+  const {
+    data: { session },
+  } = await supabase.auth.getSession();
+  const suspenseKey = JSON.stringify(searchParams);
 
-export default function JobsLayout({
-  searchParams,
-  user,
-  jobs,
-}: JobsLayoutProps) {
   return (
     <JobsLayoutClient>
-      <JobsListings
-        currentState="all"
-        expiringJobs={jobs.expiringJobs}
-        hasMore={jobs.hasMore}
-        initialCursor={jobs.nextCursor}
-        isGuest={!user}
-        jobs={jobs.jobs}
-        searchParams={searchParams}
-        viewMode={jobs.viewMode}
-      />
+      <Suspense key={suspenseKey} fallback={<JobListingsSkeleton />}>
+        <JobsResult
+          currentState="all"
+          initialViewMode="home"
+          isGuest={!session}
+          searchParams={searchParams}
+        />
+      </Suspense>
     </JobsLayoutClient>
   );
 }
