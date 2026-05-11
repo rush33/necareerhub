@@ -1,6 +1,5 @@
 "use client";
 
-import type { ReactNode } from "react";
 import { Button } from "@heroui/button";
 import { ArrowLeftIcon } from "@heroicons/react/24/outline";
 import { Card } from "@heroui/card";
@@ -14,17 +13,7 @@ import { ChannelsBanner } from "../banner/ChannelsBanner";
 import JobDescription from "./JobDescription";
 import { JobDetailsActionButtons } from "./JobDetailsActionButton";
 
-type JobDetailsWithActionsProps = JobDetailsProps & {
-  saveAction?: ReactNode;
-  mobileSaveAction?: ReactNode;
-};
-
-const JobDetails = ({
-  job,
-  isLoggedIn,
-  saveAction,
-  mobileSaveAction,
-}: JobDetailsWithActionsProps) => {
+const JobDetails = ({ job, isLoggedIn }: JobDetailsProps) => {
   return (
     <>
       <div className="hidden md:flex">
@@ -82,11 +71,7 @@ const JobDetails = ({
             shadow="none"
           >
             <h3 className="text-xl font-semibold">Important Links</h3>
-            <JobDetailsActionButtons
-              isLoggedIn={isLoggedIn}
-              job={job}
-              saveAction={saveAction}
-            />
+            <JobDetailsActionButtons isLoggedIn={isLoggedIn} job={job} />
           </Card>
 
           {!isLoggedIn && (
@@ -103,7 +88,6 @@ const JobDetails = ({
               isMobile
               isLoggedIn={isLoggedIn}
               job={job}
-              mobileSaveAction={mobileSaveAction}
             />
           </div>
         </div>
