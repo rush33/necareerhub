@@ -112,12 +112,12 @@ export type JobPageProps = {
 };
 
 export type StatePageProps = {
-  params: Promise<{ state: string }>;
+  params: Promise<{ stateSlug: string }>;
   searchParams: Promise<JobSearchParams>;
 };
 
 export type StateQualificationPageProps = {
-  params: Promise<{ state: string; qualification: string }>;
+  params: Promise<{ stateSlug: string; qualification: string }>;
   searchParams: Promise<JobSearchParams>;
 };
 

@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { notFound } from "next/navigation";
 
 import StateIntro from "@/components/public/jobs/StateIntro";
 import { StatePageProps } from "@/types/job";
@@ -20,7 +21,11 @@ export const revalidate = 3600;
 export async function generateMetadata({
   params,
 }: StatePageProps): Promise<Metadata> {
-  const { state } = await params;
+  const { stateSlug } = await params;
+
+  if (!stateSlug.endsWith("-govt-jobs")) return notFound();
+
+  const state = stateSlug.replace("-govt-jobs", "");
   const stateName = getStateName(state);
 
   return {
@@ -29,19 +34,23 @@ export async function generateMetadata({
     description: `Latest ${stateName} government job notifications updated daily. Apply for police, PSC, grade IV and district jobs in ${stateName}.`,
 
     alternates: {
-      canonical: `/${state}-govt-jobs`,
+      canonical: `/${stateSlug}`,
     },
   };
 }
 
 export async function generateStaticParams() {
   return STATES_SLUGS.map((s) => ({
-    state: s.slug,
+    stateSlug: `${s.slug}-govt-jobs`,
   }));
 }
 
 export default async function StateJobsPage({ params }: StatePageProps) {
-  const { state } = await params;
+  const { stateSlug } = await params;
+
+  if (!stateSlug.endsWith("-govt-jobs")) return notFound();
+
+  const state = stateSlug.replace("-govt-jobs", "");
   const stateObj = STATES_SLUGS.find((s) => s.slug === state);
 
   if (!stateObj) return <NotFound label="State" />;

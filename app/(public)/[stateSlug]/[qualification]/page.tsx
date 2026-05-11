@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { notFound } from "next/navigation";
 
 import { StateQualificationPageProps } from "@/types/job";
 import JobsResultClient from "@/components/public/jobs/JobsResultClient";
@@ -21,8 +22,11 @@ export const revalidate = 3600;
 export async function generateMetadata({
   params,
 }: StateQualificationPageProps): Promise<Metadata> {
-  const { state, qualification } = await params;
+  const { stateSlug, qualification } = await params;
 
+  if (!stateSlug.endsWith("-govt-jobs")) return notFound();
+
+  const state = stateSlug.replace("-govt-jobs", "");
   const stateName = getStateName(state);
   const originalQualValue = qualification.replace(/-/g, "_");
 
@@ -42,7 +46,7 @@ export async function generateMetadata({
     description: `Apply for ${qualLabel.toLowerCase()} government jobs in ${stateName}. Latest vacancies, eligibility and updates.`,
 
     alternates: {
-      canonical: `/${state}-govt-jobs/${qualification}`,
+      canonical: `/${stateSlug}/${qualification}`,
     },
 
     robots: {
@@ -60,7 +64,7 @@ export async function generateStaticParams() {
       if (q.value === "all") continue;
 
       params.push({
-        state: state.slug,
+        stateSlug: `${state.slug}-govt-jobs`,
         qualification: q.value.replace(/_/g, "-"),
       });
     }
@@ -72,8 +76,11 @@ export async function generateStaticParams() {
 export default async function StateQualificationPage({
   params,
 }: StateQualificationPageProps) {
-  const { state, qualification } = await params;
+  const { stateSlug, qualification } = await params;
 
+  if (!stateSlug.endsWith("-govt-jobs")) return notFound();
+
+  const state = stateSlug.replace("-govt-jobs", "");
   const originalQualValue = qualification.replace(/-/g, "_");
 
   const stateObj = STATES_SLUGS.find((s) => s.slug === state);
