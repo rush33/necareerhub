@@ -25,27 +25,9 @@ const MarketingSection = () => {
         for you, delivered the moment they&apos;re live.
       </p> */}
 
-      {/* Feature pills */}
-      <div className="mt-4 flex flex-wrap gap-2 text-default-600">
-        {[
-          { icon: "🔔", text: "Instant job alerts" },
-          { icon: "📌", text: "Save & track jobs" },
-          { icon: "🗓️", text: "Last date reminders" },
-          { icon: "🚫", text: "Zero ads" },
-        ].map(({ icon, text }) => (
-          <div
-            key={text}
-            className="flex items-center gap-2 rounded-full border border-violet-500/30 bg-violet-500/10 px-2.5 py-1 backdrop-blur-sm"
-          >
-            <span className="text-sm">{icon}</span>
-            <span className="text-xs font-medium">{text}</span>
-          </div>
-        ))}
-      </div>
-
       {/* Social proof */}
-      <div className="hidden sm:flex mt-8 items-center gap-3">
-        <div className="flex -space-x-2">
+      <div className="flex mt-3 md:mt-8 items-center gap-3">
+        <div className="hidden md:flex -space-x-2">
           {["A", "R", "M", "S"].map((l) => (
             <div
               key={l}
@@ -57,10 +39,27 @@ const MarketingSection = () => {
         </div>
         <p className="text-xs text-default-400">
           <span className="font-semibold text-default-600">
-            500+ job seekers
+            2000+ job seekers in North East
           </span>{" "}
           already signed up
         </p>
+      </div>
+
+      {/* Feature pills */}
+      <div className="mt-4 flex flex-wrap gap-2 text-default-600">
+        {[
+          { icon: "🔔", text: "Instant job alerts" },
+          { icon: "📌", text: "Save & track jobs" },
+          { icon: "🗓️", text: "Last date reminders" },
+        ].map(({ icon, text }) => (
+          <div
+            key={text}
+            className="flex items-center gap-2 rounded-full border border-violet-500/30 bg-violet-500/10 px-2.5 py-1 backdrop-blur-sm"
+          >
+            <span className="text-sm">{icon}</span>
+            <span className="text-xs font-medium">{text}</span>
+          </div>
+        ))}
       </div>
     </section>
   );
