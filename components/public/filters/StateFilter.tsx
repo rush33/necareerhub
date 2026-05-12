@@ -11,13 +11,13 @@ export default function StateFilter() {
   const searchParams = useSearchParams();
   const [isPending, startTransition] = useTransition();
 
-  const selectedState = searchParams.get("state") ?? "all";
+  const selectedState = searchParams?.get("state") ?? "all";
 
   const selectedLabel =
     STATE_OPTIONS.find((s) => s.value === selectedState)?.label ?? "All India";
 
   const onSelect = (key: string) => {
-    const params = new URLSearchParams(searchParams.toString());
+    const params = new URLSearchParams(searchParams?.toString() ?? "");
 
     if (key === "all") {
       params.delete("state");

@@ -9,7 +9,7 @@ import { usePathname } from "next/navigation";
 import { QUALIFICATIONS } from "@/lib/constants/qualifications";
 
 export default function BrowseByStateQualification() {
-  const pathname = usePathname();
+  const pathname = usePathname() ?? "/";
   const basePath = pathname.split("/").slice(0, 2).join("/");
   const currentQualification = pathname.split("/")[2];
 

@@ -9,7 +9,7 @@ import { MapPinIcon } from "@heroicons/react/24/outline";
 import { STATES_SLUGS } from "@/lib/constants/states";
 
 export default function BrowseByStates() {
-  const pathname = usePathname();
+  const pathname = usePathname() ?? "/";
 
   const currentState = pathname.split("/")[1]?.replace("-govt-jobs", "");
 

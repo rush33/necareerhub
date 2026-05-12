@@ -20,8 +20,14 @@ const tabs = [
   { href: "/saved", label: "Saved", Icon: BookmarkIcon },
 ];
 
-export default function BottomNavbar() {
-  const pathname = usePathname();
+export default function BottomNavbar({
+  isAuthenticated,
+}: {
+  isAuthenticated: boolean | null;
+}) {
+  const pathname = usePathname() ?? "/";
+
+  if (isAuthenticated !== true) return null;
 
   const isActive = (tab: (typeof tabs)[0]) => {
     const { href, aliases = [] } = tab;

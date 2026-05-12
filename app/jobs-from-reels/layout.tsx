@@ -13,7 +13,7 @@ export default function JobsFromReelsLayout({
       <div className="fixed inset-0 bg-[radial-gradient(circle_at_80%_80%,rgba(59,130,246,0.1),transparent_50%)] dark:bg-[radial-gradient(circle_at_80%_80%,rgba(59,130,246,0.1),transparent_50%)]" />
 
       <div className="relative z-10 flex min-h-screen flex-col">
-        <Header user={null} />
+        <Header isAuthenticated={false} />
         <main className="container mx-auto w-full max-w-7xl flex-grow px-6 pt-4">
           {children}
         </main>

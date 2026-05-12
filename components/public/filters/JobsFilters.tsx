@@ -20,16 +20,16 @@ const JobsFilters = ({
   isQualificationVisible: boolean;
 }) => {
   const router = useRouter();
-  const pathname = usePathname();
+  const pathname = usePathname() ?? "/";
   const searchParams = useSearchParams();
 
   const hasActiveFilters =
-    searchParams.has("state") ||
-    searchParams.has("category") ||
-    searchParams.has("qualification");
+    searchParams?.has("state") ||
+    searchParams?.has("category") ||
+    searchParams?.has("qualification");
 
   const handleResetFilters = () => {
-    const params = new URLSearchParams(searchParams.toString());
+    const params = new URLSearchParams(searchParams?.toString() ?? "");
 
     params.delete("state");
     params.delete("category");

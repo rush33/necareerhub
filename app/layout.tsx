@@ -7,7 +7,6 @@ import { fontSans } from "@/config/fonts";
 import { siteConfig } from "@/config/site";
 import ScrollToTop from "@/components/heroui/Scroll";
 import InstagramBanner from "@/components/public/banner/InstagramBanner";
-import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { NE_CAREERHUB_LOGO_URL } from "@/lib/constants/constants";
 
 import { Providers } from "./providers";
@@ -82,29 +81,26 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   const gaId = process.env.NEXT_PUBLIC_GA_ID;
-  const supabase = await createServerSupabaseClient();
-  const {
-    data: { session },
-  } = await supabase.auth.getSession();
 
   return (
-    <html
-      suppressHydrationWarning
-      data-auth={session ? "true" : "false"}
-      lang="en"
-    >
+    <html suppressHydrationWarning data-auth="guest" lang="en">
       <body
         className={clsx(
           "min-h-screen bg-background text-foreground font-sans antialiased",
           fontSans.variable,
         )}
       >
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var m=document.cookie.match(/(?:^|;\\s*)nech-auth=([^;]*)/);if(m&&m[1])document.documentElement.setAttribute('data-auth','authenticated');})();`,
+          }}
+        />
         <InstagramBanner />
         <Providers
           themeProps={{

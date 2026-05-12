@@ -6,7 +6,7 @@
   display: none !important;
 }
 
-html[data-auth="true"] .auth-only {
+html[data-auth="authenticated"] .auth-only {
   display: block !important;
 }
 
@@ -14,7 +14,7 @@ html[data-auth="true"] .auth-only {
   display: block !important;
 }
 
-html[data-auth="true"] .guest-only {
+html[data-auth="authenticated"] .guest-only {
   display: none !important;
 }
 

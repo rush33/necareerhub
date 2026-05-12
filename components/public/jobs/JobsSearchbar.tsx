@@ -12,7 +12,7 @@ const JobsSearchbar = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  const initialValue = searchParams.get("q") ?? "";
+  const initialValue = searchParams?.get("q") ?? "";
   const [value, setValue] = useState(initialValue);
   const [isError, setIsError] = useState(false);
 
@@ -31,7 +31,7 @@ const JobsSearchbar = () => {
 
     if (trimmed === lastSubmittedRef.current) return;
 
-    const params = new URLSearchParams(searchParams.toString());
+    const params = new URLSearchParams(searchParams?.toString() ?? "");
 
     params.set("q", trimmed);
     params.delete("page");
@@ -52,7 +52,7 @@ const JobsSearchbar = () => {
       setIsError(false);
 
       if (lastSubmittedRef.current) {
-        const params = new URLSearchParams(searchParams.toString());
+        const params = new URLSearchParams(searchParams?.toString() ?? "");
 
         params.delete("q");
         params.delete("page");

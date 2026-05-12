@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-import { getBlogBySlug } from "@/lib/blogs/blogs";
+import { getBlogBySlug, getBlogSlugs } from "@/lib/blogs/blogs";
 import { NE_CAREERHUB_LOGO_URL } from "@/lib/constants/constants";
 
 export const size = {
@@ -9,6 +9,13 @@ export const size = {
 };
 
 export const contentType = "image/png";
+export const revalidate = 3600;
+
+export async function generateStaticParams() {
+  const slugs = await getBlogSlugs();
+
+  return slugs.map((slug) => ({ slug }));
+}
 
 export default async function Image({ params }: { params: { slug: string } }) {
   const { slug } = await params;
