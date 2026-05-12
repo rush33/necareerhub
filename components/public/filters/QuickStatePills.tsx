@@ -14,14 +14,14 @@ export default function QuickStatePills({
   className = "",
 }: QuickStatePillsProps) {
   const router = useRouter();
-  const pathname = usePathname();
+  const pathname = usePathname() ?? "/";
   const searchParams = useSearchParams();
   const [isPending, startTransition] = useTransition();
 
-  const selectedState = searchParams.get("state") ?? "all";
+  const selectedState = searchParams?.get("state") ?? "all";
 
   const onSelect = (key: string) => {
-    const params = new URLSearchParams(searchParams.toString());
+    const params = new URLSearchParams(searchParams?.toString() ?? "");
 
     if (key === "all") {
       params.delete("state");

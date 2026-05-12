@@ -11,12 +11,11 @@ const JobCategoryFilter = () => {
   const [isPending, startTransition] = useTransition();
 
   // Read from URL
-  const selectedCategories = searchParams.get("category")
-    ? searchParams.get("category")!.split(",")
-    : [];
+  const categoryParam = searchParams?.get("category") ?? "";
+  const selectedCategories = categoryParam ? categoryParam.split(",") : [];
 
   const onChange = (values: string[]) => {
-    const params = new URLSearchParams(searchParams.toString());
+    const params = new URLSearchParams(searchParams?.toString() ?? "");
 
     if (values.length === 0) {
       params.delete("category");

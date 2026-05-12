@@ -12,7 +12,7 @@ const QualificationFilter = () => {
   const [isPending, startTransition] = useTransition();
 
   // 1. Get single string value (default to "all")
-  const selectedQual = searchParams.get("qualification") ?? "all";
+  const selectedQual = searchParams?.get("qualification") ?? "all";
 
   // 2. Find the correct label to display on the button
   const selectedLabel =
@@ -21,7 +21,7 @@ const QualificationFilter = () => {
 
   // 3. Update handler to accept a single string key
   const onSelect = (key: string) => {
-    const params = new URLSearchParams(searchParams.toString());
+    const params = new URLSearchParams(searchParams?.toString() ?? "");
 
     if (key === "all") {
       params.delete("qualification");

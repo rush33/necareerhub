@@ -13,7 +13,7 @@ export default function DepartmentsPageClientWrapper({
   const router = useRouter();
 
   useEffect(() => {
-    if (params.get("created") === "1") {
+    if (params?.get("created") === "1") {
       addToast({
         title: "Added",
         variant: "solid",
