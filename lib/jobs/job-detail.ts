@@ -1,6 +1,5 @@
 import { FetchJobWithIdParams, JobDetails } from "@/types/job";
 
-import { getCachedJobDetail, setCachedJobDetail } from "../redis/jobs";
 import { createPublicServerClient } from "../supabase/public-server";
 
 import { mapJobDetails } from "./mappers";
@@ -8,14 +7,6 @@ import { mapJobDetails } from "./mappers";
 export async function fetchJobBySlug({
   slug,
 }: FetchJobWithIdParams): Promise<JobDetails | null> {
-  const cached = await getCachedJobDetail(slug);
-
-  if (cached) {
-    const mapped = mapJobDetails(cached as Parameters<typeof mapJobDetails>[0]);
-
-    return { ...mapped, isSaved: false };
-  }
-
   const supabase = createPublicServerClient();
 
   const { data, error } = await supabase
@@ -49,8 +40,6 @@ export async function fetchJobBySlug({
     .single();
 
   if (error || !data) return null;
-
-  await setCachedJobDetail(slug, data);
 
   const mapped = mapJobDetails(data as Parameters<typeof mapJobDetails>[0]);
 
