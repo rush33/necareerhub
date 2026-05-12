@@ -12,7 +12,6 @@ import {
 import { Button } from "@heroui/button";
 import { link as linkStyles } from "@heroui/theme";
 import NextLink from "next/link";
-import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import clsx from "clsx";
 import {
@@ -37,7 +36,6 @@ interface HeaderProps {
 }
 
 export default function Header({ isAuthenticated }: HeaderProps) {
-  const router = useRouter();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [user, setUser] = useState<SessionUser>(null);
 
@@ -71,8 +69,8 @@ export default function Header({ isAuthenticated }: HeaderProps) {
     const supabase = createClient();
 
     await supabase.auth.signOut();
-    router.push("/");
-    router.refresh();
+    document.cookie = "nech-auth=; max-age=0; path=/";
+    window.location.href = "/";
   };
 
   return (
