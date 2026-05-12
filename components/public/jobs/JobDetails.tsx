@@ -3,9 +3,11 @@
 import { Button } from "@heroui/button";
 import { ArrowLeftIcon } from "@heroicons/react/24/outline";
 import { Card } from "@heroui/card";
+import { useEffect, useState } from "react";
 
 import JobHeader from "@/components/public/jobs/JobHeader";
 import { JobDetailsProps } from "@/types/job";
+import { createClient } from "@/lib/supabase/client";
 
 import { StickyDeadlineBanner } from "../banner/StickyDeadlineBanner";
 import { ChannelsBanner } from "../banner/ChannelsBanner";
@@ -14,6 +16,64 @@ import JobDescription from "./JobDescription";
 import { JobDetailsActionButtons } from "./JobDetailsActionButton";
 
 const JobDetails = ({ job, isLoggedIn }: JobDetailsProps) => {
+  const [isLoggedInClient, setIsLoggedInClient] = useState(isLoggedIn);
+  const [isSavedClient, setIsSavedClient] = useState(job.isSaved);
+
+  useEffect(() => {
+    const hasNechAuthCookie = document.cookie.split(";").some((cookiePart) => {
+      const [name, ...rest] = cookiePart.trim().split("=");
+
+      if (name !== "nech-auth") return false;
+
+      return rest.join("=").trim() !== "";
+    });
+
+    setIsLoggedInClient(hasNechAuthCookie);
+
+    if (!hasNechAuthCookie) {
+      setIsSavedClient(false);
+
+      return;
+    }
+
+    let isMounted = true;
+
+    const hydrateSavedState = async () => {
+      const supabase = createClient();
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+
+      if (!user) {
+        if (!isMounted) return;
+
+        setIsLoggedInClient(false);
+        setIsSavedClient(false);
+
+        return;
+      }
+
+      const { data: savedJob } = await supabase
+        .from("saved_jobs")
+        .select("job_id")
+        .eq("job_id", job.id)
+        .eq("user_id", user.id)
+        .maybeSingle();
+
+      if (!isMounted) return;
+
+      setIsSavedClient(!!savedJob);
+    };
+
+    void hydrateSavedState();
+
+    return () => {
+      isMounted = false;
+    };
+  }, [job.id]);
+
+  const clientJob = { ...job, isSaved: isSavedClient };
+
   return (
     <>
       <div className="hidden md:flex">
@@ -44,11 +104,11 @@ const JobDetails = ({ job, isLoggedIn }: JobDetailsProps) => {
           />
 
           <StickyDeadlineBanner
-            isLoggedIn={isLoggedIn}
+            isLoggedIn={isLoggedInClient}
             lastDate={job.lastDate}
           />
 
-          {isLoggedIn && (
+          {isLoggedInClient && (
             <div>
               <span className="text-yellow-600 dark:text-yellow-400 underline underline-offset-4 decoration-dotted decoration-yellow-400/50 text-xs md:text-sm mb-5">
                 🔔 Hint: Save this job to get a reminder before last date.
@@ -57,7 +117,7 @@ const JobDetails = ({ job, isLoggedIn }: JobDetailsProps) => {
           )}
 
           <JobDescription content={job.description} />
-          {!isLoggedIn && (
+          {!isLoggedInClient && (
             <div className="block md:hidden">
               <ChannelsBanner />
             </div>
@@ -71,10 +131,13 @@ const JobDetails = ({ job, isLoggedIn }: JobDetailsProps) => {
             shadow="none"
           >
             <h3 className="text-xl font-semibold">Important Links</h3>
-            <JobDetailsActionButtons isLoggedIn={isLoggedIn} job={job} />
+            <JobDetailsActionButtons
+              isLoggedIn={isLoggedInClient}
+              job={clientJob}
+            />
           </Card>
 
-          {!isLoggedIn && (
+          {!isLoggedInClient && (
             <div className="mt-4">
               <ChannelsBanner />
             </div>
@@ -86,8 +149,8 @@ const JobDetails = ({ job, isLoggedIn }: JobDetailsProps) => {
           <div className="dark:bg-[#0f0d18] border-t border-default-200 bg-content1 px-3 py-2">
             <JobDetailsActionButtons
               isMobile
-              isLoggedIn={isLoggedIn}
-              job={job}
+              isLoggedIn={isLoggedInClient}
+              job={clientJob}
             />
           </div>
         </div>

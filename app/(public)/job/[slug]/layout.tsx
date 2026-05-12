@@ -1,3 +1,15 @@
+import Script from "next/script";
+
 export default function JobLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  return (
+    <>
+      <Script
+        async
+        crossOrigin="anonymous"
+        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5443883642969751"
+        strategy="afterInteractive"
+      />
+      {children}
+    </>
+  );
 }

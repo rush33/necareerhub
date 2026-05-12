@@ -50,7 +50,7 @@ export default async function Image({ params }: { params: { slug: string } }) {
         />
 
         {/* Department logo in red circle */}
-        {job.department_logo ? (
+        {/* {job.department_logo ? (
           <div
             style={{
               width: 108,
@@ -75,7 +75,7 @@ export default async function Image({ params }: { params: { slug: string } }) {
               }}
             />
           </div>
-        ) : null}
+        ) : null} */}
 
         {/* Job Title */}
         <div

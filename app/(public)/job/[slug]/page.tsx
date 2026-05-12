@@ -1,16 +1,17 @@
-// export const revalidate = 86400;
+export const dynamic = "force-static";
+export const revalidate = 86400;
 
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 
 import JobDetails from "@/components/public/jobs/JobDetails";
-import { fetchJobBySlug } from "@/lib/jobs/jobs";
+import { fetchJobBySlug } from "@/lib/jobs/job-detail";
 import { JobPageProps, StateKey } from "@/types/job";
-import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { generateExcerpt } from "@/lib/seo/seo";
 import { getLocations, mapQualificationToGoogleEnum } from "@/utils/helpers";
 import { Location } from "@/types/job";
+import AdBanner from "@/components/public/banner/AdBanner";
 
 const getJob = cache(async (slug: string) => {
   return fetchJobBySlug({ slug });
@@ -50,34 +51,15 @@ export async function generateMetadata({
 export default async function JobDetailPage({ params }: JobPageProps) {
   const { slug } = await params;
 
-  const supabase = await createServerSupabaseClient();
-
-  const jobPromise = getJob(slug);
-  const userPromise = supabase.auth.getUser();
-
-  const [job, userResult] = await Promise.all([jobPromise, userPromise]);
+  const job = await getJob(slug);
 
   if (!job) notFound();
-
-  const user = userResult.data.user;
-
-  let isSaved = false;
-
-  if (user) {
-    const { data: savedJob } = await supabase
-      .from("saved_jobs")
-      .select("job_id")
-      .eq("job_id", job.id)
-      .maybeSingle();
-
-    isSaved = !!savedJob;
-  }
 
   // Schema for Google Jobs
   const postedDate = new Date(job.createdAt).toISOString();
   const expiryDate = job.lastDate
     ? new Date(job.lastDate).toISOString()
-    : new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
+    : new Date("2099-12-31").toISOString();
   const locations = getLocations(job.state as StateKey | "all");
   const jobLocations = locations.map((location: Location) => ({
     "@type": "Place",
@@ -138,7 +120,10 @@ export default async function JobDetailPage({ params }: JobPageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         type="application/ld+json"
       />
-      <JobDetails isLoggedIn={!!user} job={{ ...job, isSaved }} />
+      <JobDetails isLoggedIn={false} job={{ ...job, isSaved: false }} />
+      <div className="mt-5 md:mb-10 min-h-[280px] w-full block overflow-hidden">
+        <AdBanner key={`${slug}-bottom`} />
+      </div>
     </>
   );
 }

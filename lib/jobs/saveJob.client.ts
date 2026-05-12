@@ -1,6 +1,7 @@
 import * as Sentry from "@sentry/nextjs";
 
 import { createClient } from "../supabase/client";
+import { createPublicServerClient } from "../supabase/public-server";
 
 export async function toggleSaveJob(
   jobId: string,
@@ -59,7 +60,7 @@ export async function toggleSaveJob(
 }
 
 export async function getJobForOG(slug: string) {
-  const supabase = createClient();
+  const supabase = createPublicServerClient();
   const { data } = await supabase
     .from("jobs")
     .select(
@@ -77,6 +78,6 @@ export async function getJobForOG(slug: string) {
   return {
     title: data.title,
     last_date: data.last_date,
-    department_logo: data.departments?.[0]?.image_url ?? "",
+    // department_logo: data.departments?.[0]?.image_url ?? "",
   };
 }
