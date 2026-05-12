@@ -5,6 +5,8 @@ import Link from "next/link";
 import { title } from "@/components/heroui/primitives";
 import { getBlogs } from "@/lib/blogs/blogs";
 
+export const revalidate = 3600;
+
 export default async function BlogPage() {
   const blogs = await getBlogs();
 

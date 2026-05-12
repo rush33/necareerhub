@@ -1,14 +1,22 @@
 import { Avatar } from "@heroui/avatar";
 import { Metadata } from "next";
 
-import { getBlogBySlug } from "@/lib/blogs/blogs";
+import { getBlogBySlug, getBlogSlugs } from "@/lib/blogs/blogs";
 import { BlogPageProps } from "@/types/blog";
 import { formatDate } from "@/utils/helpers";
 import NotFound from "@/components/public/not-found/NotFound";
 import { generateExcerpt } from "@/lib/seo/seo";
 import AlertsCTA from "@/components/public/jobs/AlertsCTA";
-import { createServerSupabaseClient } from "@/lib/supabase/server";
 import AdBanner from "@/components/public/banner/AdBanner";
+
+export const revalidate = 604800;
+export const dynamicParams = true;
+
+export async function generateStaticParams() {
+  const slugs = await getBlogSlugs();
+
+  return slugs.map((slug) => ({ slug }));
+}
 
 export async function generateMetadata({
   params,
@@ -44,10 +52,6 @@ export async function generateMetadata({
 export default async function BlogPage({ params }: BlogPageProps) {
   const { slug } = await params;
   const blog = await getBlogBySlug(slug);
-  const supabase = await createServerSupabaseClient();
-  const {
-    data: { session },
-  } = await supabase.auth.getSession();
 
   if (!blog) return <NotFound label="Blog" />;
 
@@ -138,11 +142,9 @@ export default async function BlogPage({ params }: BlogPageProps) {
         </section>
       </article>
 
-      {!session && (
-        <div className="my-5 mx-auto max-w-3xl px-4 text-pretty">
-          <AlertsCTA state="" />
-        </div>
-      )}
+      <div className="my-5 mx-auto max-w-3xl px-4 text-pretty">
+        <AlertsCTA state="" />
+      </div>
 
       {/* BOTTOM AD */}
       <div className="mt-5 md:mb-10 min-h-[280px] w-full block overflow-hidden">

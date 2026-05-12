@@ -22,6 +22,14 @@ export async function queryBlogs(supabase: SupabaseClient<Database>) {
   return query;
 }
 
+export async function queryBlogSlugs(supabase: SupabaseClient<Database>) {
+  const query = supabase.from("blogs").select("slug").order("created_at", {
+    ascending: false,
+  });
+
+  return query;
+}
+
 export async function queryBlogBySlug(
   supabase: SupabaseClient<Database>,
   slug: string,
