@@ -1,4 +1,3 @@
-import { createServerSupabaseClient } from "@/lib/supabase/server";
 import {
   Cursor,
   FetchJobWithIdParams,
@@ -7,10 +6,11 @@ import {
   JobSearchParams,
   ReelWithJob,
 } from "@/types/job";
-import { DbReelJobRow, DbSavedJobRow } from "@/types/db";
+import { DbReelJobRow } from "@/types/db";
 
 import { PAGE_SIZE } from "../constants/constants";
 import { getCachedJobDetail, setCachedJobDetail } from "../redis/jobs";
+import { createPublicServerClient } from "../supabase/public-server";
 
 import { queryExpiringJobs, queryJobs, queryJobsFromReels } from "./queryJobs";
 import { mapJobDetails, mapToJobCardWithAuth } from "./mappers";
@@ -28,7 +28,7 @@ export async function fetchJobs(
   hasMore: boolean;
   nextCursor: Cursor | null;
 }> {
-  const supabase = await createServerSupabaseClient();
+  const supabase = createPublicServerClient();
   const {
     data: { session },
   } = await supabase.auth.getSession();
@@ -115,7 +115,7 @@ export async function fetchJobBySlug({
   }
 
   // ── 2. Cache miss: fetch from Supabase ───────────────────────────
-  const supabase = await createServerSupabaseClient();
+  const supabase = await createPublicServerClient();
 
   const { data, error } = await supabase
     .from("jobs")
@@ -157,48 +157,11 @@ export async function fetchJobBySlug({
   return { ...mapped, isSaved: false };
 }
 
-export async function getSavedJobs() {
-  const supabase = await createServerSupabaseClient();
-
-  const { data, error } = await supabase
-    .from("saved_jobs")
-    .select(
-      `
-      saved_at,
-      jobs (
-        id,
-        slug,
-        title,
-        category,
-        state,
-        last_date,
-        created_at,
-        is_active,
-        departments (
-        name,
-        image_url
-        )
-      )
-    `,
-    )
-    .order("saved_at", { ascending: false })
-    .overrideTypes<DbSavedJobRow[]>();
-
-  if (error) throw error;
-
-  return (data || [])
-    .filter((row) => row.jobs !== null)
-    .map((row) => ({
-      savedAt: row.saved_at,
-      job: mapToJobCardWithAuth(row.jobs!, { isLoggedIn: true, isSaved: true }),
-    }));
-}
-
 export async function fetchJobsFromReels(): Promise<{
   reels: ReelWithJob[];
   error: string | null;
 }> {
-  const supabase = await createServerSupabaseClient();
+  const supabase = await createPublicServerClient();
   const { data, error } =
     await queryJobsFromReels(supabase).overrideTypes<DbReelJobRow[]>();
 

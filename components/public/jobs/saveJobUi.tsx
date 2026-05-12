@@ -5,7 +5,7 @@ import { BookmarkIcon as SavedIcon } from "@heroicons/react/24/solid";
 import { addToast } from "@heroui/toast";
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { toggleSaveJob } from "@/lib/jobs/saveJob.client";
 
@@ -38,6 +38,11 @@ export function useJobSaveState({
 }) {
   const [isSaved, setIsSaved] = useState(saved);
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (loading) return;
+    setIsSaved(saved);
+  }, [saved, loading]);
 
   const toggleSave = async () => {
     if (!isLoggedIn) {

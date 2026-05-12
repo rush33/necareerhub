@@ -2,7 +2,7 @@ import { Metadata } from "next";
 
 import { title } from "@/components/heroui/primitives";
 import JobCard from "@/components/public/jobs/JobCard";
-import { getSavedJobs } from "@/lib/jobs/jobs";
+import { getSavedJobs } from "@/lib/jobs/saved-jobs";
 
 export const metadata: Metadata = {
   title: "Saved Jobs",
