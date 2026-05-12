@@ -118,7 +118,16 @@ export async function GET(request: NextRequest) {
     /**
      * STEP 5: User ready
      */
-    return NextResponse.redirect(`${origin}${next}`);
+    const response = NextResponse.redirect(`${origin}${next}`);
+
+    response.cookies.set("nech-auth", "1", {
+      path: "/",
+      maxAge: 60 * 60 * 24 * 365,
+      httpOnly: false,
+      sameSite: "lax",
+    });
+
+    return response;
   } catch (err) {
     Sentry.captureException(err);
 
