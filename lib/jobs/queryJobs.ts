@@ -80,7 +80,7 @@ export function queryJobs(
 ) {
   let query = supabase
     .from("jobs")
-    .select(JOB_SELECT, { count: "exact", head: false })
+    .select(JOB_SELECT)
     .eq("is_active", true)
     .limit(PAGE_SIZE + 1);
 
