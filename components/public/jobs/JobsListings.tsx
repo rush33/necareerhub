@@ -22,15 +22,34 @@ const JobsListings = ({
   isGuest: initialIsGuest,
 }: JobListingProps & { initialCursor: Cursor | null; isGuest: boolean }) => {
   const [currentJobs, setCurrentJobs] = useState(initialJobs);
+  const [currentExpiringJobs, setCurrentExpiringJobs] = useState(expiringJobs);
   const [isGuest, setIsGuest] = useState(initialIsGuest);
   const [isAuthLoading, setIsAuthLoading] = useState(true);
+  const [savedJobIds, setSavedJobIds] = useState<string[]>([]);
   const [hasMore, setHasMore] = useState(initialHasMore);
   const [isPending, startTransition] = useTransition();
   const [cursor, setCursor] = useState<Cursor | null>(initialCursor);
 
+  const mapJobsWithAuth = (
+    jobs: typeof initialJobs,
+    ids: string[] = savedJobIds,
+    loggedIn = !isGuest,
+  ) => {
+    if (!loggedIn) return jobs;
+
+    const savedIds = new Set(ids);
+
+    return jobs.map((job) => ({
+      ...job,
+      isLoggedIn: true,
+      isSaved: savedIds.has(String(job.id)),
+    }));
+  };
+
   useEffect(() => {
-    setCurrentJobs(initialJobs);
-  }, [initialJobs]);
+    setCurrentJobs(mapJobsWithAuth(initialJobs));
+    setCurrentExpiringJobs(mapJobsWithAuth(expiringJobs));
+  }, [initialJobs, expiringJobs, isGuest, savedJobIds]);
 
   useEffect(() => {
     setHasMore(initialHasMore);
@@ -58,17 +77,11 @@ const JobsListings = ({
         .select("job_id")
         .eq("user_id", session.user.id);
 
-      const savedJobIds = new Set(
-        (savedJobs ?? []).map((s) => String(s.job_id)),
-      );
+      const savedIds = (savedJobs ?? []).map((s) => String(s.job_id));
 
-      setCurrentJobs((prevJobs) =>
-        prevJobs.map((job) => ({
-          ...job,
-          isLoggedIn: true,
-          isSaved: savedJobIds.has(String(job.id)),
-        })),
-      );
+      setSavedJobIds(savedIds);
+      setCurrentJobs(mapJobsWithAuth(initialJobs, savedIds, true));
+      setCurrentExpiringJobs(mapJobsWithAuth(expiringJobs, savedIds, true));
 
       setIsAuthLoading(false);
     };
@@ -92,7 +105,9 @@ const JobsListings = ({
         viewMode === "state" ? "state" : "home",
       );
 
-      setCurrentJobs((prev) => [...prev, ...result.jobs]);
+      const mappedNewJobs = mapJobsWithAuth(result.jobs);
+
+      setCurrentJobs((prev) => [...prev, ...mappedNewJobs]);
       setHasMore(result.hasMore);
       setCursor(result.nextCursor ?? null);
     });
@@ -106,7 +121,12 @@ const JobsListings = ({
     <main className="lg:col-span-3 space-y-6">
       {viewMode === "home" && (
         <>
-          {showExpiring && <ExpiringJobsSection jobs={expiringJobs} />}
+          {showExpiring && (
+            <ExpiringJobsSection
+              isAuthLoading={isAuthLoading}
+              jobs={currentExpiringJobs}
+            />
+          )}
           <MainJobsSection
             hasExpiring={showExpiring}
             isAuthLoading={isAuthLoading}

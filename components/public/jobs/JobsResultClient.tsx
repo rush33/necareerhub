@@ -33,10 +33,11 @@ export default function JobsResultClient({
   const mergedParams = useMemo<JobSearchParams>(
     () => ({
       ...baseSearchParams,
+      state: baseSearchParams.state || query.get("state") || "",
       q: query.get("q") ?? "",
       category: query.get("category") ?? "",
       qualification:
-        baseSearchParams.qualification ?? query.get("qualification") ?? "",
+        baseSearchParams.qualification || query.get("qualification") || "",
     }),
     [baseSearchParams, query],
   );

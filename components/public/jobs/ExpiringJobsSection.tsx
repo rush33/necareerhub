@@ -3,7 +3,13 @@ import { EXPIRING_DAYS } from "@/lib/constants/constants";
 
 import JobCard from "./JobCard";
 
-export function ExpiringJobsSection({ jobs }: { jobs: JobCardProps[] }) {
+export function ExpiringJobsSection({
+  jobs,
+  isAuthLoading = false,
+}: {
+  jobs: JobCardProps[];
+  isAuthLoading?: boolean;
+}) {
   return (
     <section className="space-y-3">
       <div className="flex items-center gap-3">
@@ -18,7 +24,7 @@ export function ExpiringJobsSection({ jobs }: { jobs: JobCardProps[] }) {
       <div className="flex flex-col gap-3">
         {jobs.map((job) => (
           <div key={job.id} className="w-full">
-            <JobCard {...job} />
+            <JobCard {...job} isAuthLoading={isAuthLoading} />
           </div>
         ))}
       </div>

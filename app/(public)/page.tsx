@@ -1,18 +1,15 @@
-// export const revalidate = 86400;
+export const revalidate = 3600;
 
 import BrowseByStates from "@/components/public/brose-states/BrowseByStates";
 import FloatingCTAClient from "@/components/public/cta/FloatingCTAClient";
 import Hero from "@/components/public/hero/Hero";
 import JobsLayout from "@/components/public/jobs/JobsLayout";
-import { HomePageProps } from "@/types/job";
 
-export default async function Home({ searchParams }: HomePageProps) {
-  const sp = await searchParams;
-
+export default async function Home() {
   return (
     <>
       <Hero />
-      <JobsLayout searchParams={sp} />
+      <JobsLayout />
       <BrowseByStates />
       <FloatingCTAClient />
     </>
