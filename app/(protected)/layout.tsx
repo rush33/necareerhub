@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import type { SessionUser } from "@/types/job";
 
 import { redirect } from "next/navigation";
 
@@ -22,12 +21,6 @@ export default async function ProtectedLayout({
     redirect("/login");
   }
 
-  const user: SessionUser = {
-    id: session.user.id,
-    name: session.user.user_metadata?.name?.split(" ")[0] || "Profile",
-    avatar: session.user.user_metadata?.avatar_url || "",
-  };
-
   return (
     <div className="relative flex min-h-screen flex-col">
       {/* Background glow effects */}
@@ -36,13 +29,13 @@ export default async function ProtectedLayout({
 
       {/* Content */}
       <div className="relative z-10 flex min-h-screen flex-col">
-        <Header user={user} />
+        <Header isAuthenticated />
 
         <main className="container mx-auto max-w-7xl px-6 pt-8 pb-16 md:pb-0 flex-grow">
           {children}
         </main>
       </div>
-      <BottomNavbar />
+      <BottomNavbar isAuthenticated />
       <Footer />
     </div>
   );

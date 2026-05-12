@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 
 import StateIntro from "@/components/public/jobs/StateIntro";
 import { StatePageProps } from "@/types/job";
@@ -84,18 +85,20 @@ export default async function StateJobsPage({ params }: StatePageProps) {
     <main>
       <StateIntro state={stateName} />
       <JobsLayoutClient isSearchVisible={false} isStateVisible={false}>
-        <JobsResultClient
-          baseSearchParams={searchParams}
-          currentState={state}
-          initialData={{
-            jobs,
-            expiringJobs: [],
-            hasMore,
-            nextCursor,
-            viewMode: "state",
-          }}
-          initialViewMode="state"
-        />
+        <Suspense fallback={null}>
+          <JobsResultClient
+            baseSearchParams={searchParams}
+            currentState={state}
+            initialData={{
+              jobs,
+              expiringJobs: [],
+              hasMore,
+              nextCursor,
+              viewMode: "state",
+            }}
+            initialViewMode="state"
+          />
+        </Suspense>
       </JobsLayoutClient>
       <StickyAlertsBanner state={stateName} />
       <BrowseByStateQualification />

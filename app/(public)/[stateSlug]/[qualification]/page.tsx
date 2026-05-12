@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 
 import { StateQualificationPageProps } from "@/types/job";
 import JobsResultClient from "@/components/public/jobs/JobsResultClient";
@@ -127,18 +128,20 @@ export default async function StateQualificationPage({
         isSearchVisible={false}
         isStateVisible={false}
       >
-        <JobsResultClient
-          baseSearchParams={searchParams}
-          currentState={state}
-          initialData={{
-            jobs,
-            expiringJobs: [],
-            hasMore,
-            nextCursor,
-            viewMode: "filtered",
-          }}
-          initialViewMode="state"
-        />
+        <Suspense fallback={null}>
+          <JobsResultClient
+            baseSearchParams={searchParams}
+            currentState={state}
+            initialData={{
+              jobs,
+              expiringJobs: [],
+              hasMore,
+              nextCursor,
+              viewMode: "filtered",
+            }}
+            initialViewMode="state"
+          />
+        </Suspense>
       </JobsLayoutClient>
       <StickyAlertsBanner state={stateName} />
       <BrowseByStateQualification />

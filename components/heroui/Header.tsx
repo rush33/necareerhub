@@ -1,7 +1,5 @@
 "use client";
 
-import type { SessionUser } from "@/types/job";
-
 import {
   Navbar as HeroUINavbar,
   NavbarBrand,
@@ -15,7 +13,7 @@ import { Button } from "@heroui/button";
 import { link as linkStyles } from "@heroui/theme";
 import NextLink from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import clsx from "clsx";
 import {
   BookOpenIcon,
@@ -28,18 +26,46 @@ import {
 import { createClient } from "@/lib/supabase/client";
 import Logo from "@/components/heroui/logo";
 import { ThemeSwitch } from "@/components/heroui/theme-switch";
+import { SessionUser } from "@/types/job";
 
 import { NotificationsProvider } from "../public/notifications/NotificationsProvider";
 
 import { NavbarProfileDropdown } from "./NavbarDropdown";
 
 interface HeaderProps {
-  user: SessionUser;
+  isAuthenticated: boolean | null;
 }
 
-export default function Header({ user }: HeaderProps) {
+export default function Header({ isAuthenticated }: HeaderProps) {
   const router = useRouter();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [user, setUser] = useState<SessionUser>(null);
+
+  useEffect(() => {
+    if (isAuthenticated !== true) {
+      setUser(null);
+
+      return;
+    }
+
+    const supabase = createClient();
+
+    supabase.auth.getSession().then(({ data }) => {
+      const sessionUser = data.session?.user;
+
+      if (!sessionUser) {
+        setUser(null);
+
+        return;
+      }
+
+      setUser({
+        id: sessionUser.id,
+        name: sessionUser.user_metadata?.name?.split(" ")[0] || "Profile",
+        avatar: sessionUser.user_metadata?.avatar_url || "",
+      });
+    });
+  }, [isAuthenticated]);
 
   const handleLogout = async () => {
     const supabase = createClient();
@@ -62,7 +88,13 @@ export default function Header({ user }: HeaderProps) {
           <Logo />
         </NavbarBrand>
 
-        {!user ? (
+        {isAuthenticated === null ? (
+          <div className="hidden sm:flex items-center gap-3 ml-2">
+            <div className="h-4 w-16 rounded bg-default-200 animate-pulse" />
+            <div className="h-4 w-20 rounded bg-default-200 animate-pulse" />
+            <div className="h-4 w-16 rounded bg-default-200 animate-pulse" />
+          </div>
+        ) : !isAuthenticated ? (
           <ul className="hidden sm:flex gap-4 justify-start ml-2">
             <NavbarItem>
               <NextLink
@@ -155,16 +187,37 @@ export default function Header({ user }: HeaderProps) {
         )}
       </NavbarContent>
 
-      {user ? (
+      {isAuthenticated === null ? (
+        <>
+          <NavbarContent
+            className="hidden sm:flex basis-1/5 sm:basis-full"
+            justify="end"
+          >
+            <NavbarItem className="flex items-center gap-2">
+              <div className="h-8 w-8 rounded-full bg-default-200 animate-pulse" />
+              <div className="h-8 w-20 rounded-xl bg-default-200 animate-pulse" />
+            </NavbarItem>
+          </NavbarContent>
+          <NavbarContent className="sm:hidden basis-1 pl-4" justify="end">
+            <div className="h-8 w-8 rounded-md bg-default-200 animate-pulse" />
+          </NavbarContent>
+        </>
+      ) : isAuthenticated ? (
         <>
           <NavbarContent className="basis-1/5 sm:basis-full" justify="end">
             <NavbarItem className="flex items-center gap-2">
-              <NotificationsProvider userId={user.id} />
-              <NavbarProfileDropdown
-                avatar={user.avatar}
-                userName={user.name}
-                onLogout={handleLogout}
-              />
+              {user ? (
+                <>
+                  <NotificationsProvider userId={user.id} />
+                  <NavbarProfileDropdown
+                    avatar={user.avatar}
+                    userName={user.name}
+                    onLogout={handleLogout}
+                  />
+                </>
+              ) : (
+                <div className="h-8 w-8 rounded-full bg-default-200 animate-pulse" />
+              )}
             </NavbarItem>
           </NavbarContent>
         </>

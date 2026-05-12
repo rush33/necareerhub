@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { PAGE_SIZE } from "@/lib/constants/constants";
 import { mapToJobCardWithAuth } from "@/lib/jobs/mappers";
@@ -42,18 +44,20 @@ export default async function JobsLayout() {
 
   return (
     <JobsLayoutClient>
-      <JobsResultClient
-        baseSearchParams={searchParams}
-        currentState="all"
-        initialData={{
-          jobs,
-          expiringJobs,
-          hasMore,
-          nextCursor,
-          viewMode: "home",
-        }}
-        initialViewMode="home"
-      />
+      <Suspense fallback={null}>
+        <JobsResultClient
+          baseSearchParams={searchParams}
+          currentState="all"
+          initialData={{
+            jobs,
+            expiringJobs,
+            hasMore,
+            nextCursor,
+            viewMode: "home",
+          }}
+          initialViewMode="home"
+        />
+      </Suspense>
     </JobsLayoutClient>
   );
 }
