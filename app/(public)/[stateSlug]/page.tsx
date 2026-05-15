@@ -16,6 +16,7 @@ import { supabaseAdmin } from "@/lib/supabase/admin";
 import { queryJobs } from "@/lib/jobs/queryJobs";
 import { PAGE_SIZE } from "@/lib/constants/constants";
 import { mapToJobCardWithAuth } from "@/lib/jobs/mappers";
+import AdBanner from "@/components/public/banner/AdBanner";
 
 export const revalidate = 3600;
 
@@ -102,6 +103,9 @@ export default async function StateJobsPage({ params }: StatePageProps) {
       </JobsLayoutClient>
       <StickyAlertsBanner state={stateName} />
       <BrowseByStateQualification />
+      <div className="mt-5 md:mb-10 min-h-[280px] w-full block overflow-hidden">
+        <AdBanner key={`${stateSlug}-bottom`} />
+      </div>
       <BrowseByStates />
     </main>
   );
