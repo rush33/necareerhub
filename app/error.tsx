@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
-import * as Sentry from "@sentry/nextjs";
+
+import { logError } from "@/lib/logger";
 
 export default function Error({
   error,
@@ -11,17 +12,11 @@ export default function Error({
   reset: () => void;
 }) {
   useEffect(() => {
-    // Log the error to an error reporting service
-    /* eslint-disable no-console */
-    console.error(error);
-    if (error) {
-      Sentry.captureException(error, {
-        tags: {
-          service: "root_error_page",
-          type: "unexpected_error",
-        },
-      });
-    }
+    void logError(error, {
+      route: "/error",
+      context: "root_error_page",
+      type: "unexpected_error",
+    });
   }, [error]);
 
   return (

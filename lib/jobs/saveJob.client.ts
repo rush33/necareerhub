@@ -1,4 +1,4 @@
-import * as Sentry from "@sentry/nextjs";
+import { logError, logInfo } from "@/lib/logger";
 
 import { createClient } from "../supabase/client";
 import { createPublicServerClient } from "../supabase/public-server";
@@ -14,15 +14,12 @@ export async function toggleSaveJob(
 
   if (!user) return isSaved;
 
-  Sentry.addBreadcrumb({
-    category: "jobs",
-    message: isSaved ? "User unsaved job" : "User saved job",
-    level: "info",
-    data: {
-      job_id: jobId,
-      user_id: user.id,
-      previous_state: isSaved,
-    },
+  await logInfo(isSaved ? "User unsaved job" : "User saved job", {
+    route: "/saved",
+    context: "toggle_save_job",
+    job_id: jobId,
+    user_id: user.id,
+    previous_state: isSaved,
   });
 
   let error = null;
@@ -42,15 +39,13 @@ export async function toggleSaveJob(
   }
 
   if (error) {
-    Sentry.captureException(error, {
-      tags: {
-        feature: "save_job",
-        operation: isSaved ? "unsave_job" : "save_job",
-      },
-      extra: {
-        job_id: jobId,
-        user_id: user.id,
-      },
+    await logError(error, {
+      route: "/saved",
+      context: "toggle_save_job",
+      feature: "save_job",
+      operation: isSaved ? "unsave_job" : "save_job",
+      job_id: jobId,
+      user_id: user.id,
     });
 
     return isSaved;
