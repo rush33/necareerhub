@@ -1,5 +1,5 @@
-export const dynamic = "force-static";
-export const revalidate = 86400;
+export const dynamicParams = true;
+export const revalidate = 3000;
 
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -12,10 +12,17 @@ import { generateExcerpt } from "@/lib/seo/seo";
 import { getLocations, mapQualificationToGoogleEnum } from "@/utils/helpers";
 import { Location } from "@/types/job";
 import AdBanner from "@/components/public/banner/AdBanner";
+import { getJobSlugs } from "@/lib/jobs/jobs";
 
 const getJob = cache(async (slug: string) => {
   return fetchJobBySlug({ slug });
 });
+
+export async function generateStaticParams() {
+  const slugs = await getJobSlugs();
+
+  return slugs.map((slug) => ({ slug }));
+}
 
 export async function generateMetadata({
   params,

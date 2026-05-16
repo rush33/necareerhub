@@ -1,3 +1,6 @@
+export const revalidate = 604800;
+export const dynamicParams = true;
+
 import { Avatar } from "@heroui/avatar";
 import { Metadata } from "next";
 
@@ -8,9 +11,6 @@ import NotFound from "@/components/public/not-found/NotFound";
 import { generateExcerpt } from "@/lib/seo/seo";
 import AlertsCTA from "@/components/public/jobs/AlertsCTA";
 import AdBanner from "@/components/public/banner/AdBanner";
-
-export const revalidate = 604800;
-export const dynamicParams = true;
 
 export async function generateStaticParams() {
   const slugs = await getBlogSlugs();
