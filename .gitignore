@@ -12,6 +12,11 @@
 /.next/
 /out/
 
+#open-next
+.open-next
+dummy.js
+meta.json
+
 # production
 /build
 
@@ -25,7 +30,9 @@ yarn-debug.log*
 yarn-error.log*
 
 # local env files
+.env
 .env*.local
+.dev.vars
 
 # vercel
 .vercel
@@ -41,3 +48,5 @@ bun.lockb
 # Sentry Config File
 .env.sentry-build-plugin
 .env.local
+
+.wrangler

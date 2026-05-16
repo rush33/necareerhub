@@ -6,11 +6,13 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint --fix"
+    "lint": "eslint --fix",
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
+    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
   },
   "dependencies": {
-    "@aws-sdk/client-s3": "^3.1045.0",
-    "@getbrevo/brevo": "^4.0.1",
     "@heroicons/react": "^2.2.0",
     "@heroui/accordion": "2.2.26",
     "@heroui/alert": "2.2.29",
@@ -54,9 +56,9 @@
     "@heroui/tooltip": "2.2.26",
     "@heroui/user": "2.2.24",
     "@next/third-parties": "^16.1.6",
+    "@opennextjs/cloudflare": "^1.19.9",
     "@react-aria/ssr": "3.9.10",
     "@react-aria/visually-hidden": "3.8.29",
-    "@sentry/nextjs": "^10.43.0",
     "@supabase/ssr": "^0.9.0",
     "@supabase/supabase-js": "^2.98.0",
     "@tiptap/extension-link": "^3.19.0",
@@ -78,13 +80,12 @@
     "framer-motion": "^12.34.0",
     "googleapis": "^171.4.0",
     "intl-messageformat": "10.7.16",
-    "next": "15.5.9",
+    "next": "^16.2.6",
     "next-themes": "0.4.6",
     "react": "18.3.1",
     "react-dom": "18.3.1",
     "react-icons": "^5.5.0",
     "react-markdown": "^10.1.0",
-    "resend": "^6.9.2",
     "slugify": "^1.6.6",
     "zod": "^4.3.6"
   },
@@ -116,6 +117,7 @@
     "supabase": "^2.84.4",
     "tailwind-variants": "3.1.1",
     "tailwindcss": "4.1.11",
-    "typescript": "5.6.3"
+    "typescript": "5.6.3",
+    "wrangler": "^4.90.1"
   }
 }
