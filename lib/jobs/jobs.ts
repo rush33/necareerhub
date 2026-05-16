@@ -195,3 +195,17 @@ export function mergeStateIntoSearchParams(
 
   return normalized;
 }
+
+export async function getJobSlugs() {
+  const supabase = createPublicServerClient();
+  const { data, error } = await supabase.from("jobs").select("slug");
+
+  if (error) {
+    // eslint-disable-next-line no-console
+    console.log("Job slugs fetch error:", error.message);
+
+    return [];
+  }
+
+  return (data ?? []).map((job) => job.slug);
+}

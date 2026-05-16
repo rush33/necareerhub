@@ -1,7 +1,9 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-export async function middleware(req: NextRequest) {
+export const runtime = "experimental-edge";
+
+export default async function middleware(req: NextRequest) {
   const res = NextResponse.next();
 
   const supabase = createServerClient(
