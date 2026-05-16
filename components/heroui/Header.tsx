@@ -228,10 +228,9 @@ export default function Header({ isAuthenticated }: HeaderProps) {
             <NavbarItem className="flex items-center gap-2">
               <ThemeSwitch />
               <Button
-                as={NextLink}
+                as="a"
                 className="text-white font-medium bg-violet-500"
                 href="/login"
-                prefetch={false}
                 size="sm"
                 variant="shadow"
               >
@@ -324,7 +323,7 @@ export default function Header({ isAuthenticated }: HeaderProps) {
 
             <NavbarMenuItem>
               <Button
-                as={NextLink}
+                as="a"
                 className="text-white w-full mt-4 font-medium bg-violet-500"
                 href="/login"
                 size="lg"

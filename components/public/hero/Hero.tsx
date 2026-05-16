@@ -1,5 +1,4 @@
 ﻿import { Button } from "@heroui/button";
-import Link from "next/link";
 import { FaTelegram, FaWhatsapp } from "react-icons/fa";
 import { HiMiniBellAlert } from "react-icons/hi2";
 
@@ -34,7 +33,7 @@ const Hero = () => {
           </p>
           <div className="w-full max-w-3xl mx-auto mt-6">
             <Button
-              as={Link}
+              as="a"
               className="
                 w-full sm:w-auto
                 rounded-2xl

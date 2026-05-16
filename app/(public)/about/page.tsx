@@ -129,7 +129,7 @@ export default function AboutPage() {
           Ready to Stay Ahead?
         </h3>
         <Button
-          as={Link}
+          as="a"
           className="self-start sm:self-center"
           endContent={<ArrowRightIcon className="h-3 w-3" />}
           href="/login"
