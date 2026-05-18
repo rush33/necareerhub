@@ -1,5 +1,5 @@
 export const dynamicParams = true;
-export const revalidate = 3000;
+export const revalidate = 86400;
 
 import { Metadata } from "next";
 import { notFound } from "next/navigation";

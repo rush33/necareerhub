@@ -1,2 +1,20 @@
 /_next/static/*
-  Cache-Control: public,max-age=31536000,immutable
+  Cache-Control: public, max-age=31536000, immutable
+
+/favicon.ico
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/ads.txt
+  Cache-Control: public, max-age=86400
+
+/logo-512.png
+  Cache-Control: public, max-age=604800, immutable
+
+/logo-dark.webp
+  Cache-Control: public, max-age=604800, immutable
+
+/logo-light.webp
+  Cache-Control: public, max-age=604800, immutable
+
+/upi-qr.jpg
+  Cache-Control: public, max-age=604800, immutable

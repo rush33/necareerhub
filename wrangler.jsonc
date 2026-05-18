@@ -49,4 +49,11 @@
     "CLOUDFLARE_R2_ACCOUNT_ID": "5895ff6cac16311ba197105c5e0f3c93",
     "CLOUDFLARE_R2_BUCKET_NAME": "ecareerhub-assets",
   },
+
+  "observability": {
+    "logs": {
+      "enabled": true,
+      "invocation_logs": true,
+    },
+  },
 }
