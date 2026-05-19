@@ -18,7 +18,7 @@ import { PAGE_SIZE } from "@/lib/constants/constants";
 import { mapToJobCardWithAuth } from "@/lib/jobs/mappers";
 import AdBanner from "@/components/public/banner/AdBanner";
 
-export const revalidate = 3600;
+export const revalidate = 21600;
 
 export async function generateMetadata({
   params,
