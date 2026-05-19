@@ -1,3 +1,4 @@
+export const privacyContent = `
 Last updated: 12/02/2026
 
 This Privacy Policy describes how NE Career Hub (“Company”, “We”, “Us” or “Our”) collects, uses, and protects your information when you use our website and services. It also explains your rights and choices regarding your personal data and how the law protects you.
@@ -207,3 +208,4 @@ Changes are effective as of the “Last updated” date at the top of this Priva
 Email: rush24oct@gmail.com
 
 You may also contact us if you wish to exercise your rights regarding your Personal Data.
+`;

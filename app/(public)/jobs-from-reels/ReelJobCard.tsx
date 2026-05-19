@@ -2,7 +2,6 @@
 
 import type { ReelJob } from "@/types/job";
 
-import Link from "next/link";
 import { Card, CardBody } from "@heroui/card";
 import { Button } from "@heroui/button";
 
@@ -26,11 +25,10 @@ export default function ReelJobCard({ job, baseUrl }: ReelJobCardProps) {
         </h2>
 
         <Button
-          as={Link}
+          as="a"
           className="w-full sm:w-auto"
           color="primary"
           href={jobHref}
-          prefetch={false}
           target="_self"
         >
           View details

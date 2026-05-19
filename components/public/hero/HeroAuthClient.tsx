@@ -3,7 +3,6 @@
 import { Button } from "@heroui/button";
 import { useEffect, useState } from "react";
 import { HiMiniBellAlert } from "react-icons/hi2";
-import Link from "next/link";
 import { FaWhatsapp, FaTelegram } from "react-icons/fa";
 
 import { createClient } from "@/lib/supabase/client";
@@ -67,7 +66,7 @@ export default function HeroAuthClient() {
       </div>
       <div className="w-full max-w-3xl mx-auto mt-4">
         <Button
-          as={Link}
+          as="a"
           className="
               w-full sm:w-auto
               rounded-2xl

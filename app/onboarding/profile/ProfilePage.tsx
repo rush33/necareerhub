@@ -80,14 +80,6 @@ export default function ProfilePage({ userName }: { userName: string }) {
             {error && (
               <div className="flex items-center justify-between rounded-lg border border-red-500/20 bg-red-500/10 p-3">
                 <p className="text-sm text-red-400">{error}</p>
-                {/* <Button
-                  as={Link}
-                  href="/login"
-                  startContent={<ArrowLeftIcon className="h-4 w-4" />}
-                  variant="light"
-                >
-                  Go back to Login
-                </Button> */}
               </div>
             )}
 

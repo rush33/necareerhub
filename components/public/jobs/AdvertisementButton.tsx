@@ -1,7 +1,6 @@
 import { DocumentTextIcon } from "@heroicons/react/24/outline";
 import { Button } from "@heroui/button";
 import { Popover, PopoverTrigger, PopoverContent } from "@heroui/popover";
-import Link from "next/link";
 
 export const AdvertisementButton = ({
   advertisementUrl,
@@ -15,7 +14,7 @@ export const AdvertisementButton = ({
   if (advertisementUrl.length === 1) {
     return (
       <Button
-        as={Link}
+        as="a"
         className="w-full"
         endContent={<DocumentTextIcon className="h-4 w-4" />}
         href={advertisementUrl[0].url}
@@ -38,8 +37,8 @@ export const AdvertisementButton = ({
         <div className="flex flex-col gap-2 p-2 min-w-[200px]">
           {advertisementUrl.map((ad, idx) => (
             <Button
+              as="a"
               key={idx}
-              as={Link}
               className="justify-start"
               endContent={<DocumentTextIcon className="h-4 w-4" />}
               href={ad.url}

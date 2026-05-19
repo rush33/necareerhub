@@ -9,7 +9,7 @@
     "lint": "eslint --fix"
   },
   "dependencies": {
-    "@aws-sdk/client-s3": "^3.1045.0",
+    "@aws-sdk/client-s3": "^3.1049.0",
     "@getbrevo/brevo": "^4.0.1",
     "@heroicons/react": "^2.2.0",
     "@heroui/accordion": "2.2.26",

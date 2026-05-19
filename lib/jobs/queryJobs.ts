@@ -21,10 +21,6 @@ const JOB_SELECT = `
   last_date,
   created_at,
   is_active,
-  saved_jobs!left (
-    job_id,
-    user_id
-  ),
   departments (
     name,
     image_url
@@ -129,7 +125,6 @@ export function queryJobsFromReels(supabase: SupabaseClient<Database>) {
 
 export async function queryExpiringJobs(
   supabase: SupabaseClient<Database>,
-  isLoggedIn: boolean,
 ): Promise<{
   jobs: JobCardProps[];
   ids: string[];
@@ -150,7 +145,8 @@ export async function queryExpiringJobs(
 
   if (error || !data) return { jobs: [], ids: [] };
 
-  const jobs = data.map((job) => mapToJobCardWithAuth(job, { isLoggedIn }));
+  // Always unauthenticated on the server; client hydrates saved/auth state.
+  const jobs = data.map((job) => mapToJobCardWithAuth(job, { isLoggedIn: false }));
   const ids = jobs.map((j) => j.id);
 
   return { jobs, ids };

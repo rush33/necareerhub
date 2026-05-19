@@ -1,6 +1,5 @@
 ﻿"use client";
 
-import Link from "next/link";
 import { Button } from "@heroui/button";
 import { useEffect, useState } from "react";
 
@@ -63,7 +62,7 @@ export default function AlertsCTA({
         </div>
 
         <Button
-          as={Link}
+          as="a"
           className="mt-4 bg-amber-400 text-black font-semibold"
           color="primary"
           href={ctaHref}

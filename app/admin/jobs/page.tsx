@@ -1,5 +1,4 @@
 import { Button } from "@heroui/button";
-import Link from "next/link";
 
 import JobList from "@/components/admin/JobList";
 
@@ -13,7 +12,7 @@ export default function JobsPage() {
         </div>
 
         <Button
-          as={Link}
+          as="a"
           className="font-bold"
           color="secondary"
           href="/admin/jobs/new"

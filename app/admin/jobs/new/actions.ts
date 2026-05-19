@@ -4,12 +4,9 @@ import slugify from "slugify";
 
 import { mapJobToDb } from "@/lib/jobs/mappers";
 import { JobPostingSchema } from "@/lib/jobs/schemas";
-import { formatTelegramPost } from "@/lib/social/job-template";
-import { sendTelegramMessage } from "@/lib/social/telegram";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { getQualificationRank, parseJsonSafe } from "@/utils/helpers";
 import { CreateJobState } from "@/types/addjob";
-import { pingGoogleIndexingAPI } from "@/lib/social/indexing";
 
 export async function createJobPosting(
   prevState: CreateJobState,
@@ -87,38 +84,8 @@ export async function createJobPosting(
     };
   }
 
-  if (data?.slug) {
-    const fullUrl = `${process.env.NEXT_PUBLIC_SITE_URL}/job/${data.slug}`;
-
-    pingGoogleIndexingAPI(fullUrl, "URL_UPDATED");
-  }
-
-  const telegramJob = {
-    title: data.title,
-    lastDate: data.last_date,
-    state: data.state,
-    minQualification: data.min_qualification,
-    slug: data.slug,
-    // @ts-expect-error: Supabase types infer array, but response is 1:1 object due to query structure
-    departmentName: data.departments?.name ?? "NE Career Hub",
-  };
-
-  const message = formatTelegramPost(telegramJob);
-
-  try {
-    await sendTelegramMessage(message);
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  } catch (error) {
-    // We swallow the Telegram error so the user still gets a "Success" message for the Job
-    return {
-      success: true,
-      message: "Job saved, but Telegram post failed.",
-    };
-  }
-
   return {
     success: true,
     message: "Job published successfully",
-    // telegramPreview: message,
   };
 }

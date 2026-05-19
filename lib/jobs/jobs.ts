@@ -9,7 +9,6 @@ import {
 import { DbReelJobRow } from "@/types/db";
 
 import { PAGE_SIZE } from "../constants/constants";
-import { getCachedJobDetail, setCachedJobDetail } from "../redis/jobs";
 import { createPublicServerClient } from "../supabase/public-server";
 
 import { queryExpiringJobs, queryJobs, queryJobsFromReels } from "./queryJobs";
@@ -29,10 +28,8 @@ export async function fetchJobs(
   nextCursor: Cursor | null;
 }> {
   const supabase = createPublicServerClient();
-  const {
-    data: { session },
-  } = await supabase.auth.getSession();
-  const isLoggedIn = !!session;
+  // Treat all server-side public fetches as unauthenticated to allow edge caching.
+  // The client handles auth hydration via hydrateAuthState.
   const hasStateFilter = Boolean(params.state && params.state !== "all");
   const hasOtherFilters = Boolean(
     params.q ||
@@ -48,7 +45,7 @@ export async function fetchJobs(
   let excludeIds: string[] = [];
 
   if (mode === "home" && !cursor) {
-    const result = await queryExpiringJobs(supabase, isLoggedIn);
+    const result = await queryExpiringJobs(supabase);
 
     expiringJobs = result.jobs;
     excludeIds = result.ids;
@@ -77,7 +74,7 @@ export async function fetchJobs(
   const hasMore = data.length > PAGE_SIZE;
   const trimmedData = data.slice(0, PAGE_SIZE);
   const jobs = trimmedData.map((job) =>
-    mapToJobCardWithAuth(job, { isLoggedIn }),
+    mapToJobCardWithAuth(job, { isLoggedIn: false }),
   );
 
   const lastJob = trimmedData[trimmedData.length - 1];
@@ -103,18 +100,6 @@ export async function fetchJobs(
 export async function fetchJobBySlug({
   slug,
 }: FetchJobWithIdParams): Promise<JobDetails | null> {
-  // ── 1. Cache read ────────────────────────────────────────────────
-  const cached = await getCachedJobDetail(slug);
-
-  if (cached) {
-    // Raw rows are cached before mapping; isSaved is always false here —
-    // the client's useJobSaveState hook manages the real state.
-    const mapped = mapJobDetails(cached as Parameters<typeof mapJobDetails>[0]);
-
-    return { ...mapped, isSaved: false };
-  }
-
-  // ── 2. Cache miss: fetch from Supabase ───────────────────────────
   const supabase = await createPublicServerClient();
 
   const { data, error } = await supabase
@@ -148,9 +133,6 @@ export async function fetchJobBySlug({
     .single();
 
   if (error || !data) return null;
-
-  // ── 3. Store raw data in Redis, then map ─────────────────────────
-  await setCachedJobDetail(slug, data);
 
   const mapped = mapJobDetails(data as Parameters<typeof mapJobDetails>[0]);
 
@@ -210,4 +192,18 @@ export function mergeStateIntoSearchParams(
   };
 
   return normalized;
+}
+
+export async function getJobSlugs() {
+  const supabase = createPublicServerClient();
+  const { data, error } = await supabase.from("jobs").select("slug");
+
+  if (error) {
+    // eslint-disable-next-line no-console
+    console.log("Job slugs fetch error:", error.message);
+
+    return [];
+  }
+
+  return (data ?? []).map((job) => job.slug);
 }

@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Card, CardBody, CardHeader } from "@heroui/card";
 import { Button } from "@heroui/button";
 import { Metadata } from "next";
@@ -33,12 +32,12 @@ export default function AuthCodeErrorPage() {
           </p>
 
           <div className="flex flex-col gap-3">
-            <Button as={Link} color="secondary" href="/login" size="lg">
+            <Button as="a" color="secondary" href="/login" size="lg">
               Go back to Sign in
             </Button>
 
             <Button
-              as={Link}
+              as="a"
               className="border-white/10 text-white"
               href="/"
               size="lg"

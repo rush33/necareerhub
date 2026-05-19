@@ -1,4 +1,5 @@
-Last updated: 12/02/2026
+export const termsContent = `
+Last updated: 14/05/2026
 
 These Terms of Service (“Terms”) govern your access to and use of the NE Career Hub website and related services (“Service”). By accessing or using the Service, you agree to be bound by these Terms.
 ​
@@ -154,4 +155,5 @@ Any disputes arising out of or related to these Terms or the Service will be sub
 15. Contact Us
 If you have any questions about these Terms, you can contact us at:
 
-Email: rush24oct@gmail.com
+Email: rushad@necareerhub.com
+`;

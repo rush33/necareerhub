@@ -9,10 +9,8 @@ import JobsLayoutClient from "./JobsLayoutClient";
 import JobsResultClient from "./JobsResultClient";
 
 export default async function JobsLayout() {
-  const { jobs: expiringJobs, ids: excludeIds } = await queryExpiringJobs(
-    supabaseAdmin,
-    false,
-  );
+  const { jobs: expiringJobs, ids: excludeIds } =
+    await queryExpiringJobs(supabaseAdmin);
   const searchParams = {
     q: "",
     state: "",

@@ -1,5 +1,4 @@
 import { Button } from "@heroui/button";
-import Link from "next/link";
 import { Suspense } from "react";
 
 import { fetchDepartments } from "@/lib/departments/departments";
@@ -22,7 +21,7 @@ export default async function DepartmentsPage() {
             </div>
 
             <Button
-              as={Link}
+              as="a"
               color="primary"
               href="/admin/departments/new"
               startContent={<span className="text-lg">+</span>}

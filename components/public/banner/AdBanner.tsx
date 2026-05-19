@@ -1,6 +1,7 @@
 "use client";
 import { useEffect } from "react";
-import * as Sentry from "@sentry/nextjs";
+
+import { logError } from "@/lib/logger";
 
 const AdBanner = () => {
   useEffect(() => {
@@ -9,10 +10,10 @@ const AdBanner = () => {
         (window.adsbygoogle = window.adsbygoogle || []).push({});
       }
     } catch (err) {
-      Sentry.captureException(err, {
-        tags: {
-          feature: "google ads",
-        },
+      void logError(err, {
+        route: "/",
+        context: "google_ads",
+        feature: "google_ads",
       });
     }
   }, []);

@@ -13,7 +13,6 @@ import {
   ModalFooter,
   ModalHeader,
 } from "@heroui/modal";
-import Link from "next/link";
 import { useState } from "react";
 
 export const ApplyButton = ({
@@ -57,7 +56,7 @@ export const ApplyButton = ({
 
     return (
       <Button
-        as={Link}
+        as="a"
         color="primary"
         endContent={<ArrowTopRightOnSquareIcon className="h-4 w-4" />}
         href={applyUrl[0].url}
@@ -81,8 +80,8 @@ export const ApplyButton = ({
             {applyUrl.map((ad, idx) =>
               isLoggedIn ? (
                 <Button
+                  as="a"
                   key={idx}
-                  as={Link}
                   className="justify-start"
                   color="primary"
                   endContent={<ArrowTopRightOnSquareIcon className="h-4 w-4" />}
@@ -153,12 +152,12 @@ function ApplyGateModal({
               </p>
             </ModalBody>
             <ModalFooter className="flex flex-col md:flex-row gap-2 pt-2">
-              <Button fullWidth as={Link} color="primary" href="/login">
+              <Button fullWidth as="a" color="primary" href="/login">
                 Save & Continue
               </Button>
               <Button
                 fullWidth
-                as={Link}
+                as="a"
                 href={selectedUrl}
                 target="_blank"
                 variant="flat"

@@ -6,9 +6,11 @@ import Logo from "./logo";
 export default function AuthNavbar() {
   return (
     <Navbar maxWidth="xl" position="sticky">
-      <NavbarBrand as="li" className="gap-3 max-w-fit">
-        <Logo />
-      </NavbarBrand>
+      <li className="list-none">
+        <NavbarBrand className="gap-3 max-w-fit">
+          <Logo />
+        </NavbarBrand>
+      </li>
       <NavbarContent justify="end">
         <NavbarItem>
           <ThemeSwitch />

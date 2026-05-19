@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { type EmailOtpType } from "@supabase/supabase-js";
-import * as Sentry from "@sentry/nextjs";
 
+import { logError, logInfo, logWarn } from "@/lib/logger";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 
 export async function GET(request: NextRequest) {
@@ -19,8 +19,6 @@ export async function GET(request: NextRequest) {
 
     const supabase = await createServerSupabaseClient();
 
-    Sentry.setTag("route", "auth_callback");
-
     /**
      * STEP 1: Establish Session (if not already established client-side)
      */
@@ -33,9 +31,13 @@ export async function GET(request: NextRequest) {
           return NextResponse.redirect(`${origin}/login?error=expired`);
         }
 
-        Sentry.captureException(error, {
-          tags: { service: "auth", operation: "exchangeCodeForSession" },
-          extra: { code, origin },
+        await logError(error, {
+          route: "/confirm",
+          context: "auth_callback",
+          service: "auth",
+          operation: "exchangeCodeForSession",
+          code,
+          origin,
         });
 
         return NextResponse.redirect(`${origin}/auth-code-error`);
@@ -52,22 +54,26 @@ export async function GET(request: NextRequest) {
 
     if (userError || !user) {
       // If there's no code, no token, AND no active session, reject the request.
-      Sentry.captureMessage(
+      await logWarn(
         hasAuthParams
           ? "Auth params present but session not established"
           : "No auth params and no active session",
         {
-          level: "warning",
-          tags: { service: "auth", operation: "callback" },
+          route: "/confirm",
+          context: "auth_callback",
+          service: "auth",
+          operation: "callback",
         },
       );
 
       return NextResponse.redirect(`${origin}/auth-code-error`);
     }
 
-    Sentry.setUser({
-      id: user.id,
-      email: user.email,
+    await logInfo("Authenticated user in callback", {
+      route: "/confirm",
+      context: "auth_callback",
+      user_id: user.id,
+      user_email: user.email,
     });
 
     /**
@@ -77,10 +83,11 @@ export async function GET(request: NextRequest) {
       user.user_metadata?.full_name || user.user_metadata?.name;
 
     if (!existingName) {
-      Sentry.addBreadcrumb({
+      await logInfo("User missing profile name, redirecting to onboarding", {
+        route: "/confirm",
+        context: "auth_callback",
         category: "auth",
-        message: "User missing profile name → onboarding",
-        level: "info",
+        user_id: user.id,
       });
 
       return NextResponse.redirect(`${origin}/onboarding/profile`);
@@ -96,9 +103,12 @@ export async function GET(request: NextRequest) {
       .maybeSingle();
 
     if (prefsError) {
-      Sentry.captureException(prefsError, {
-        tags: { service: "database", operation: "fetch_user_preferences" },
-        extra: { user_id: user.id },
+      await logError(prefsError, {
+        route: "/confirm",
+        context: "auth_callback",
+        service: "database",
+        operation: "fetch_user_preferences",
+        user_id: user.id,
       });
     }
 
@@ -106,10 +116,11 @@ export async function GET(request: NextRequest) {
       !prefs || !prefs.categories || prefs.categories.length === 0;
 
     if (needsOnboarding) {
-      Sentry.addBreadcrumb({
+      await logInfo("User missing preferences, redirecting to onboarding", {
+        route: "/confirm",
+        context: "auth_callback",
         category: "auth",
-        message: "User missing preferences → onboarding",
-        level: "info",
+        user_id: user.id,
       });
 
       return NextResponse.redirect(`${origin}/onboarding/preferences`);
@@ -129,7 +140,10 @@ export async function GET(request: NextRequest) {
 
     return response;
   } catch (err) {
-    Sentry.captureException(err);
+    await logError(err, {
+      route: "/confirm",
+      context: "auth_callback",
+    });
 
     return NextResponse.redirect(`/auth-code-error`);
   }
