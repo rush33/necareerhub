@@ -5,7 +5,29 @@ export const runtime = "experimental-edge";
 
 export default async function middleware(req: NextRequest) {
   const res = NextResponse.next();
+  const pathname = req.nextUrl.pathname;
 
+  // ─────────────────────────────────────────────
+  // 🚀 FAST PATH: Unauthenticated Early Exit
+  // ─────────────────────────────────────────────
+  // Check if any Supabase auth cookie exists (handles chunked cookies too)
+  const hasAuthCookie = req.cookies
+    .getAll()
+    .some((c) => c.name.startsWith("sb-") && c.name.includes("-auth-token"));
+
+  if (!hasAuthCookie) {
+    // If no cookie, protect admin and onboarding routes
+    if (pathname.startsWith("/admin") || pathname.startsWith("/onboarding")) {
+      return NextResponse.redirect(new URL("/login", req.url));
+    }
+
+    // Let them view /login or anything else
+    return res;
+  }
+
+  // ─────────────────────────────────────────────
+  // 🔐 AUTHENTICATED PATH: Hit Supabase
+  // ─────────────────────────────────────────────
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
@@ -29,8 +51,6 @@ export default async function middleware(req: NextRequest) {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-
-  const pathname = req.nextUrl.pathname;
 
   // ─────────────────────────────────────────────
   // 1️⃣ Admin guard
