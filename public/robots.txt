@@ -1,0 +1,9 @@
+# public/robots.txt
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /onboarding/
+Disallow: /login/
+
+Sitemap: https://necareerhub.in/sitemap.xml
