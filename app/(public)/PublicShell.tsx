@@ -5,6 +5,7 @@ import { ReactNode, useEffect, useState } from "react";
 import Footer from "@/components/heroui/Footer";
 import Header from "@/components/heroui/Header";
 import BottomNavbar from "@/components/heroui/BottomNavbar";
+import { createClient } from "@/lib/supabase/client";
 
 function hasNechAuthCookie() {
   return document.cookie.split(";").some((cookiePart) => {
@@ -16,11 +17,41 @@ function hasNechAuthCookie() {
   });
 }
 
+function writeNechAuthCookie() {
+  const secure =
+    typeof window !== "undefined" && window.location.protocol === "https:"
+      ? "; Secure"
+      : "";
+
+  document.cookie = `nech-auth=1; path=/; max-age=${60 * 60 * 24 * 365}; SameSite=Lax${secure}`;
+}
+
 export default function PublicShell({ children }: { children: ReactNode }) {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
 
   useEffect(() => {
-    setIsAuthenticated(hasNechAuthCookie());
+    // Fast path: nech-auth cookie is present — no network call needed.
+    if (hasNechAuthCookie()) {
+      setIsAuthenticated(true);
+
+      return;
+    }
+
+    // Fallback: cookie is missing (new device, cleared cookies, pre-existing user,
+    // or the onboarding path never wrote it). Check the actual Supabase session.
+    // getSession() reads from localStorage — no network call on the browser client.
+    const supabase = createClient();
+
+    supabase.auth.getSession().then(({ data }) => {
+      const hasSession = !!data.session;
+
+      setIsAuthenticated(hasSession);
+
+      // Self-heal: write the cookie so future page loads skip this fallback.
+      if (hasSession) {
+        writeNechAuthCookie();
+      }
+    });
   }, []);
 
   return (
