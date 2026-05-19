@@ -28,10 +28,8 @@ export async function fetchJobs(
   nextCursor: Cursor | null;
 }> {
   const supabase = createPublicServerClient();
-  const {
-    data: { session },
-  } = await supabase.auth.getSession();
-  const isLoggedIn = !!session;
+  // Treat all server-side public fetches as unauthenticated to allow edge caching.
+  // The client handles auth hydration via hydrateAuthState.
   const hasStateFilter = Boolean(params.state && params.state !== "all");
   const hasOtherFilters = Boolean(
     params.q ||
@@ -47,7 +45,7 @@ export async function fetchJobs(
   let excludeIds: string[] = [];
 
   if (mode === "home" && !cursor) {
-    const result = await queryExpiringJobs(supabase, isLoggedIn);
+    const result = await queryExpiringJobs(supabase);
 
     expiringJobs = result.jobs;
     excludeIds = result.ids;
@@ -76,7 +74,7 @@ export async function fetchJobs(
   const hasMore = data.length > PAGE_SIZE;
   const trimmedData = data.slice(0, PAGE_SIZE);
   const jobs = trimmedData.map((job) =>
-    mapToJobCardWithAuth(job, { isLoggedIn }),
+    mapToJobCardWithAuth(job, { isLoggedIn: false }),
   );
 
   const lastJob = trimmedData[trimmedData.length - 1];
