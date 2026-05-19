@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { cookies } from "next/headers";
 
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import {
@@ -54,6 +55,18 @@ export async function savePreferences(formData: FormData) {
     }
     await supabase.auth.updateUser({
       data: { onboarding_completed: true },
+    });
+
+    // Ensure nech-auth cookie is present so PublicShell shows auth state
+    // immediately on redirect, without needing the Supabase fallback.
+    const cookieStore = await cookies();
+
+    cookieStore.set("nech-auth", "1", {
+      path: "/",
+      maxAge: 60 * 60 * 24 * 365,
+      httpOnly: false,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
     });
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
   } catch (err) {

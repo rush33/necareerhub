@@ -123,7 +123,21 @@ export async function GET(request: NextRequest) {
         user_id: user.id,
       });
 
-      return NextResponse.redirect(`${origin}/onboarding/preferences`);
+      const onboardingResponse = NextResponse.redirect(
+        `${origin}/onboarding/preferences`,
+      );
+
+      // Pre-set so the cookie exists from the moment auth is confirmed.
+      // savePreferences action will also write it as the authoritative final write.
+      onboardingResponse.cookies.set("nech-auth", "1", {
+        path: "/",
+        maxAge: 60 * 60 * 24 * 365,
+        httpOnly: false,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "lax",
+      });
+
+      return onboardingResponse;
     }
 
     /**
@@ -135,6 +149,7 @@ export async function GET(request: NextRequest) {
       path: "/",
       maxAge: 60 * 60 * 24 * 365,
       httpOnly: false,
+      secure: process.env.NODE_ENV === "production",
       sameSite: "lax",
     });
 
