@@ -18,7 +18,7 @@ import { queryJobs } from "@/lib/jobs/queryJobs";
 import { PAGE_SIZE } from "@/lib/constants/constants";
 import { mapToJobCardWithAuth } from "@/lib/jobs/mappers";
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 export async function generateMetadata({
   params,
