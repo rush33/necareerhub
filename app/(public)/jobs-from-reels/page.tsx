@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 
-import { fetchJobsFromReels } from "@/lib/jobs/jobs";
 import { NE_CAREERHUB_LOGO_URL } from "@/lib/constants/constants";
 
-import JobList from "./JobList";
+import ReelsJobsClient from "./ReelsJobsClient";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://necareerhub.in";
 const pagePath = "/jobs-from-reels";
@@ -39,22 +38,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function JobsFromReelsPage() {
-  const { reels, error } = await fetchJobsFromReels();
-
-  if (error) {
-    return (
-      <main className="mx-auto w-full max-w-3xl">
-        <h1 className="text-2xl font-semibold text-foreground sm:text-3xl">
-          Jobs From Reels
-        </h1>
-        <p className="mt-3 text-sm text-danger-600 sm:text-base">
-          We could not load jobs right now. Please try again in a moment.
-        </p>
-      </main>
-    );
-  }
-
+export default function JobsFromReelsPage() {
   return (
     <main className="mx-auto w-full max-w-3xl">
       <header className="space-y-3">
@@ -63,7 +47,7 @@ export default async function JobsFromReelsPage() {
         </p>
       </header>
 
-      <JobList baseUrl={siteUrl} reels={reels} />
+      <ReelsJobsClient baseUrl={siteUrl} />
     </main>
   );
 }
