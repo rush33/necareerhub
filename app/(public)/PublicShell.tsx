@@ -17,6 +17,14 @@ function hasNechAuthCookie() {
   });
 }
 
+function hasSupabaseAuthCookie() {
+  return document.cookie.split(";").some((cookiePart) => {
+    const [name] = cookiePart.trim().split("=");
+
+    return name.startsWith("sb-") && name.includes("-auth-token");
+  });
+}
+
 function writeNechAuthCookie() {
   const secure =
     typeof window !== "undefined" && window.location.protocol === "https:"
@@ -26,12 +34,17 @@ function writeNechAuthCookie() {
   document.cookie = `nech-auth=1; path=/; max-age=${60 * 60 * 24 * 365}; SameSite=Lax${secure}`;
 }
 
+function clearNechAuthCookie() {
+  document.cookie = "nech-auth=; path=/; max-age=0; SameSite=Lax";
+}
+
 export default function PublicShell({ children }: { children: ReactNode }) {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
 
   useEffect(() => {
-    // Fast path: nech-auth cookie is present — no network call needed.
-    if (hasNechAuthCookie()) {
+    // Fast path only when both auth markers exist.
+    // This avoids stale UI when nech-auth outlives Supabase auth cookies.
+    if (hasNechAuthCookie() && hasSupabaseAuthCookie()) {
       setIsAuthenticated(true);
 
       return;
@@ -47,9 +60,11 @@ export default function PublicShell({ children }: { children: ReactNode }) {
 
       setIsAuthenticated(hasSession);
 
-      // Self-heal: write the cookie so future page loads skip this fallback.
+      // Self-heal: keep nech-auth aligned with real session state.
       if (hasSession) {
         writeNechAuthCookie();
+      } else {
+        clearNechAuthCookie();
       }
     });
   }, []);

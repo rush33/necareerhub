@@ -98,7 +98,7 @@ export default function RootLayout({
       >
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){var m=document.cookie.match(/(?:^|;\\s*)nech-auth=([^;]*)/);if(m&&m[1])document.documentElement.setAttribute('data-auth','authenticated');})();`,
+            __html: `(function(){var c=document.cookie||'';var hasNech=/(?:^|;\\s*)nech-auth=([^;]+)/.test(c);var hasSupabase=/(?:^|;\\s*)sb-[^=;]*-auth-token[^=;]*=/.test(c);if(hasNech&&hasSupabase)document.documentElement.setAttribute('data-auth','authenticated');})();`,
           }}
         />
         <InstagramBanner />
