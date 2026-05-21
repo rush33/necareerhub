@@ -1,73 +1,14 @@
 "use client";
 
-import { ReactNode, useEffect, useState } from "react";
+import { ReactNode } from "react";
 
 import Footer from "@/components/heroui/Footer";
 import Header from "@/components/heroui/Header";
 import BottomNavbar from "@/components/heroui/BottomNavbar";
-import { createClient } from "@/lib/supabase/client";
-
-function hasNechAuthCookie() {
-  return document.cookie.split(";").some((cookiePart) => {
-    const [name, ...rest] = cookiePart.trim().split("=");
-
-    if (name !== "nech-auth") return false;
-
-    return rest.join("=").trim() !== "";
-  });
-}
-
-function hasSupabaseAuthCookie() {
-  return document.cookie.split(";").some((cookiePart) => {
-    const [name] = cookiePart.trim().split("=");
-
-    return name.startsWith("sb-") && name.includes("-auth-token");
-  });
-}
-
-function writeNechAuthCookie() {
-  const secure =
-    typeof window !== "undefined" && window.location.protocol === "https:"
-      ? "; Secure"
-      : "";
-
-  document.cookie = `nech-auth=1; path=/; max-age=${60 * 60 * 24 * 365}; SameSite=Lax${secure}`;
-}
-
-function clearNechAuthCookie() {
-  document.cookie = "nech-auth=; path=/; max-age=0; SameSite=Lax";
-}
+import { useAuth } from "@/components/auth/AuthProvider";
 
 export default function PublicShell({ children }: { children: ReactNode }) {
-  const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
-
-  useEffect(() => {
-    // Fast path only when both auth markers exist.
-    // This avoids stale UI when nech-auth outlives Supabase auth cookies.
-    if (hasNechAuthCookie() && hasSupabaseAuthCookie()) {
-      setIsAuthenticated(true);
-
-      return;
-    }
-
-    // Fallback: cookie is missing (new device, cleared cookies, pre-existing user,
-    // or the onboarding path never wrote it). Check the actual Supabase session.
-    // getSession() reads from localStorage — no network call on the browser client.
-    const supabase = createClient();
-
-    supabase.auth.getSession().then(({ data }) => {
-      const hasSession = !!data.session;
-
-      setIsAuthenticated(hasSession);
-
-      // Self-heal: keep nech-auth aligned with real session state.
-      if (hasSession) {
-        writeNechAuthCookie();
-      } else {
-        clearNechAuthCookie();
-      }
-    });
-  }, []);
+  const { isAuthenticated } = useAuth();
 
   return (
     <div className="relative flex min-h-screen flex-col">
@@ -77,7 +18,7 @@ export default function PublicShell({ children }: { children: ReactNode }) {
 
       {/* Content */}
       <div className="relative z-10 flex min-h-screen flex-col">
-        <Header isAuthenticated={isAuthenticated} />
+        <Header />
 
         <main
           className={`container mx-auto max-w-7xl px-6 pt-4 flex-grow ${
@@ -87,7 +28,7 @@ export default function PublicShell({ children }: { children: ReactNode }) {
           {children}
         </main>
       </div>
-      <BottomNavbar isAuthenticated={isAuthenticated} />
+      <BottomNavbar />
       <Footer />
     </div>
   );

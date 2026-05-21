@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-import { createClient } from "@/lib/supabase/client";
+import { useAuth } from "@/components/auth/AuthProvider";
 
 import { ChannelsBanner } from "../banner/ChannelsBanner";
 
@@ -12,33 +12,8 @@ interface StickyAlertsBannerProps {
 }
 
 export default function StickyAlertsBanner({}: StickyAlertsBannerProps) {
-  const [isGuest, setIsGuest] = useState(true);
-  const [isAuthResolved, setIsAuthResolved] = useState(false);
+  const { isAuthenticated } = useAuth();
   const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const supabase = createClient();
-    let isMounted = true;
-
-    void supabase.auth.getSession().then(({ data: { session } }) => {
-      if (!isMounted) return;
-      setIsGuest(!session);
-      setIsAuthResolved(true);
-    });
-
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
-      if (!isMounted) return;
-      setIsGuest(!session);
-      setIsAuthResolved(true);
-    });
-
-    return () => {
-      isMounted = false;
-      subscription.unsubscribe();
-    };
-  }, []);
 
   useEffect(() => {
     const updateVisibility = () => {
@@ -66,8 +41,8 @@ export default function StickyAlertsBanner({}: StickyAlertsBannerProps) {
     };
   }, []);
 
-  if (!isAuthResolved) return null;
-  if (!isGuest || !isVisible) return null;
+  if (isAuthenticated === null) return null;
+  if (isAuthenticated || !isVisible) return null;
 
   return (
     <div className="fixed inset-x-3 bottom-3 z-50 md:hidden">

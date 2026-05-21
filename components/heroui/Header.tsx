@@ -12,7 +12,7 @@ import {
 import { Button } from "@heroui/button";
 import { link as linkStyles } from "@heroui/theme";
 import NextLink from "next/link";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import clsx from "clsx";
 import {
   BookOpenIcon,
@@ -22,54 +22,20 @@ import {
   HeartIcon,
 } from "@heroicons/react/24/outline";
 
-import { createClient } from "@/lib/supabase/client";
 import Logo from "@/components/heroui/logo";
 import { ThemeSwitch } from "@/components/heroui/theme-switch";
-import { SessionUser } from "@/types/job";
+import { useAuth } from "@/components/auth/AuthProvider";
 
 import { NotificationsProvider } from "../public/notifications/NotificationsProvider";
 
 import { NavbarProfileDropdown } from "./NavbarDropdown";
 
-interface HeaderProps {
-  isAuthenticated: boolean | null;
-}
-
-export default function Header({ isAuthenticated }: HeaderProps) {
+export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [user, setUser] = useState<SessionUser>(null);
-
-  useEffect(() => {
-    if (isAuthenticated !== true) {
-      setUser(null);
-
-      return;
-    }
-
-    const supabase = createClient();
-
-    supabase.auth.getSession().then(({ data }) => {
-      const sessionUser = data.session?.user;
-
-      if (!sessionUser) {
-        setUser(null);
-
-        return;
-      }
-
-      setUser({
-        id: sessionUser.id,
-        name: sessionUser.user_metadata?.name?.split(" ")[0] || "Profile",
-        avatar: sessionUser.user_metadata?.avatar_url || "",
-      });
-    });
-  }, [isAuthenticated]);
+  const { isAuthenticated, user, logout } = useAuth();
 
   const handleLogout = async () => {
-    const supabase = createClient();
-
-    await supabase.auth.signOut();
-    document.cookie = "nech-auth=; max-age=0; path=/";
+    await logout();
     window.location.href = "/";
   };
 

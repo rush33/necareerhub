@@ -1,0 +1,147 @@
+"use client";
+
+import {
+  createContext,
+  ReactNode,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
+
+import { createClient } from "@/lib/supabase/client";
+import { AuthState, SessionUser } from "@/types/job";
+
+type AuthContextValue = {
+  isAuthenticated: AuthState;
+  user: SessionUser;
+  logout: () => Promise<void>;
+};
+
+const AuthContext = createContext<AuthContextValue | null>(null);
+
+function hasNechAuthCookie() {
+  return document.cookie.split(";").some((cookiePart) => {
+    const [name, ...rest] = cookiePart.trim().split("=");
+
+    if (name !== "nech-auth") return false;
+
+    return rest.join("=").trim() !== "";
+  });
+}
+
+function hasSupabaseAuthCookie() {
+  return document.cookie.split(";").some((cookiePart) => {
+    const [name] = cookiePart.trim().split("=");
+
+    return name.startsWith("sb-") && name.includes("-auth-token");
+  });
+}
+
+function writeNechAuthCookie() {
+  const secure =
+    typeof window !== "undefined" && window.location.protocol === "https:"
+      ? "; Secure"
+      : "";
+
+  document.cookie = `nech-auth=1; path=/; max-age=${60 * 60 * 24 * 365}; SameSite=Lax${secure}`;
+}
+
+function clearNechAuthCookie() {
+  document.cookie = "nech-auth=; path=/; max-age=0; SameSite=Lax";
+}
+
+function mapSessionUser(
+  session: Awaited<
+    ReturnType<ReturnType<typeof createClient>["auth"]["getSession"]>
+  >["data"]["session"],
+): SessionUser {
+  const sessionUser = session?.user;
+
+  if (!sessionUser) return null;
+
+  return {
+    id: sessionUser.id,
+    name: sessionUser.user_metadata?.name?.split(" ")[0] || "Profile",
+    avatar: sessionUser.user_metadata?.avatar_url || "",
+  };
+}
+
+export function AuthProvider({ children }: { children: ReactNode }) {
+  const [isAuthenticated, setIsAuthenticated] = useState<AuthState>(null);
+  const [user, setUser] = useState<SessionUser>(null);
+  const supabase = useMemo(() => createClient(), []);
+
+  useEffect(() => {
+    let mounted = true;
+
+    const applySession = (
+      session: Awaited<
+        ReturnType<ReturnType<typeof createClient>["auth"]["getSession"]>
+      >["data"]["session"],
+    ) => {
+      const authenticated = !!session;
+
+      if (!mounted) return;
+
+      setIsAuthenticated(authenticated);
+      setUser(mapSessionUser(session));
+      document.documentElement.setAttribute(
+        "data-auth",
+        authenticated ? "authenticated" : "guest",
+      );
+
+      if (authenticated) {
+        writeNechAuthCookie();
+      } else {
+        clearNechAuthCookie();
+      }
+    };
+
+    if (hasNechAuthCookie() && hasSupabaseAuthCookie()) {
+      setIsAuthenticated(true);
+      document.documentElement.setAttribute("data-auth", "authenticated");
+      supabase.auth.getSession().then(({ data }) => applySession(data.session));
+    } else {
+      supabase.auth.getSession().then(({ data }) => applySession(data.session));
+    }
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      applySession(session);
+    });
+
+    return () => {
+      mounted = false;
+      subscription.unsubscribe();
+    };
+  }, [supabase]);
+
+  const value = useMemo<AuthContextValue>(
+    () => ({
+      isAuthenticated,
+      user,
+      logout: async () => {
+        await supabase.auth.signOut();
+        clearNechAuthCookie();
+        document.documentElement.setAttribute("data-auth", "guest");
+        setIsAuthenticated(false);
+        setUser(null);
+      },
+    }),
+    [isAuthenticated, user, supabase],
+  );
+
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+}
+
+export function useAuth() {
+  const context = useContext(AuthContext);
+
+  if (!context) {
+    throw new Error("useAuth must be used within AuthProvider");
+  }
+
+  return context;
+}

@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 import JobHeader from "@/components/public/jobs/JobHeader";
 import { JobDetailsProps } from "@/types/job";
 import { createClient } from "@/lib/supabase/client";
+import { useAuth } from "@/components/auth/AuthProvider";
 
 import { StickyDeadlineBanner } from "../banner/StickyDeadlineBanner";
 import { ChannelsBanner } from "../banner/ChannelsBanner";
@@ -16,21 +17,16 @@ import JobDescription from "./JobDescription";
 import { JobDetailsActionButtons } from "./JobDetailsActionButton";
 
 const JobDetails = ({ job, isLoggedIn }: JobDetailsProps) => {
+  const { isAuthenticated, user } = useAuth();
   const [isLoggedInClient, setIsLoggedInClient] = useState(isLoggedIn);
   const [isSavedClient, setIsSavedClient] = useState(job.isSaved);
 
   useEffect(() => {
-    const hasNechAuthCookie = document.cookie.split(";").some((cookiePart) => {
-      const [name, ...rest] = cookiePart.trim().split("=");
+    if (isAuthenticated === null) return;
 
-      if (name !== "nech-auth") return false;
+    setIsLoggedInClient(isAuthenticated);
 
-      return rest.join("=").trim() !== "";
-    });
-
-    setIsLoggedInClient(hasNechAuthCookie);
-
-    if (!hasNechAuthCookie) {
+    if (!isAuthenticated || !user?.id) {
       setIsSavedClient(false);
 
       return;
@@ -40,19 +36,6 @@ const JobDetails = ({ job, isLoggedIn }: JobDetailsProps) => {
 
     const hydrateSavedState = async () => {
       const supabase = createClient();
-      const {
-        data: { user },
-      } = await supabase.auth.getUser();
-
-      if (!user) {
-        if (!isMounted) return;
-
-        setIsLoggedInClient(false);
-        setIsSavedClient(false);
-
-        return;
-      }
-
       const { data: savedJob } = await supabase
         .from("saved_jobs")
         .select("job_id")
@@ -70,7 +53,7 @@ const JobDetails = ({ job, isLoggedIn }: JobDetailsProps) => {
     return () => {
       isMounted = false;
     };
-  }, [job.id]);
+  }, [job.id, isAuthenticated, user?.id]);
 
   const clientJob = { ...job, isSaved: isSavedClient };
 

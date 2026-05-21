@@ -5,6 +5,7 @@ import { useEffect, useState, useTransition } from "react";
 import { Cursor, JobListingProps } from "@/types/job";
 import { loadMoreJobs } from "@/app/(public)/actions";
 import { createClient } from "@/lib/supabase/client";
+import { useAuth } from "@/components/auth/AuthProvider";
 import { QUALIFICATIONS } from "@/lib/constants/qualifications";
 import { getStateName } from "@/utils/helpers";
 
@@ -21,14 +22,16 @@ const JobsListings = ({
   initialCursor,
   isGuest: initialIsGuest,
 }: JobListingProps & { initialCursor: Cursor | null; isGuest: boolean }) => {
+  const { isAuthenticated, user } = useAuth();
   const [currentJobs, setCurrentJobs] = useState(initialJobs);
   const [currentExpiringJobs, setCurrentExpiringJobs] = useState(expiringJobs);
-  const [isGuest, setIsGuest] = useState(initialIsGuest);
-  const [isAuthLoading, setIsAuthLoading] = useState(true);
+  const [isAuthLoading, setIsAuthLoading] = useState(isAuthenticated === null);
   const [savedJobIds, setSavedJobIds] = useState<string[]>([]);
   const [hasMore, setHasMore] = useState(initialHasMore);
   const [isPending, startTransition] = useTransition();
   const [cursor, setCursor] = useState<Cursor | null>(initialCursor);
+  const isGuest =
+    isAuthenticated === null ? initialIsGuest : !Boolean(isAuthenticated);
 
   const mapJobsWithAuth = (
     jobs: typeof initialJobs,
@@ -57,37 +60,44 @@ const JobsListings = ({
   }, [initialHasMore, initialCursor]);
 
   useEffect(() => {
-    const hydrateAuthState = async () => {
-      const supabase = createClient();
+    if (isAuthenticated === null) {
+      setIsAuthLoading(true);
 
-      const {
-        data: { session },
-      } = await supabase.auth.getSession();
+      return;
+    }
 
-      if (!session) {
-        setIsAuthLoading(false);
+    if (!isAuthenticated || !user?.id) {
+      setSavedJobIds([]);
+      setIsAuthLoading(false);
 
-        return;
-      }
+      return;
+    }
 
-      setIsGuest(false);
+    let mounted = true;
+    const supabase = createClient();
 
+    const hydrateSavedJobs = async () => {
       const { data: savedJobs } = await supabase
         .from("saved_jobs")
         .select("job_id")
-        .eq("user_id", session.user.id);
+        .eq("user_id", user.id);
+
+      if (!mounted) return;
 
       const savedIds = (savedJobs ?? []).map((s) => String(s.job_id));
 
       setSavedJobIds(savedIds);
       setCurrentJobs(mapJobsWithAuth(initialJobs, savedIds, true));
       setCurrentExpiringJobs(mapJobsWithAuth(expiringJobs, savedIds, true));
-
       setIsAuthLoading(false);
     };
 
-    void hydrateAuthState();
-  }, []);
+    void hydrateSavedJobs();
+
+    return () => {
+      mounted = false;
+    };
+  }, [isAuthenticated, user?.id, initialJobs, expiringJobs]);
 
   const showExpiring = viewMode === "home" && expiringJobs.length > 0;
   const stateName = getStateName(searchParams.state ?? "") ?? "State";

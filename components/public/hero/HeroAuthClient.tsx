@@ -1,12 +1,10 @@
 "use client";
 
 import { Button } from "@heroui/button";
-import { useEffect, useState } from "react";
 import { HiMiniBellAlert } from "react-icons/hi2";
 import { FaWhatsapp, FaTelegram } from "react-icons/fa";
 
-import { createClient } from "@/lib/supabase/client";
-import { AuthState } from "@/types/job";
+import { useAuth } from "@/components/auth/AuthProvider";
 import { TELEGRAM_LINK, WHATSAPP_LINK } from "@/lib/constants/constants";
 
 // Three states:
@@ -16,18 +14,9 @@ import { TELEGRAM_LINK, WHATSAPP_LINK } from "@/lib/constants/constants";
 // - true  → confirmed logged in
 
 export default function HeroAuthClient() {
-  const [isLoggedIn, setIsLoggedIn] = useState<AuthState>(null);
+  const { isAuthenticated } = useAuth();
 
-  useEffect(() => {
-    // getSession() reads from localStorage — no network call
-    const supabase = createClient();
-
-    supabase.auth.getSession().then(({ data }) => {
-      setIsLoggedIn(!!data.session);
-    });
-  }, []);
-
-  if (isLoggedIn === true) {
+  if (isAuthenticated === true) {
     return (
       <div className="mt-4 flex justify-center">
         <div className="flex items-center justify-center gap-4 text-sm">
