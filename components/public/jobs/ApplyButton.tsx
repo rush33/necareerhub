@@ -80,8 +80,8 @@ export const ApplyButton = ({
             {applyUrl.map((ad, idx) =>
               isLoggedIn ? (
                 <Button
-                  as="a"
                   key={idx}
+                  as="a"
                   className="justify-start"
                   color="primary"
                   endContent={<ArrowTopRightOnSquareIcon className="h-4 w-4" />}

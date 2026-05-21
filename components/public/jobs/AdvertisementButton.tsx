@@ -37,8 +37,8 @@ export const AdvertisementButton = ({
         <div className="flex flex-col gap-2 p-2 min-w-[200px]">
           {advertisementUrl.map((ad, idx) => (
             <Button
-              as="a"
               key={idx}
+              as="a"
               className="justify-start"
               endContent={<DocumentTextIcon className="h-4 w-4" />}
               href={ad.url}
