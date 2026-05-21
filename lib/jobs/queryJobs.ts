@@ -146,7 +146,9 @@ export async function queryExpiringJobs(
   if (error || !data) return { jobs: [], ids: [] };
 
   // Always unauthenticated on the server; client hydrates saved/auth state.
-  const jobs = data.map((job) => mapToJobCardWithAuth(job, { isLoggedIn: false }));
+  const jobs = data.map((job) =>
+    mapToJobCardWithAuth(job, { isLoggedIn: false }),
+  );
   const ids = jobs.map((j) => j.id);
 
   return { jobs, ids };

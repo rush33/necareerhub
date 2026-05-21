@@ -29,13 +29,13 @@ export default async function ProtectedLayout({
 
       {/* Content */}
       <div className="relative z-10 flex min-h-screen flex-col">
-        <Header isAuthenticated />
+        <Header />
 
         <main className="container mx-auto max-w-7xl px-6 pt-8 pb-16 md:pb-0 flex-grow">
           {children}
         </main>
       </div>
-      <BottomNavbar isAuthenticated />
+      <BottomNavbar />
       <Footer />
     </div>
   );

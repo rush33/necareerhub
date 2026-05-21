@@ -9,6 +9,8 @@ import {
   GlobeAltIcon,
 } from "@heroicons/react/24/outline";
 
+import { useAuth } from "@/components/auth/AuthProvider";
+
 const tabs = [
   { href: "/", label: "Home", Icon: HomeIcon },
   {
@@ -20,12 +22,9 @@ const tabs = [
   { href: "/saved", label: "Saved", Icon: BookmarkIcon },
 ];
 
-export default function BottomNavbar({
-  isAuthenticated,
-}: {
-  isAuthenticated: boolean | null;
-}) {
+export default function BottomNavbar() {
   const pathname = usePathname() ?? "/";
+  const { isAuthenticated } = useAuth();
 
   if (isAuthenticated !== true) return null;
 

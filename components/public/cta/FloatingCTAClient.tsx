@@ -2,20 +2,18 @@
 
 import { useEffect, useState } from "react";
 
-import { createClient } from "@/lib/supabase/client";
+import { useAuth } from "@/components/auth/AuthProvider";
 
 import FloatingCTA from "./FloatingCTA";
 
 export default function FloatingCTAClient() {
   const [isGuest, setIsGuest] = useState(false);
+  const { isAuthenticated } = useAuth();
 
   useEffect(() => {
-    const supabase = createClient();
-
-    supabase.auth.getSession().then(({ data }) => {
-      setIsGuest(!data.session);
-    });
-  }, []);
+    if (isAuthenticated === null) return;
+    setIsGuest(!isAuthenticated);
+  }, [isAuthenticated]);
 
   if (!isGuest) return null;
 

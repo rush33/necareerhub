@@ -3,7 +3,7 @@
 import { Button } from "@heroui/button";
 import { useEffect, useState } from "react";
 
-import { createClient } from "@/lib/supabase/client";
+import { useAuth } from "@/components/auth/AuthProvider";
 
 import { YellowBanner } from "../banner/YellowBanner";
 
@@ -20,6 +20,7 @@ export default function AlertsCTA({
   qualification,
   ctaHref = "/login",
 }: AlertsCTAProps) {
+  const { isAuthenticated } = useAuth();
   const [resolvedIsGuest, setResolvedIsGuest] = useState<boolean | null>(
     typeof isGuest === "boolean" ? isGuest : null,
   );
@@ -31,18 +32,9 @@ export default function AlertsCTA({
       return;
     }
 
-    const supabase = createClient();
-    let mounted = true;
-
-    void supabase.auth.getSession().then(({ data: { session } }) => {
-      if (!mounted) return;
-      setResolvedIsGuest(!session);
-    });
-
-    return () => {
-      mounted = false;
-    };
-  }, [isGuest]);
+    if (isAuthenticated === null) return;
+    setResolvedIsGuest(!isAuthenticated);
+  }, [isGuest, isAuthenticated]);
 
   if (resolvedIsGuest === null || !resolvedIsGuest) return null;
 

@@ -28,6 +28,7 @@ function isProduction() {
 
 function toError(input: unknown): Error | null {
   if (input instanceof Error) return input;
+
   return null;
 }
 
