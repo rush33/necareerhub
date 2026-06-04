@@ -68,53 +68,31 @@ export const ApplyButton = ({
   }
 
   return (
-    <>
-      <Popover backdrop="blur" placement="bottom-start">
-        <PopoverTrigger>
-          <Button className="w-full" color="primary">
-            Apply
-          </Button>
-        </PopoverTrigger>
-        <PopoverContent>
-          <div className="flex flex-col gap-2 p-2 min-w-[200px]">
-            {applyUrl.map((ad, idx) =>
-              isLoggedIn ? (
-                <Button
-                  key={idx}
-                  as="a"
-                  className="justify-start"
-                  color="primary"
-                  endContent={<ArrowTopRightOnSquareIcon className="h-4 w-4" />}
-                  href={ad.url}
-                  target="_blank"
-                  variant="flat"
-                >
-                  {ad.label ?? `Link ${idx + 1}`}
-                </Button>
-              ) : (
-                <Button
-                  key={idx}
-                  className="justify-start"
-                  color="primary"
-                  endContent={<ArrowTopRightOnSquareIcon className="h-4 w-4" />}
-                  variant="flat"
-                  onPress={() => {
-                    openGuestGate(ad.url);
-                  }}
-                >
-                  {ad.label ?? `Link ${idx + 1}`}
-                </Button>
-              ),
-            )}
-          </div>
-        </PopoverContent>
-      </Popover>
-      <ApplyGateModal
-        isOpen={isGateOpen}
-        selectedUrl={selectedUrl}
-        onOpenChange={setIsGateOpen}
-      />
-    </>
+    <Popover backdrop="blur" placement="bottom-start">
+      <PopoverTrigger>
+        <Button className="w-full" color="primary">
+          Apply
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent>
+        <div className="flex flex-col gap-2 p-2 min-w-[200px]">
+          {applyUrl.map((ad, idx) => (
+            <Button
+              key={idx}
+              as="a"
+              className="justify-start"
+              color="primary"
+              endContent={<ArrowTopRightOnSquareIcon className="h-4 w-4" />}
+              href={ad.url}
+              target="_blank"
+              variant="flat"
+            >
+              {ad.label ?? `Link ${idx + 1}`}
+            </Button>
+          ))}
+        </div>
+      </PopoverContent>
+    </Popover>
   );
 };
 
