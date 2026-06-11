@@ -47,7 +47,11 @@ const NAV_SECTIONS = [
     label: "Blog",
     items: [
       { href: "/admin/blogs", label: "Manage Blogs", Icon: DocumentTextIcon },
-      { href: "/blog/write", label: "Write a Blog", Icon: PencilSquareIcon },
+      {
+        href: "/admin/blogs/new",
+        label: "Write a Blog",
+        Icon: PencilSquareIcon,
+      },
     ],
   },
   {
