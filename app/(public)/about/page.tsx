@@ -21,12 +21,11 @@ export default function AboutPage() {
         <h1 className={title({ size: "md", className: "mb-6" })}>About</h1>
         <div className="mt-8 prose dark:prose-invert mx-auto">
           <p className="leading-relaxed">
-            NE Career Hub is a dedicated job portal for North East India
-            aspirants, making government exam notifications, vacancies, and
-            eligibility details simple, timely, and accessible. We curate
-            verified updates from official government sources and deliver them
-            in a clean interface, with optional email alerts so you never miss
-            deadlines or opportunities.
+            NE Career Hub is a job portal for government job seekers in
+            Northeast India. Official notifications come from scattered sources
+            — state PSC websites, university portals, department PDFs. This site
+            pulls them into one place and formats them so you can quickly check
+            eligibility, dates, and how to apply.
           </p>
         </div>
       </section>
@@ -73,7 +72,7 @@ export default function AboutPage() {
                 </p>
                 <p className={explainerDescription()}>
                   New openings are added as soon as the official notice is out,
-                  so you're not checking a stale list.
+                  so you&apos;re not checking a stale list.
                 </p>
               </div>
             </div>
@@ -92,51 +91,52 @@ export default function AboutPage() {
           Founder Story
         </h2>
 
-        <div className="flex flex-col sm:flex-row items-start gap-8">
+        <div className="mt-4 flex flex-col sm:flex-row items-start gap-8">
           {/* Photo */}
-          <div className="mt-6 md:mt-4 flex-shrink-0 mx-auto sm:mx-0">
+          <div className="flex-shrink-0 mx-auto sm:mx-0">
             <img
               alt="Rushad Ahmed — Founder, NE Career Hub"
-              height={120}
+              className="h-[120px] w-[120px] rounded-full object-cover"
+              decoding="async"
+              fetchPriority="high"
+              height="120"
+              loading="eager"
               src="https://assets.necareerhub.in/rush.jpg"
-              style={{
-                borderRadius: "50%",
-                objectFit: "cover",
-                width: 120,
-                height: 120,
-              }}
-              width={120}
+              width="120"
             />
           </div>
 
           {/* Story */}
-          <div className="md:mt-6 prose dark:prose-invert max-w-none text-left">
+          <div className="prose dark:prose-invert max-w-none">
             <p>
               I&apos;m{" "}
               <Link
                 className="font-semibold no-underline"
-                href="YOUR_LINKEDIN_URL"
+                href="https://www.linkedin.com/in/rushad-ahmed-a952b4243/"
                 rel="noopener noreferrer"
                 target="_blank"
               >
                 Rushad Ahmed
               </Link>
-              , a developer from Assam. I started NE Career Hub in early 2026 —
-              because all other sites have bad design, full of ads and
-              information not presented properly.
+              , from Assam. I created NE Career Hub to make government job,
+              admission, scholarship, and exam notifications easier to access
+              across Northeast India. Important updates are often spread across
+              multiple official websites and lengthy notices, making them
+              difficult to track.
             </p>
             <p>
-              I built something focused specifically on this region, designed to
-              work well on a phone, with filters that actually matter here —
-              state, category, qualification. Over 4,000 people have signed up
-              since, which I&apos;m genuinely grateful for.
+              Unlike traditional job-notification websites, NE Career Hub
+              presents information in a modern, mobile-friendly format, allows
+              users to receive application deadline reminders, and helps them
+              discover opportunities based on factors such as qualification,
+              age, experience, and location. There are now 4,000+ signups,
+              mostly from Assam and the surrounding states, which tells me the
+              problem was real.
             </p>
             <p>
-              Personalised job matching is something I&apos;ve worked really
-              hard on — so instead of browsing through every listing, you get
-              jobs that fit your qualifications and preferences directly, saving
-              your precious time so you can focus on preparing for the exam
-              instead.
+              The goal is simple: bring verified career opportunities together
+              in one place so aspirants can spend less time searching and more
+              time preparing.
             </p>
           </div>
         </div>
