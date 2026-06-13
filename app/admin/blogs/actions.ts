@@ -56,14 +56,8 @@ export async function updateBlogPost(
   id: string,
   title: string,
   content: string,
-  oldSlug?: string,
+  slug?: string,
 ) {
-  await verifyAdmin();
-
-  const slug =
-    oldSlug ||
-    `${slugify(title, { lower: true, strict: true, trim: true })}-${Math.random().toString(36).substring(2, 6)}`;
-
   const { error } = await supabaseAdmin
     .from("blogs")
     .update({
@@ -79,16 +73,10 @@ export async function updateBlogPost(
   }
 
   revalidatePath("/blog");
-  if (oldSlug) {
-    revalidatePath(`/blog/${oldSlug}`);
-  }
   revalidatePath(`/blog/${slug}`);
-  revalidatePath("/admin/blogs");
 }
 
 export async function deleteBlogPost(id: string, slug?: string) {
-  await verifyAdmin();
-
   const { error } = await supabaseAdmin.from("blogs").delete().eq("id", id);
 
   if (error) {
