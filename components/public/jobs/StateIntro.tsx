@@ -2,11 +2,36 @@
 import { Card } from "@heroui/card";
 import { useState } from "react";
 
+import { STATE_COPY_DATA } from "@/lib/constants/customCopyData";
+
 import TrustSignals from "./TrustSignals";
+
+function formatBoldText(text: string) {
+  const parts = text.split("**");
+
+  return parts.map((part, index) => {
+    if (index % 2 === 1) {
+      return <strong key={index}>{part}</strong>;
+    }
+
+    return part;
+  });
+}
 
 export default function StateIntro({ state }: { state: string }) {
   const [isExpanded, setIsExpanded] = useState(false);
   const currentYear = new Date().getFullYear();
+
+  const normalizedStateKey = state.toLowerCase().replace(/\s+/g, "-");
+  const stateCopy = STATE_COPY_DATA[normalizedStateKey] || {
+    trendingIntro: `Stay updated with the latest **${state} government job notifications** released daily. Whether you are looking for roles in the **Police, Teaching (TET), Grade III/IV, or State PSUs**, our ad-free platform provides direct access to official advertisements for both freshers and experienced graduates in ${state}.`,
+    recruitmentBodies: [
+      `${state} Public Service Commission`,
+      `State Police & Home Guards Recruitment`,
+      `Health, Education & Rural Development Boards`,
+      `District Level Selection Committees (DLSC)`,
+    ],
+  };
 
   return (
     <Card
@@ -27,12 +52,7 @@ export default function StateIntro({ state }: { state: string }) {
             isExpanded ? "line-clamp-none" : "line-clamp-3"
           }`}
         >
-          Stay updated with the latest{" "}
-          <strong>{state} government job notifications</strong> released daily.
-          Whether you are looking for roles in the{" "}
-          <strong>Police, Teaching (TET), Grade III/IV, or State PSUs</strong>,
-          our ad-free platform provides direct access to official advertisements
-          for both freshers and experienced graduates in {state}.
+          {formatBoldText(stateCopy.trendingIntro)}
         </p>
 
         {/* Details Grid: 
@@ -45,22 +65,12 @@ export default function StateIntro({ state }: { state: string }) {
                 <span>📍</span> Key Recruitment Bodies in {state}
               </h2>
               <ul className="text-xs md:text-sm space-y-2">
-                <li className="flex items-start gap-2">
-                  <span className="text-indigo-500">•</span>
-                  <span>{state} Public Service Commission</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-indigo-500">•</span>
-                  <span>State Police & Home Guards Recruitment</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-indigo-500">•</span>
-                  <span>Health, Education & Rural Development Boards</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-indigo-500">•</span>
-                  <span>District Level Selection Committees (DLSC)</span>
-                </li>
+                {stateCopy.recruitmentBodies.map((body, index) => (
+                  <li key={index} className="flex items-start gap-2">
+                    <span className="text-indigo-500">•</span>
+                    <span>{body}</span>
+                  </li>
+                ))}
               </ul>
             </div>
 
@@ -88,12 +98,6 @@ export default function StateIntro({ state }: { state: string }) {
         >
           {isExpanded ? "View Less ↑" : "View More ↓"}
         </button>
-      </div>
-
-      {/* Hidden for users but read by crawlers for extra context */}
-      <div className="sr-only">
-        Latest {state} careers, {state} recruitment news, and government
-        employment news for Northeast India.
       </div>
     </Card>
   );
