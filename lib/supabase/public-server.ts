@@ -10,14 +10,6 @@ export function createPublicServerClient() {
       auth: {
         persistSession: false,
       },
-      global: {
-        fetch: (url, options) => {
-          return fetch(url, {
-            ...options,
-            cache: "no-store",
-          });
-        },
-      },
     },
   );
 }
