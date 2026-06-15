@@ -17,8 +17,10 @@ import { queryJobs } from "@/lib/jobs/queryJobs";
 import { PAGE_SIZE } from "@/lib/constants/constants";
 import { mapToJobCardWithAuth } from "@/lib/jobs/mappers";
 import AdBanner from "@/components/public/banner/AdBanner";
+import { getStateMetadata } from "@/lib/constants/stateMetadata";
+import StateJobsInsights from "@/components/public/state-insights/StateJobsInsights";
 
-export const revalidate = 21600;
+export const revalidate = 21600; // 6 hours cache
 
 export async function generateMetadata({
   params,
@@ -29,14 +31,27 @@ export async function generateMetadata({
 
   const state = stateSlug.replace("-govt-jobs", "");
   const stateName = getStateName(state);
+  const meta = getStateMetadata(state, stateName);
 
   return {
-    title: `${stateName} Govt Jobs 2026 | Latest Government Vacancies`,
-
-    description: `Latest ${stateName} government job notifications updated daily. Apply for police, PSC, grade IV and district jobs in ${stateName}.`,
-
+    title: meta.title,
+    description: meta.description,
+    keywords: meta.keywords,
     alternates: {
-      canonical: `/${stateSlug}`,
+      canonical: `https://necareerhub.in/${stateSlug}`,
+    },
+    openGraph: {
+      title: meta.title,
+      description: meta.description,
+      url: `https://necareerhub.in/${stateSlug}`,
+      siteName: "NE Career Hub",
+      locale: "en_IN",
+      type: "website",
+    },
+    twitter: {
+      card: "summary",
+      title: meta.title,
+      description: meta.description,
     },
   };
 }
@@ -59,6 +74,8 @@ export default async function StateJobsPage({ params }: StatePageProps) {
 
   const stateName = getStateName(state) ?? "";
   const searchParams = { state };
+
+  // Fetch paginated job listings
   const { data, error } = await queryJobs(
     supabaseAdmin,
     searchParams,
@@ -69,22 +86,80 @@ export default async function StateJobsPage({ params }: StatePageProps) {
   const safeData = error || !data ? [] : data;
   const hasMore = safeData.length > PAGE_SIZE;
   const trimmedData = safeData.slice(0, PAGE_SIZE);
+
   const jobs = trimmedData.map((job) =>
     mapToJobCardWithAuth(job, { isLoggedIn: false }),
   );
+
   const lastJob = trimmedData[trimmedData.length - 1];
   const nextCursor =
     hasMore && lastJob
-      ? {
-          created_at: lastJob.created_at,
-          id: lastJob.id,
-          state: lastJob.state,
-        }
+      ? { created_at: lastJob.created_at, id: lastJob.id, state: lastJob.state }
       : null;
+
+  // Fetch minimal data required for snapshot stats info
+  const { data: snapshotJobs } = await supabaseAdmin
+    .from("jobs")
+    .select("title, last_date")
+    .eq("is_active", true)
+    .or(`state.eq.${state},state.eq.all`);
+
+  const activeJobs = snapshotJobs || [];
+
+  // Date boundary calculation setups
+  const today = new Date();
+
+  today.setHours(0, 0, 0, 0);
+
+  const nextWeek = new Date(today);
+
+  nextWeek.setDate(today.getDate() + 7);
+  nextWeek.setHours(23, 59, 59, 999);
+
+  let closingThisWeek = 0;
+  let nearestJob: (typeof activeJobs)[0] | null = null;
+
+  // Optimized single-pass analysis over active entries
+  activeJobs.forEach((job) => {
+    if (!job.last_date) return;
+    const lastDate = new Date(job.last_date);
+
+    if (lastDate >= today) {
+      if (lastDate <= nextWeek) closingThisWeek++;
+      if (!nearestJob || lastDate < new Date(nearestJob.last_date!)) {
+        nearestJob = job;
+      }
+    }
+  });
+
+  let nextDeadlineText = "No upcoming deadlines";
+
+  if (nearestJob) {
+    const dateObj = new Date((nearestJob as any).last_date);
+    const formattedDate = dateObj.toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+    });
+    let cleanTitle = (nearestJob as any).title
+      .split(" Recruitment")[0]
+      .split(" – ")[0];
+
+    if (cleanTitle.length > 30) {
+      cleanTitle = cleanTitle.substring(0, 27) + "...";
+    }
+    nextDeadlineText = `${cleanTitle} – ${formattedDate}`;
+  }
 
   return (
     <main>
-      <StateIntro state={stateName} />
+      <StateIntro
+        snapshotData={{
+          totalActive: activeJobs.length,
+          closingThisWeek,
+          nextDeadlineText,
+        }}
+        state={stateName}
+      />
       <JobsLayoutClient isSearchVisible={false} isStateVisible={false}>
         <Suspense fallback={null}>
           <JobsResultClient
@@ -103,6 +178,7 @@ export default async function StateJobsPage({ params }: StatePageProps) {
       </JobsLayoutClient>
       <StickyAlertsBanner state={stateName} />
       <BrowseByStateQualification />
+      <StateJobsInsights state={stateName} />
       <div className="mt-5 md:mb-10 min-h-[280px] w-full block overflow-hidden">
         <AdBanner key={`${stateSlug}-bottom`} />
       </div>

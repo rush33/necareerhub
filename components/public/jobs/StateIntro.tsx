@@ -1,37 +1,20 @@
 "use client";
 import { Card } from "@heroui/card";
-import { useState } from "react";
 
-import { STATE_COPY_DATA } from "@/lib/constants/customCopyData";
+type SnapshotData = {
+  totalActive: number;
+  closingThisWeek: number;
+  nextDeadlineText: string;
+};
 
-import TrustSignals from "./TrustSignals";
-
-function formatBoldText(text: string) {
-  const parts = text.split("**");
-
-  return parts.map((part, index) => {
-    if (index % 2 === 1) {
-      return <strong key={index}>{part}</strong>;
-    }
-
-    return part;
-  });
-}
-
-export default function StateIntro({ state }: { state: string }) {
-  const [isExpanded, setIsExpanded] = useState(false);
+export default function StateIntro({
+  state,
+  snapshotData,
+}: {
+  state: string;
+  snapshotData?: SnapshotData;
+}) {
   const currentYear = new Date().getFullYear();
-
-  const normalizedStateKey = state.toLowerCase().replace(/\s+/g, "-");
-  const stateCopy = STATE_COPY_DATA[normalizedStateKey] || {
-    trendingIntro: `Stay updated with the latest **${state} government job notifications** released daily. Whether you are looking for roles in the **Police, Teaching (TET), Grade III/IV, or State PSUs**, our ad-free platform provides direct access to official advertisements for both freshers and experienced graduates in ${state}.`,
-    recruitmentBodies: [
-      `${state} Public Service Commission`,
-      `State Police & Home Guards Recruitment`,
-      `Health, Education & Rural Development Boards`,
-      `District Level Selection Committees (DLSC)`,
-    ],
-  };
 
   return (
     <Card
@@ -40,65 +23,72 @@ export default function StateIntro({ state }: { state: string }) {
       shadow="none"
     >
       <h1 className="text-lg md:text-2xl font-bold mb-2">
-        {state} Govt Jobs {currentYear} – Latest Vacancies & Notifications
+        Upcoming {state} Govt Jobs {currentYear} – Active Vacancies & Alerts
       </h1>
-      <TrustSignals />
-      <div className="relative">
-        {/* Paragraph: 
-          - Clamped to 3 lines universally unless expanded.
-        */}
-        <p
-          className={`text-xs text-default-600 md:text-sm leading-relaxed ${
-            isExpanded ? "line-clamp-none" : "line-clamp-3"
-          }`}
-        >
-          {formatBoldText(stateCopy.trendingIntro)}
-        </p>
 
-        {/* Details Grid: 
-          - Hidden universally unless expanded.
-        */}
-        <div className={`${isExpanded ? "block" : "hidden"} mt-4`}>
-          <div className="grid md:grid-cols-2 gap-6">
-            <div>
-              <h2 className="text-sm md:text-base font-semibold dark:text-indigo-300 text-indigo-500 mb-3 flex items-center gap-2">
-                <span>📍</span> Key Recruitment Bodies in {state}
-              </h2>
-              <ul className="text-xs md:text-sm space-y-2">
-                {stateCopy.recruitmentBodies.map((body, index) => (
-                  <li key={index} className="flex items-start gap-2">
-                    <span className="text-indigo-500">•</span>
-                    <span>{body}</span>
-                  </li>
-                ))}
-              </ul>
+      {snapshotData && (
+        <>
+          <div className="grid grid-cols-3 gap-2 md:gap-6 border-y border-default-200/60 py-4 md:py-6 my-3 bg-default-50/50 rounded-xl px-3 md:px-6">
+            {/* Active Vacancies */}
+            <div className="flex flex-col items-center md:flex-row md:items-start gap-2 md:gap-4 text-center md:text-left">
+              <div className="hidden md:flex h-14 w-14 items-center justify-center rounded-xl bg-green-500/20 shrink-0 text-xl">
+                ✅
+              </div>
+              <div className="flex flex-col">
+                <span className="text-2xl md:text-4xl font-black text-foreground tracking-tight leading-none">
+                  {snapshotData.totalActive}
+                </span>
+                <span className="text-[10px] md:text-sm font-semibold text-default-700 leading-tight mt-1">
+                  Active Jobs
+                </span>
+              </div>
             </div>
 
-            <div>
-              <h2 className="text-sm md:text-base font-semibold dark:text-indigo-300 text-indigo-500 mb-3 flex items-center gap-2">
-                <span>📋</span> Eligibility & Application
-              </h2>
-              <p className="text-xs md:text-sm">
-                Every listing includes detailed{" "}
-                <strong>
-                  eligibility criteria, age limits, and salary scales
-                </strong>
-                . Candidates preparing for competitive exams in {state} can
-                track online application links and download official PDF
-                advertisements directly from this hub.
-              </p>
+            {/* Closing This Week */}
+            <div className="flex flex-col items-center md:flex-row md:items-start gap-2 md:gap-4 text-center md:text-left">
+              <div className="hidden md:flex h-14 w-14 items-center justify-center rounded-xl bg-green-500/20 shrink-0 text-xl">
+                ⏳
+              </div>
+              <div className="flex flex-col">
+                <span className="text-2xl md:text-4xl font-black text-foreground tracking-tight leading-none">
+                  {snapshotData.closingThisWeek}
+                </span>
+                <span className="text-[10px] md:text-sm font-semibold text-default-700 leading-tight mt-1">
+                  Closing Soon
+                </span>
+              </div>
+            </div>
+
+            {/* Next Deadline */}
+            <div className="flex flex-col items-center md:flex-row md:items-start gap-2 md:gap-4 text-center md:text-left min-w-0">
+              <div className="hidden md:flex h-14 w-14 items-center justify-center rounded-xl bg-green-500/20 shrink-0 text-xl">
+                📅
+              </div>
+              <div className="flex flex-col min-w-0">
+                <span className="text-[10px] md:text-xs font-semibold text-default-500 uppercase tracking-wider">
+                  Next Deadline
+                </span>
+                <span
+                  className="text-sm md:text-lg font-bold text-foreground truncate max-w-full mt-1"
+                  title={snapshotData.nextDeadlineText}
+                >
+                  {snapshotData.nextDeadlineText}
+                </span>
+              </div>
             </div>
           </div>
-        </div>
 
-        {/* Toggle Button: Visible on ALL screens */}
-        <button
-          className="text-indigo-500 font-semibold text-xs mt-3 focus:outline-none flex items-center gap-1 hover:text-indigo-600 transition-colors mx-auto cursor-pointer"
-          onClick={() => setIsExpanded(!isExpanded)}
-        >
-          {isExpanded ? "View Less ↑" : "View More ↓"}
-        </button>
-      </div>
+          <p className="text-xs md:text-sm text-default-600 leading-relaxed font-normal">
+            There are currently{" "}
+            <strong>{snapshotData.totalActive} active notifications</strong> for
+            upcoming government jobs in {state}, with{" "}
+            <strong>
+              {snapshotData.closingThisWeek} deadlines approaching this week
+            </strong>
+            . Check requirements before applying.
+          </p>
+        </>
+      )}
     </Card>
   );
 }

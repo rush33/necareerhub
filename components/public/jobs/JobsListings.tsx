@@ -21,7 +21,10 @@ const JobsListings = ({
   currentState,
   initialCursor,
   isGuest: initialIsGuest,
-}: JobListingProps & { initialCursor: Cursor | null; isGuest: boolean }) => {
+}: JobListingProps & {
+  initialCursor: Cursor | null;
+  isGuest: boolean;
+}) => {
   const { isAuthenticated, user } = useAuth();
   const [currentJobs, setCurrentJobs] = useState(initialJobs);
   const [currentExpiringJobs, setCurrentExpiringJobs] = useState(expiringJobs);
