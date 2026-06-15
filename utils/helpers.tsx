@@ -188,3 +188,11 @@ export const formatINR = (amount?: number | null): string => {
     maximumFractionDigits: 0,
   }).format(amount);
 };
+
+export function formatBoldText(text: string) {
+  const parts = text.split("**");
+
+  return parts.map((part, index) =>
+    index % 2 === 1 ? <strong key={index}>{part}</strong> : part,
+  );
+}
