@@ -23,7 +23,7 @@ export default function StateIntro({
       shadow="none"
     >
       <h1 className="text-lg md:text-2xl font-bold mb-2">
-        Upcoming {state} Govt Jobs {currentYear} – Active Vacancies & Alerts
+        {state} Govt Jobs {currentYear} – Current & Upcoming Vacancies
       </h1>
 
       {snapshotData && (
