@@ -1,0 +1,32 @@
+# NE Career Hub
+
+> Northeast India's premier government and public sector job notification portal.
+
+NE Career Hub tracks active government (Govt) and PSU job notifications across Northeast Indian states: Assam, Meghalaya, Arunachal Pradesh, Nagaland, Manipur, Tripura, Mizoram, and Sikkim. It organizes notifications by state, qualifications, and application deadlines.
+
+## Navigation and Key Slugs
+
+- [Homepage](https://necareerhub.in/) - Aggregated feed of latest government job notifications.
+- [About Us](https://necareerhub.in/about) - Mission statement and background.
+- [Blog Feed](https://necareerhub.in/blog) - Articles, guides, and preparation tips.
+- [Resources](https://necareerhub.in/resources) - Syllabus and guidebooks.
+
+## State Job Hubs
+
+- [Assam Jobs](https://necareerhub.in/assam-govt-jobs)
+- [Meghalaya Jobs](https://necareerhub.in/meghalaya-govt-jobs)
+- [Arunachal Pradesh Jobs](https://necareerhub.in/arunachal-govt-jobs)
+- [Nagaland Jobs](https://necareerhub.in/nagaland-govt-jobs)
+- [Manipur Jobs](https://necareerhub.in/manipur-govt-jobs)
+- [Tripura Jobs](https://necareerhub.in/tripura-govt-jobs)
+- [Mizoram Jobs](https://necareerhub.in/mizoram-govt-jobs)
+- [Sikkim Jobs](https://necareerhub.in/sikkim-govt-jobs)
+
+## Common Qualifications
+
+- [Graduate Jobs](https://necareerhub.in/assam-govt-jobs/graduate) (Substitute state slug for other states)
+- [12th Pass Jobs](https://necareerhub.in/assam-govt-jobs/12th-pass)
+- [10th Pass Jobs](https://necareerhub.in/assam-govt-jobs/10th-pass)
+- [Post Graduate Jobs](https://necareerhub.in/assam-govt-jobs/post-graduate)
+- [Diploma Jobs](https://necareerhub.in/assam-govt-jobs/diploma)
+- [ITI Jobs](https://necareerhub.in/assam-govt-jobs/iti)
