@@ -11,6 +11,9 @@ export async function queryBlogs(supabase: SupabaseClient<Database>) {
       title,
       slug,
       author_id,
+      type,
+      created_at,
+      updated_at,
       profiles (
         name,
         avatar_url
@@ -43,6 +46,8 @@ export async function queryBlogBySlug(
       content,
       slug,
       author_id,
+      type,
+      created_at,
       updated_at,
       profiles (
         name,
