@@ -61,17 +61,21 @@ export default async function BlogPage({ params }: BlogPageProps) {
   const contentHtml = blog.content;
   const pMatches = Array.from(contentHtml.matchAll(/<\/p>/gi));
 
-  let topContent = contentHtml;
-  let bottomContent = "";
-  let showMiddleAd = false;
+  let sections = [contentHtml];
 
-  if (pMatches.length >= 4) {
-    const middleIndex = Math.floor(pMatches.length / 2);
-    const splitPosition = pMatches[middleIndex].index + 4;
+  if (pMatches.length >= 8) {
+    const total = pMatches.length;
 
-    topContent = contentHtml.substring(0, splitPosition);
-    bottomContent = contentHtml.substring(splitPosition);
-    showMiddleAd = true;
+    const split1 = pMatches[Math.floor(total * 0.25)].index! + 4;
+    const split2 = pMatches[Math.floor(total * 0.5)].index! + 4;
+    const split3 = pMatches[Math.floor(total * 0.75)].index! + 4;
+
+    sections = [
+      contentHtml.substring(0, split1),
+      contentHtml.substring(split1, split2),
+      contentHtml.substring(split2, split3),
+      contentHtml.substring(split3),
+    ];
   }
 
   const proseClasses = `
@@ -86,8 +90,34 @@ export default async function BlogPage({ params }: BlogPageProps) {
     prose-a:no-underline hover:prose-a:underline
   `;
 
+  const blogJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: blog.title,
+    description: generateExcerpt(blog.content),
+    datePublished: new Date(blog.updatedAt).toISOString(),
+    dateModified: new Date(blog.updatedAt).toISOString(),
+    author: {
+      "@type": "Person",
+      name: blog.author.name,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "NE Career Hub",
+      logo: {
+        "@type": "ImageObject",
+        url: "https://necareerhub.in/logo-512.png",
+      },
+    },
+    mainEntityOfPage: `https://necareerhub.in/blog/${slug}`,
+  };
+
   return (
     <>
+      <script
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogJsonLd) }}
+        type="application/ld+json"
+      />
       <article className="md:py-10 ">
         <header className="mx-auto max-w-3xl px-4">
           <h1 className="text-2xl font-bold tracking-tight sm:text-4xl md:text-4xl">
@@ -125,23 +155,20 @@ export default async function BlogPage({ params }: BlogPageProps) {
         </header>
 
         <section className="mx-auto max-w-3xl px-4 text-pretty">
-          <div
-            dangerouslySetInnerHTML={{ __html: topContent }}
-            className={proseClasses}
-          />
+          {sections.map((section, index) => (
+            <div key={index}>
+              <div
+                dangerouslySetInnerHTML={{ __html: section }}
+                className={proseClasses}
+              />
 
-          {showMiddleAd && (
-            <div className="my-8 min-h-[280px] w-full block overflow-hidden">
-              <AdBanner key={`${slug}-middle`} />
+              {index < sections.length - 1 && (
+                <div className="my-8 min-h-[280px] w-full overflow-hidden">
+                  <AdBanner key={`${slug}-middle-${index}`} />
+                </div>
+              )}
             </div>
-          )}
-
-          {showMiddleAd && (
-            <div
-              dangerouslySetInnerHTML={{ __html: bottomContent }}
-              className={proseClasses}
-            />
-          )}
+          ))}
         </section>
       </article>
 

@@ -120,8 +120,25 @@ export default async function StateQualificationPage({
         }
       : null;
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: `${qualLabel} Government Jobs in ${stateName}`,
+    description: `Apply for ${qualLabel.toLowerCase()} government jobs in ${stateName}. Latest vacancies, eligibility and updates.`,
+    url: `https://necareerhub.in/${stateSlug}/${qualification}`,
+    itemListElement: jobs.map((job, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      url: `https://necareerhub.in/job/${job.slug}`,
+    })),
+  };
+
   return (
     <main>
+      <script
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        type="application/ld+json"
+      />
       <StateQualificationIntro qualification={qualLabel} state={stateName} />
       <JobsLayoutClient
         isQualificationVisible={false}

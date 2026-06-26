@@ -150,8 +150,25 @@ export default async function StateJobsPage({ params }: StatePageProps) {
     nextDeadlineText = `${cleanTitle} – ${formattedDate}`;
   }
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: `${stateName} Government Jobs`,
+    description: `Browse active and upcoming government and PSU job vacancies in ${stateName}.`,
+    url: `https://necareerhub.in/${stateSlug}`,
+    itemListElement: jobs.map((job, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      url: `https://necareerhub.in/job/${job.slug}`,
+    })),
+  };
+
   return (
     <main>
+      <script
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        type="application/ld+json"
+      />
       <StateIntro
         snapshotData={{
           totalActive: activeJobs.length,
