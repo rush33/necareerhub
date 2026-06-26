@@ -1,11 +1,31 @@
 export const revalidate = 604800;
 
-import { Card, CardBody } from "@heroui/card";
-import { Avatar } from "@heroui/avatar";
-import Link from "next/link";
+import { Suspense } from "react";
 
 import { title } from "@/components/heroui/primitives";
 import { getBlogs } from "@/lib/blogs/blogs";
+import BlogListClient from "@/components/public/blog/BlogListClient";
+import BlogCardSkeleton from "@/components/skeleton-loaders/BlogCardSkeleton";
+
+const BlogListSkeleton = () => (
+  <div className="space-y-6 md:space-y-8">
+    {/* Skeleton for filter pills */}
+    <div className="flex flex-wrap items-center gap-2 py-1">
+      {[1, 2, 3, 4, 5].map((i) => (
+        <div
+          key={i}
+          className="h-10 w-24 bg-default-100 dark:bg-default-50 animate-pulse rounded-lg shrink-0"
+        />
+      ))}
+    </div>
+    {/* Skeleton for blog cards */}
+    <div className="grid gap-4 md:gap-6">
+      <BlogCardSkeleton />
+      <BlogCardSkeleton />
+      <BlogCardSkeleton />
+    </div>
+  </div>
+);
 
 export default async function BlogPage() {
   const blogs = await getBlogs();
@@ -14,55 +34,13 @@ export default async function BlogPage() {
 
   return (
     <div className="mx-auto max-w-4xl space-y-6">
-      <h1 className={`${title()} text-center`}>Blog</h1>
-      <p className="text-default-500 text-sm px-2 md:pt-3 md:text-base">
-        Articles, updates, and tips on government job notifications.
-      </p>
+      <h1 className={title({ size: "md", className: "text-left block" })}>
+        Blog
+      </h1>
 
-      <div className="grid gap-4 mt-6 md:mt-10">
-        {blogs.map((blog) => (
-          <Link key={blog.id} href={`/blog/${blog.slug}`}>
-            <Card
-              isBlurred
-              isPressable
-              className="
-                transition-all duration-200
-                hover:scale-[1.01]
-                hover:shadow-lg
-                border border-default-200
-                bg-background/60 backdrop-blur-md
-              "
-              shadow="none"
-            >
-              <CardBody className="p-5 space-y-1">
-                <h2 className="text-lg md:text-xl font-semibold text-foreground leading-snug">
-                  {blog.title}
-                </h2>
-
-                <div className="flex items-center gap-2 mt-1">
-                  <Avatar
-                    showFallback
-                    alt="Author Avatar"
-                    className="h-6 w-6 text-tiny"
-                    imgProps={{
-                      loading: "lazy",
-                      decoding: "async",
-                    }}
-                    src={
-                      blog.author.avatar
-                        ? `${blog.author.avatar}?width=64&quality=30`
-                        : undefined
-                    }
-                  />
-                  <p className="text-xs md:text-sm text-default-600">
-                    {blog.author.name}
-                  </p>
-                </div>
-              </CardBody>
-            </Card>
-          </Link>
-        ))}
-      </div>
+      <Suspense fallback={<BlogListSkeleton />}>
+        <BlogListClient initialBlogs={blogs} />
+      </Suspense>
     </div>
   );
 }

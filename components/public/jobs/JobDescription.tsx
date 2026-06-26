@@ -1,6 +1,8 @@
 import { Card } from "@heroui/card";
 import React, { useEffect, useRef } from "react";
 
+import AdBanner from "../banner/AdBanner";
+
 interface JobDescriptionProps {
   content: string;
 }
@@ -28,6 +30,20 @@ export default function JobDescription({ content }: JobDescriptionProps) {
     });
   }, [content]);
 
+  const hrMatches = Array.from(content.matchAll(/<hr[^>]*>/gi));
+  let part1 = content;
+  let part2 = "";
+  const hasAd = hrMatches.length > 0;
+
+  if (hasAd) {
+    const middleIndex = Math.floor(hrMatches.length / 2);
+    const match = hrMatches[middleIndex];
+    const splitPoint = match.index! + match[0].length;
+
+    part1 = content.substring(0, splitPoint);
+    part2 = content.substring(splitPoint);
+  }
+
   return (
     <Card
       className="border border-default-100 rounded-xl p-4 bg-content1"
@@ -35,7 +51,6 @@ export default function JobDescription({ content }: JobDescriptionProps) {
     >
       <div className="text-default-700 leading-relaxed">
         <article
-          dangerouslySetInnerHTML={{ __html: content }}
           ref={articleRef}
           className="
             prose-div:my-0
@@ -95,7 +110,15 @@ export default function JobDescription({ content }: JobDescriptionProps) {
             [&_tr>th:first-child]:pl-2
             [&_tr>td:first-child]:pl-2
           "
-        />
+        >
+          <div dangerouslySetInnerHTML={{ __html: part1 }} />
+          {hasAd && (
+            <div className="my-6 min-h-[280px] w-full overflow-hidden not-prose">
+              <AdBanner />
+            </div>
+          )}
+          <div dangerouslySetInnerHTML={{ __html: part2 }} />
+        </article>
       </div>
     </Card>
   );
