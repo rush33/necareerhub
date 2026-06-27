@@ -20,8 +20,10 @@ export type Database = {
           content: string;
           created_at: string;
           id: string;
+          read_time: number | null;
           slug: string;
           title: string;
+          type: string | null;
           updated_at: string;
         };
         Insert: {
@@ -29,8 +31,10 @@ export type Database = {
           content: string;
           created_at?: string;
           id?: string;
+          read_time?: number | null;
           slug: string;
           title: string;
+          type?: string | null;
           updated_at?: string;
         };
         Update: {
@@ -38,8 +42,10 @@ export type Database = {
           content?: string;
           created_at?: string;
           id?: string;
+          read_time?: number | null;
           slug?: string;
           title?: string;
+          type?: string | null;
           updated_at?: string;
         };
         Relationships: [

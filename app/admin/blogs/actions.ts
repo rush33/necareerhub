@@ -29,7 +29,18 @@ async function verifyAdmin() {
   return { supabase, user };
 }
 
-export async function createBlogPost(title: string, content: string) {
+function calculateReadTime(htmlContent: string): number {
+  const cleanText = htmlContent.replace(/<[^>]+>/g, " ");
+  const words = cleanText.trim().split(/\s+/).filter(Boolean);
+
+  return Math.max(1, Math.ceil(words.length / 200));
+}
+
+export async function createBlogPost(
+  title: string,
+  content: string,
+  type: string,
+) {
   const { user } = await verifyAdmin();
 
   const generateShortId = () => Math.random().toString(36).substring(2, 6);
@@ -37,11 +48,15 @@ export async function createBlogPost(title: string, content: string) {
 
   slug = `${slug}-${generateShortId()}`;
 
+  const readTime = calculateReadTime(content);
+
   const { error } = await supabaseAdmin.from("blogs").insert({
     title,
     content,
     slug,
     author_id: user.id,
+    type,
+    read_time: readTime,
   });
 
   if (error) {
@@ -56,14 +71,19 @@ export async function updateBlogPost(
   id: string,
   title: string,
   content: string,
+  type: string,
   slug?: string,
 ) {
+  const readTime = calculateReadTime(content);
+
   const { error } = await supabaseAdmin
     .from("blogs")
     .update({
       title,
       content,
       slug,
+      type,
+      read_time: readTime,
       updated_at: new Date().toISOString(),
     })
     .eq("id", id);
