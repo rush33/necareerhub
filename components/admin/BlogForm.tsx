@@ -8,7 +8,9 @@ import { Input } from "@heroui/input";
 import { addToast } from "@heroui/toast";
 
 import TiptapEditor from "@/components/admin/TiptapEditor";
+import DropdownField from "@/components/heroui/DropdownField";
 import { createBlogPost, updateBlogPost } from "@/app/admin/blogs/actions";
+import { BLOG_TYPE_OPTIONS, BLOG_TYPES } from "@/lib/constants/blogTypes";
 
 interface BlogFormProps {
   mode: "create" | "edit";
@@ -17,6 +19,7 @@ interface BlogFormProps {
     title: string;
     content: string;
     slug?: string;
+    type?: string;
   };
 }
 
@@ -25,6 +28,7 @@ export default function BlogForm({ mode, initialData }: BlogFormProps) {
   const [isPending, startTransition] = useTransition();
   const [title, setTitle] = useState(initialData?.title ?? "");
   const [content, setContent] = useState(initialData?.content ?? "");
+  const [blogType, setBlogType] = useState(initialData?.type ?? "");
 
   const isEdit = mode === "edit";
 
@@ -35,6 +39,16 @@ export default function BlogForm({ mode, initialData }: BlogFormProps) {
       addToast({
         title: "Validation Error",
         description: "Please enter a title for the blog post.",
+        color: "danger",
+      });
+
+      return;
+    }
+
+    if (!blogType) {
+      addToast({
+        title: "Validation Error",
+        description: "Please select a type for the blog post.",
         color: "danger",
       });
 
@@ -58,6 +72,7 @@ export default function BlogForm({ mode, initialData }: BlogFormProps) {
             initialData.id,
             title,
             content,
+            blogType,
             initialData.slug,
           );
           addToast({
@@ -66,7 +81,7 @@ export default function BlogForm({ mode, initialData }: BlogFormProps) {
             color: "success",
           });
         } else {
-          await createBlogPost(title, content);
+          await createBlogPost(title, content, blogType);
           addToast({
             title: "Success",
             description: "Blog post created successfully",
@@ -92,14 +107,40 @@ export default function BlogForm({ mode, initialData }: BlogFormProps) {
             <h2 className="text-xl font-bold tracking-tight mb-4">
               {isEdit ? "Edit Blog Post" : "Write a New Blog Post"}
             </h2>
-            <Input
-              isRequired
-              className="w-full"
-              label="Blog Title"
-              placeholder="Enter blog post title..."
-              value={title}
-              onValueChange={setTitle}
-            />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <Input
+                  isRequired
+                  className="w-full"
+                  label="Blog Title"
+                  placeholder="Enter blog post title..."
+                  value={title}
+                  onValueChange={setTitle}
+                />
+              </div>
+              <div className="flex flex-col gap-y-1.5">
+                <span className="text-sm font-medium text-default-600">
+                  Blog Type *
+                </span>
+                <DropdownField
+                  isDisabled={isPending}
+                  options={BLOG_TYPE_OPTIONS}
+                  selectedLabel={
+                    blogType
+                      ? {
+                          admit: "Admit Card",
+                          scholarship: "Scholarship",
+                          admission: "Admission",
+                          guide: "Guides",
+                        }[blogType] || "Select Type"
+                      : "Select Type"
+                  }
+                  selectedState={blogType}
+                  title="Blog Type"
+                  onSelectionChange={setBlogType}
+                />
+              </div>
+            </div>
           </div>
 
           <div className="space-y-2">

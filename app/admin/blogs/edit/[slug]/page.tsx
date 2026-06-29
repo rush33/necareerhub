@@ -15,7 +15,7 @@ export default async function EditBlogPage({ params }: EditBlogPageProps) {
 
   const { data: blog, error } = await supabase
     .from("blogs")
-    .select("id, title, content, slug")
+    .select("id, title, content, slug, type")
     .eq("slug", slug)
     .maybeSingle();
 
@@ -31,6 +31,7 @@ export default async function EditBlogPage({ params }: EditBlogPageProps) {
           title: blog.title,
           content: blog.content,
           slug: blog.slug,
+          type: blog.type || undefined,
         }}
         mode="edit"
       />
