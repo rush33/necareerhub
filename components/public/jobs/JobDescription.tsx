@@ -31,17 +31,32 @@ export default function JobDescription({ content }: JobDescriptionProps) {
   }, [content]);
 
   const hrMatches = Array.from(content.matchAll(/<hr[^>]*>/gi));
+
   let part1 = content;
   let part2 = "";
-  const hasAd = hrMatches.length > 0;
+  let part3 = "";
+  let part4 = "";
 
-  if (hasAd) {
-    const middleIndex = Math.floor(hrMatches.length / 2);
-    const match = hrMatches[middleIndex];
-    const splitPoint = match.index! + match[0].length;
+  const hasThreeAds = hrMatches.length >= 4;
 
-    part1 = content.substring(0, splitPoint);
-    part2 = content.substring(splitPoint);
+  if (hasThreeAds) {
+    const firstIndex = Math.floor(hrMatches.length * 0.25);
+    const secondIndex = Math.floor(hrMatches.length * 0.5);
+    const thirdIndex = Math.floor(hrMatches.length * 0.75);
+
+    const firstSplit =
+      hrMatches[firstIndex].index! + hrMatches[firstIndex][0].length;
+
+    const secondSplit =
+      hrMatches[secondIndex].index! + hrMatches[secondIndex][0].length;
+
+    const thirdSplit =
+      hrMatches[thirdIndex].index! + hrMatches[thirdIndex][0].length;
+
+    part1 = content.substring(0, firstSplit);
+    part2 = content.substring(firstSplit, secondSplit);
+    part3 = content.substring(secondSplit, thirdSplit);
+    part4 = content.substring(thirdSplit);
   }
 
   return (
@@ -111,13 +126,31 @@ export default function JobDescription({ content }: JobDescriptionProps) {
             [&_tr>td:first-child]:pl-2
           "
         >
-          <div dangerouslySetInnerHTML={{ __html: part1 }} />
-          {hasAd && (
-            <div className="my-6 min-h-[280px] w-full overflow-hidden not-prose">
-              <AdBanner />
-            </div>
+          {hasThreeAds ? (
+            <>
+              <div dangerouslySetInnerHTML={{ __html: part1 }} />
+
+              <div className="my-6 w-full overflow-hidden not-prose">
+                <AdBanner />
+              </div>
+
+              <div dangerouslySetInnerHTML={{ __html: part2 }} />
+
+              <div className="my-6 w-full overflow-hidden not-prose">
+                <AdBanner />
+              </div>
+
+              <div dangerouslySetInnerHTML={{ __html: part3 }} />
+
+              <div className="my-6 w-full overflow-hidden not-prose">
+                <AdBanner />
+              </div>
+
+              <div dangerouslySetInnerHTML={{ __html: part4 }} />
+            </>
+          ) : (
+            <div dangerouslySetInnerHTML={{ __html: content }} />
           )}
-          <div dangerouslySetInnerHTML={{ __html: part2 }} />
         </article>
       </div>
     </Card>

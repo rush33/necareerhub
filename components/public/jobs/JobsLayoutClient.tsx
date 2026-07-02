@@ -34,7 +34,7 @@ export default function JobsLayoutClient({
 
       <div className="max-w-7xl mx-auto px-0.5 sm:px-6 lg:px-8">
         {/* Filter row for Mobile */}
-        <div className="lg:hidden mt-6 mb-4 flex items-center gap-3">
+        <div className="lg:hidden mt-2 mb-3 flex items-center gap-3">
           <Button
             className="bg-content1 border border-default-100 shrink-0"
             radius="lg"
