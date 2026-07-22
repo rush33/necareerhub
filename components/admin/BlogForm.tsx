@@ -10,7 +10,7 @@ import { addToast } from "@heroui/toast";
 import TiptapEditor from "@/components/admin/TiptapEditor";
 import DropdownField from "@/components/heroui/DropdownField";
 import { createBlogPost, updateBlogPost } from "@/app/admin/blogs/actions";
-import { BLOG_TYPE_OPTIONS, BLOG_TYPES } from "@/lib/constants/blogTypes";
+import { BLOG_TYPE_OPTIONS } from "@/lib/constants/blogTypes";
 
 interface BlogFormProps {
   mode: "create" | "edit";
