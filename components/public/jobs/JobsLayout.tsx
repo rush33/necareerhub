@@ -4,6 +4,7 @@ import { supabaseAdmin } from "@/lib/supabase/admin";
 import { PAGE_SIZE } from "@/lib/constants/constants";
 import { mapToJobCardWithAuth } from "@/lib/jobs/mappers";
 import { queryExpiringJobs, queryJobs } from "@/lib/jobs/queryJobs";
+import JobsLayoutSkeleton from "@/components/skeleton-loaders/JobsLayoutSkeleton";
 
 import JobsLayoutClient from "./JobsLayoutClient";
 import JobsResultClient from "./JobsResultClient";
@@ -42,7 +43,14 @@ export default async function JobsLayout() {
 
   return (
     <JobsLayoutClient>
-      <Suspense fallback={null}>
+      <Suspense
+        fallback={
+          <JobsLayoutSkeleton
+            hasExpiring={expiringJobs.length > 0}
+            viewMode="home"
+          />
+        }
+      >
         <JobsResultClient
           baseSearchParams={searchParams}
           currentState="all"

@@ -6,6 +6,7 @@ import { StateQualificationPageProps } from "@/types/job";
 import JobsResultClient from "@/components/public/jobs/JobsResultClient";
 import NotFound from "@/components/public/not-found/NotFound";
 import JobsLayoutClient from "@/components/public/jobs/JobsLayoutClient";
+import JobsLayoutSkeleton from "@/components/skeleton-loaders/JobsLayoutSkeleton";
 import BrowseByStates from "@/components/public/brose-states/BrowseByStates";
 import { getStateName } from "@/utils/helpers";
 import { STATES_SLUGS } from "@/lib/constants/states";
@@ -145,7 +146,7 @@ export default async function StateQualificationPage({
         isSearchVisible={false}
         isStateVisible={false}
       >
-        <Suspense fallback={null}>
+        <Suspense fallback={<JobsLayoutSkeleton viewMode="filtered" />}>
           <JobsResultClient
             baseSearchParams={searchParams}
             currentState={state}

@@ -11,6 +11,7 @@ import NotFound from "@/components/public/not-found/NotFound";
 import { generateExcerpt } from "@/lib/seo/seo";
 import AlertsCTA from "@/components/public/jobs/AlertsCTA";
 import AdBanner from "@/components/public/banner/AdBanner";
+import { splitHtmlSafely } from "@/utils/html";
 
 export async function generateStaticParams() {
   const slugs = await getBlogSlugs();
@@ -59,24 +60,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
   if (!blog) return <NotFound label="Blog" />;
 
   const contentHtml = blog.content;
-  const pMatches = Array.from(contentHtml.matchAll(/<\/p>/gi));
-
-  let sections = [contentHtml];
-
-  if (pMatches.length >= 8) {
-    const total = pMatches.length;
-
-    const split1 = pMatches[Math.floor(total * 0.25)].index! + 4;
-    const split2 = pMatches[Math.floor(total * 0.5)].index! + 4;
-    const split3 = pMatches[Math.floor(total * 0.75)].index! + 4;
-
-    sections = [
-      contentHtml.substring(0, split1),
-      contentHtml.substring(split1, split2),
-      contentHtml.substring(split2, split3),
-      contentHtml.substring(split3),
-    ];
-  }
+  const sections = splitHtmlSafely(contentHtml);
 
   const proseClasses = `
     prose dark:prose-invert
