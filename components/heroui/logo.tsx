@@ -10,7 +10,6 @@ const Logo = () => {
         alt="NE Career Hub logo"
         className="block dark:hidden h-[30px] w-[30px]"
         decoding="async"
-        fetchPriority="high"
         height={30}
         src="/logo-light.webp"
         width={30}
@@ -20,7 +19,6 @@ const Logo = () => {
         alt="NE Career Hub logo"
         className="hidden dark:block h-[30px] w-[30px]"
         decoding="async"
-        fetchPriority="high"
         height={30}
         src="/logo-dark.webp"
         width={30}
