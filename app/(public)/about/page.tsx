@@ -98,7 +98,6 @@ export default function AboutPage() {
               alt="Rushad Ahmed — Founder, NE Career Hub"
               className="h-[120px] w-[120px] rounded-full object-cover"
               decoding="async"
-              fetchPriority="high"
               height="120"
               loading="eager"
               src="https://assets.necareerhub.in/rush.jpg"

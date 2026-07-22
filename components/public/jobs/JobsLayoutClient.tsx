@@ -26,11 +26,7 @@ export default function JobsLayoutClient({
 
   return (
     <section className="w-full pb-16" id="alljobs">
-      {isSearchVisible && (
-        <Suspense fallback={null}>
-          <JobsSearchbar />
-        </Suspense>
-      )}
+      {isSearchVisible && <JobsSearchbar />}
 
       <div className="max-w-7xl mx-auto px-0.5 sm:px-6 lg:px-8">
         {/* Filter row for Mobile */}
@@ -44,31 +40,23 @@ export default function JobsLayoutClient({
             Job Filters
             <ChevronRightIcon className="w-3 h-3" />
           </Button>
-          {isStateVisible && (
-            <Suspense fallback={null}>
-              <QuickStatePills className="flex-1" />
-            </Suspense>
-          )}
+          {isStateVisible && <QuickStatePills className="flex-1" />}
         </div>
 
         {/* Mobile Drawer */}
-        <Suspense fallback={null}>
-          <MobileFiltersDrawer
-            isDrawerOpen={isDrawerOpen}
-            isQualificationVisible={isQualificationVisible}
-            isStateVisible={isStateVisible}
-            setIsDrawerOpen={setIsDrawerOpen}
-          />
-        </Suspense>
+        <MobileFiltersDrawer
+          isDrawerOpen={isDrawerOpen}
+          isQualificationVisible={isQualificationVisible}
+          isStateVisible={isStateVisible}
+          setIsDrawerOpen={setIsDrawerOpen}
+        />
 
         <div className="md:mt-10 grid grid-cols-1 lg:grid-cols-4 gap-8">
           <aside className="hidden lg:block lg:col-span-1">
-            <Suspense fallback={null}>
-              <JobsFilters
-                isQualificationVisible={isQualificationVisible}
-                isStateVisible={isStateVisible}
-              />
-            </Suspense>
+            <JobsFilters
+              isQualificationVisible={isQualificationVisible}
+              isStateVisible={isStateVisible}
+            />
           </aside>
 
           <div className="lg:col-span-3 space-y-6">
