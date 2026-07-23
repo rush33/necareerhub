@@ -5,11 +5,14 @@ import { Button } from "@heroui/button";
 import { ChevronRightIcon } from "@heroicons/react/24/outline";
 
 import MobileFiltersDrawer from "@/components/heroui/MobileFiltersDrawer";
+import JobsSearchbarSkeleton from "@/components/skeleton-loaders/JobSearchbarSkeleton";
 
 import JobsFilters from "../filters/JobsFilters";
 import QuickStatePills from "../filters/QuickStatePills";
 
 import JobsSearchbar from "./JobsSearchbar";
+import QuickStatePillsLoading from "./loading/QuickStatePillsLoading";
+import JobsFiltersLoading from "./loading/JobsFiltersLoading";
 
 export default function JobsLayoutClient({
   children,
@@ -26,7 +29,11 @@ export default function JobsLayoutClient({
 
   return (
     <section className="w-full pb-16" id="alljobs">
-      {isSearchVisible && <JobsSearchbar />}
+      {isSearchVisible && (
+        <Suspense fallback={<JobsSearchbarSkeleton />}>
+          <JobsSearchbar />
+        </Suspense>
+      )}
 
       <div className="max-w-7xl mx-auto px-0.5 sm:px-6 lg:px-8">
         {/* Filter row for Mobile */}
@@ -40,29 +47,44 @@ export default function JobsLayoutClient({
             Job Filters
             <ChevronRightIcon className="w-3 h-3" />
           </Button>
-          {isStateVisible && <QuickStatePills className="flex-1" />}
+          {isStateVisible && (
+            <Suspense fallback={<QuickStatePillsLoading />}>
+              <QuickStatePills className="flex-1" />
+            </Suspense>
+          )}
         </div>
 
         {/* Mobile Drawer */}
-        <MobileFiltersDrawer
-          isDrawerOpen={isDrawerOpen}
-          isQualificationVisible={isQualificationVisible}
-          isStateVisible={isStateVisible}
-          setIsDrawerOpen={setIsDrawerOpen}
-        />
+        <Suspense fallback={null}>
+          <MobileFiltersDrawer
+            isDrawerOpen={isDrawerOpen}
+            isQualificationVisible={isQualificationVisible}
+            isStateVisible={isStateVisible}
+            setIsDrawerOpen={setIsDrawerOpen}
+          />
+        </Suspense>
 
         <div className="md:mt-10 grid grid-cols-1 lg:grid-cols-4 gap-8">
           <aside className="hidden lg:block lg:col-span-1">
-            <JobsFilters
-              isQualificationVisible={isQualificationVisible}
-              isStateVisible={isStateVisible}
-            />
+            <Suspense
+              fallback={
+                <JobsFiltersLoading
+                  isQualificationVisible={isQualificationVisible}
+                  isStateVisible={isStateVisible}
+                />
+              }
+            >
+              <JobsFilters
+                isQualificationVisible={isQualificationVisible}
+                isStateVisible={isStateVisible}
+              />
+            </Suspense>
           </aside>
 
           <div className="lg:col-span-3 space-y-6">
             {isStateVisible && (
               <div className="hidden lg:block">
-                <Suspense fallback={null}>
+                <Suspense fallback={<QuickStatePillsLoading />}>
                   <QuickStatePills />
                 </Suspense>
               </div>
