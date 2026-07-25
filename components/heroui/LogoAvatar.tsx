@@ -35,7 +35,7 @@ export const LogoAvatar = ({
         loading: "lazy",
       }}
       radius="full"
-      src={`${src}?width=36&quality=25`}
+      src={`${src}`}
       {...props}
     />
   );

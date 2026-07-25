@@ -88,6 +88,7 @@ export function ThemeSwitch({
     <Dropdown placement="bottom-end">
       <DropdownTrigger>
         <Button
+          aria-label="Theme select button"
           className={clsx(
             "text-default-600",
             fullWidth && "w-full justify-between",
