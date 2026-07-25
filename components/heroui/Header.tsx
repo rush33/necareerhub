@@ -205,7 +205,11 @@ export default function Header() {
             </NavbarItem>
           </NavbarContent>
 
-          <NavbarContent className="sm:hidden basis-1 pl-4" justify="end">
+          <NavbarContent
+            as="div"
+            className="sm:hidden basis-1 pl-4"
+            justify="end"
+          >
             <NavbarMenuToggle
               aria-label={isMenuOpen ? "Close menu" : "Open menu"}
             />

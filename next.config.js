@@ -5,6 +5,9 @@ const supabaseHostname = process.env.NEXT_PUBLIC_SUPABASE_URL
   : "";
 
 const nextConfig = {
+  experimental: {
+    inlineCss: true, 
+  },
   images: {
     qualities: [60, 75, 90],
     remotePatterns: [

@@ -93,7 +93,7 @@ export const jobPoints = tv({
 });
 
 export const jobCard = tv({
-  base: "flex flex-col border border-default-200 rounded-xl my-2 p-4 sm:p-5 pb-1 bg-content1/60 hover:bg-content2 transition-colors",
+  base: "flex flex-col border border-default-200 rounded-xl my-2 p-4 sm:p-5 pb-1 bg-content1 hover:bg-content2 transition-colors",
   variants: {
     layout: {
       row: "md:flex-row md:items-center md:justify-between",

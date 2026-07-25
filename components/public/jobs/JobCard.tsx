@@ -56,20 +56,20 @@ const JobCard = ({
           </h3>
 
           <div className="hidden md:inline-flex items-center gap-2 mt-2">
-            <p className="text-sm text-default-600">
+            <p className="text-sm text-default-700">
               Posted by: {departmentName}
             </p>
             <JobChip label={categoryLabel ?? ""} type="category" />
           </div>
 
-          <span className="hidden md:block mt-2 text-sm text-danger-600 font-medium">
+          <span className="hidden md:block mt-2 text-sm text-red-700 dark:text-red-300 font-medium">
             Last date: {formattedDate} • {daysLeft}
           </span>
         </div>
 
         {/* Desktop Actions */}
         <div className="hidden md:flex relative z-20 flex-col items-center justify-center gap-4 self-stretch ml-auto">
-          <div className="flex items-center gap-1 text-xs font-medium text-default-500">
+          <div className="flex items-center gap-1 text-xs font-medium text-default-600">
             <span>View details</span>
             <ArrowRightIcon className="h-3 w-3" />
           </div>
@@ -85,7 +85,7 @@ const JobCard = ({
 
       {/* Mobile View */}
       <div className="flex md:hidden items-center justify-between gap-2 mt-3">
-        <span className="text-[13px] text-danger-600 font-medium">
+        <span className="text-[13px] text-red-700 dark:text-red-300 font-medium">
           Last Date: {formattedDate}
         </span>
         <JobChip label={categoryLabel ?? ""} type="category" />
@@ -99,7 +99,7 @@ const JobCard = ({
           saved={isSaved}
         />
 
-        <div className="flex items-center gap-1 text-[11px] md:text-sm font-medium text-default-500">
+        <div className="flex items-center gap-1 text-[11px] md:text-sm font-medium text-default-600">
           <span>View details</span>
           <ArrowRightIcon className="h-3 w-3" />
         </div>

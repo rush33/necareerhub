@@ -28,6 +28,7 @@ export default function JobsLayoutSkeleton({
             </div>
             <div className="flex flex-col gap-3">
               <JobCardSkeleton />
+              <JobCardSkeleton />
             </div>
           </section>
         )}
