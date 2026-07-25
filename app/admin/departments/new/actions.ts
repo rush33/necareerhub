@@ -35,6 +35,7 @@ export async function createDepartment(formData: FormData) {
       Key: filePath,
       Body: buffer,
       ContentType: logoFile.type,
+      CacheControl: "public, max-age=2592000",
     }),
   );
 
