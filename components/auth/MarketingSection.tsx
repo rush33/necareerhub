@@ -39,7 +39,7 @@ const MarketingSection = () => {
         </div>
         <p className="text-xs text-default-400">
           <span className="font-semibold text-default-600">
-            2000+ job seekers in North East
+            6000+ job seekers in North East
           </span>{" "}
           already signed up
         </p>
