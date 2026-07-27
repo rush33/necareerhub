@@ -35,7 +35,7 @@ export default function FloatingCTA() {
         className={clsx(
           "transition-all duration-300",
           open
-            ? "opacity-100 translate-y-0 bg-green-500"
+            ? "opacity-100 translate-y-0 bg-green-600 text-white"
             : "opacity-0 translate-y-4 pointer-events-none",
         )}
         href={WHATSAPP_LINK}
@@ -48,13 +48,13 @@ export default function FloatingCTA() {
       </Button>
 
       <Button
-        className="font-medium  transition-transform duration-300 bg-blue-400 dark:bg-blue-600 text-white
+        className="font-medium  transition-transform duration-300 bg-green-500 dark:bg-green-600 text-white
     "
         radius="md"
         variant="solid"
         onPress={() => setOpen(!open)}
       >
-        <FaTelegramPlane className="w-5 h-5" /> Join
+        <FaWhatsapp className="w-5 h-5" /> Join
       </Button>
     </div>
   );
