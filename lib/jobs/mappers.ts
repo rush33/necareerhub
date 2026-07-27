@@ -69,7 +69,6 @@ export function mapJobDetails(data: DbJobDetails): JobDetails {
     minQualification: data.min_qualification,
     state: data.state,
     subCategory: data.sub_category,
-    applicationFee: data.application_fee,
     isSaved: (data.saved_jobs?.length ?? 0) > 0,
     salaryMax: data.salary_max ?? undefined,
     salaryMin: data.salary_min ?? undefined,

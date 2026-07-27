@@ -27,7 +27,6 @@ export async function fetchJobBySlug({
       sub_category,
       min_qualification,
       state,
-      application_fee,
       salary_min,
       salary_max,
       departments (

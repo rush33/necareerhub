@@ -3,6 +3,7 @@ import { JobDetailsProps } from "@/types/job";
 import { AdvertisementButton } from "./AdvertisementButton";
 import JobSaveButton from "./JobSaveButton";
 import { ApplyButton } from "./ApplyButton";
+import ShareJobButton from "./ShareJobButton";
 
 export const JobDetailsActionButtons = ({
   job,
@@ -56,6 +57,13 @@ export const JobDetailsActionButtons = ({
       </div>
 
       <ApplyButton applyUrl={job.applyUrl} isLoggedIn={isLoggedIn} />
+      <ShareJobButton
+        fullWidth
+        className="justify-center"
+        overview={job.overview}
+        title={job.title}
+        variant="desktop"
+      />
     </div>
   );
 };

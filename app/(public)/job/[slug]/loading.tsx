@@ -41,11 +41,10 @@ export default function Loading() {
             <Skeleton className="hidden md:inline-flex h-5 w-16 rounded-full" />
           </div>
 
-          {/* Chips row (date, fee, salary) */}
+          {/* Chips row (date, salary) */}
           <div className="flex flex-wrap items-center gap-2 mt-4 mb-2">
             <Skeleton className="h-5 w-28 rounded-full" />
             <Skeleton className="h-5 w-24 rounded-full" />
-            <Skeleton className="h-5 w-36 rounded-full" />
           </div>
 
           {/* Overview */}
