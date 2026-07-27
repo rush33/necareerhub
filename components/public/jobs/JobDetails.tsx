@@ -74,7 +74,6 @@ const JobDetails = ({ job, isLoggedIn }: JobDetailsProps) => {
         {/* MAIN CONTENT */}
         <div className="lg:col-span-2 space-y-6">
           <JobHeader
-            applicationFee={job.applicationFee}
             category={job.category}
             createdAt={job.createdAt}
             departmentLogo={job.departmentLogo}

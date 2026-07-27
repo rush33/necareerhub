@@ -80,7 +80,6 @@ export interface JobHeaderProps {
   createdAt: string;
   departmentName: string;
   departmentLogo: string;
-  applicationFee: number;
   salaryMax?: number;
   salaryMin?: number;
 }
@@ -143,7 +142,6 @@ export interface JobDetails {
   departmentName: string;
   departmentLogo: string;
   minQualification: string;
-  applicationFee: number;
   subCategory: string;
   state: string;
   isSaved: boolean;

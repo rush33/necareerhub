@@ -1,3 +1,5 @@
+"use client";
+
 import { Card } from "@heroui/card";
 
 import { JobHeaderProps } from "@/types/job";
@@ -11,6 +13,8 @@ import { POST_TYPE } from "@/lib/constants/postType";
 import { LogoAvatar } from "@/components/heroui/LogoAvatar";
 import { JobChip } from "@/components/heroui/JobChip";
 
+import ShareJobButton from "./ShareJobButton";
+
 export default function JobHeader({
   title,
   overview,
@@ -18,7 +22,7 @@ export default function JobHeader({
   departmentName,
   departmentLogo,
   category,
-  applicationFee,
+  createdAt,
   salaryMax,
   salaryMin,
 }: JobHeaderProps) {
@@ -52,7 +56,10 @@ export default function JobHeader({
 
       <div className="mt-2 text-default-700 text-xs md:text-sm">
         <span>
-          Posted by: <span className="font-medium">{departmentName}</span>{" "}
+          Posted by:{" "}
+          <span className="font-medium">
+            {departmentName} · {formatDate(createdAt)}
+          </span>{" "}
         </span>
 
         {/* Desktop category */}
@@ -71,20 +78,14 @@ export default function JobHeader({
             type="date"
           />
 
-          <JobChip
-            className="inline-flex align-middle"
-            label={`Fee: ${
-              applicationFee === 0
-                ? "Free for ST/SC"
-                : `${formatINR(applicationFee)} +`
-            }`}
-            type="fee"
-          />
-
-          {salaryMin != null && salaryMax != null && (
+          {salaryMin != 0 && salaryMax != 0 && (
             <JobChip
               className="inline-flex align-middle"
-              label={`Pay Scale: ${formatINR(salaryMin)} - ${formatINR(salaryMax)}`}
+              label={
+                salaryMin == salaryMax
+                  ? `Pay: ${formatINR(salaryMax)}`
+                  : `Pay: ${formatINR(salaryMin)} - ${formatINR(salaryMax)}`
+              }
               type="payScale"
             />
           )}
@@ -94,6 +95,10 @@ export default function JobHeader({
       <p className="mt-2 text-[13px] md:text-base !text-gray-700 dark:!text-white">
         {overview}
       </p>
+
+      <div className="mt-4 flex justify-center lg:hidden">
+        <ShareJobButton overview={overview} title={title} variant="mobile" />
+      </div>
     </Card>
   );
 }

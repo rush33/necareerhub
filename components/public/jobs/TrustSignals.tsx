@@ -1,5 +1,5 @@
 ﻿const TRUST_SIGNALS = [
-  "Trusted by 1000+ aspirants",
+  "Trusted by 6000+ aspirants",
   "Free & no spam",
   "Daily verified updates",
 ];
