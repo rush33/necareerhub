@@ -48,7 +48,7 @@ export default function FloatingCTA() {
       </Button>
 
       <Button
-        className="font-medium  transition-transform duration-300 bg-green-500 dark:bg-green-600 text-white
+        className="font-medium  transition-transform duration-300 bg-green-600 dark:bg-green-600 text-white
     "
         radius="md"
         variant="solid"

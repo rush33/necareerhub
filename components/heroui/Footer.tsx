@@ -48,7 +48,7 @@ const Footer = () => {
 
           {/* Social links */}
           <div className="flex items-center gap-3">
-            <p className="text-sm text-default-400">Follow Us</p>
+            <p className="text-sm text-default-500">Follow Us</p>
             {socialLinks.map(({ label, href, icon: Icon }) => (
               <Link
                 key={label}
@@ -64,7 +64,7 @@ const Footer = () => {
           </div>
 
           {/* Copyright */}
-          <p className="text-sm text-default-400">
+          <p className="text-sm text-default-500">
             © {currentYear} All rights reserved.
           </p>
         </div>
