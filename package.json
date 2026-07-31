@@ -53,7 +53,7 @@
     "@heroui/toast": "^2.0.19",
     "@heroui/tooltip": "2.2.26",
     "@heroui/user": "2.2.24",
-    "@next/third-parties": "^16.1.6",
+    "@next/third-parties": "^16.2.12",
     "@react-aria/ssr": "3.9.10",
     "@react-aria/visually-hidden": "3.8.29",
     "@sentry/nextjs": "^10.43.0",
