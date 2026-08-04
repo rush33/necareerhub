@@ -15,9 +15,9 @@ export function ExpiringJobsSection({
       <div className="flex items-center gap-3">
         <div className="flex items-center gap-1.5 shrink-0">
           <span className="block w-2 h-2 rounded-full bg-danger-400 animate-pulse" />
-          <span className="text-md md:text-lg font-semibold text-red-700 dark:text-red-300">
+          <h2 className="text-md md:text-lg font-semibold text-red-700 dark:text-red-300">
             Closing in {EXPIRING_DAYS} days
-          </span>
+          </h2>
         </div>
       </div>
 

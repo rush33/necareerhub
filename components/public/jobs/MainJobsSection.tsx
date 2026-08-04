@@ -47,9 +47,9 @@ export function MainJobsSection({
       )}
       {hasExpiring && (
         <div className="flex items-center gap-3">
-          <span className="text-md md:text-lg font-semibold text-default-500">
+          <h2 className="text-md md:text-lg font-semibold text-default-500">
             Latest Jobs
-          </span>
+          </h2>
         </div>
       )}
 

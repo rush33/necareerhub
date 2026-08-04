@@ -61,9 +61,9 @@ const Hero = () => {
 
         <div className="auth-only">
           <div className="text-left md:text-center">
-            <h2 className="text-2xl font-semibold text-foreground">
+            <h1 className="text-2xl font-semibold text-foreground">
               Latest Jobs 👋
-            </h2>
+            </h1>
             <p className="text-default-500 text-sm mt-0.5">
               Stay updated via your preferred channel
             </p>
