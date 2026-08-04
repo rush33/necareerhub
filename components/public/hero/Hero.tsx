@@ -1,4 +1,6 @@
-﻿import { Button } from "@heroui/button";
+﻿"use client";
+
+import { Button } from "@heroui/button";
 import { FaTelegram, FaWhatsapp } from "react-icons/fa";
 import { HiMiniBellAlert } from "react-icons/hi2";
 
