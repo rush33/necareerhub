@@ -9,10 +9,10 @@ import JobDetails from "@/components/public/jobs/JobDetails";
 import { fetchJobBySlug } from "@/lib/jobs/job-detail";
 import { JobPageProps, StateKey } from "@/types/job";
 import { generateExcerpt } from "@/lib/seo/seo";
-import { getLocations, mapQualificationToGoogleEnum } from "@/utils/helpers";
-import { Location } from "@/types/job";
+import { getStateName, mapQualificationToGoogleEnum } from "@/utils/helpers";
 import AdBanner from "@/components/public/banner/AdBanner";
 import { getJobSlugs } from "@/lib/jobs/jobs";
+import { stripHtmlToText } from "@/utils/html";
 
 const getJob = cache(async (slug: string) => {
   return fetchJobBySlug({ slug });
@@ -67,26 +67,17 @@ export default async function JobDetailPage({ params }: JobPageProps) {
   const expiryDate = job.lastDate
     ? new Date(job.lastDate).toISOString()
     : new Date("2099-12-31").toISOString();
-  const locations = getLocations(job.state as StateKey | "all");
-  const jobLocations = locations.map((location: Location) => ({
-    "@type": "Place",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "Government Office",
-      addressLocality: location.city,
-      addressRegion: location.state,
-      postalCode: location.postalCode,
-      addressCountry: "IN",
-    },
-  }));
-
+  const isPanIndia = job.state === "all";
+  const stateName = getStateName(job.state as StateKey) ?? job.state;
   const mappedCredential = mapQualificationToGoogleEnum(job.minQualification);
+  const cleanDescription = stripHtmlToText(job.description);
+  const hasVisibleSalary = Boolean(job.salaryMin && job.salaryMax);
 
   const jsonLd = {
     "@context": "https://schema.org/",
     "@type": "JobPosting",
     title: job.title,
-    description: job.overview,
+    description: cleanDescription,
     url: `https://necareerhub.in/job/${job.slug}`,
     datePosted: postedDate,
     validThrough: expiryDate,
@@ -97,20 +88,41 @@ export default async function JobDetailPage({ params }: JobPageProps) {
     hiringOrganization: {
       "@type": "Organization",
       name: job.departmentName,
-      sameAs: job.sourceWebsite,
-      logo: job.departmentLogo,
+      ...(job.sourceWebsite ? { sameAs: job.sourceWebsite } : {}),
+      ...(job.departmentLogo ? { logo: job.departmentLogo } : {}),
     },
-    jobLocation: jobLocations,
-    baseSalary: {
-      "@type": "MonetaryAmount",
-      currency: "INR",
-      value: {
-        "@type": "QuantitativeValue",
-        minValue: job.salaryMin || 18000,
-        maxValue: job.salaryMax || job.salaryMin || 200000,
-        unitText: "MONTH",
-      },
-    },
+    ...(isPanIndia
+      ? {
+          jobLocationType: "TELECOMMUTE",
+          applicantLocationRequirements: {
+            "@type": "Country",
+            name: "India",
+          },
+        }
+      : {
+          jobLocation: {
+            "@type": "Place",
+            address: {
+              "@type": "PostalAddress",
+              addressRegion: stateName,
+              addressCountry: "IN",
+            },
+          },
+        }),
+    ...(hasVisibleSalary
+      ? {
+          baseSalary: {
+            "@type": "MonetaryAmount",
+            currency: "INR",
+            value: {
+              "@type": "QuantitativeValue",
+              minValue: job.salaryMin,
+              maxValue: job.salaryMax,
+              unitText: "MONTH",
+            },
+          },
+        }
+      : {}),
     ...(mappedCredential
       ? {
           educationRequirements: {
@@ -122,7 +134,7 @@ export default async function JobDetailPage({ params }: JobPageProps) {
   };
 
   return (
-    <>
+    <main>
       <script
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         type="application/ld+json"
@@ -131,6 +143,6 @@ export default async function JobDetailPage({ params }: JobPageProps) {
       <div className="mt-5 md:mb-10 min-h-[280px] w-full block overflow-hidden">
         <AdBanner key={`${slug}-bottom`} />
       </div>
-    </>
+    </main>
   );
 }

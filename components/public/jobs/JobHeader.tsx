@@ -33,7 +33,9 @@ export default function JobHeader({
     >
       <div className="relative">
         {/* Title */}
-        <h1 className="pr-20 text-lg md:text-2xl font-semibold">{title}</h1>
+        <h1 className="pr-20 text-lg md:text-2xl font-semibold" id="job-title">
+          {title}
+        </h1>
 
         {/* Logo (anchored right) */}
         <div className="absolute top-0 right-0 flex flex-col items-center">

@@ -72,7 +72,10 @@ const JobDetails = ({ job, isLoggedIn }: JobDetailsProps) => {
 
       <div className="max-w-7xl mx-auto pb-12 md:pb-24 grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* MAIN CONTENT */}
-        <div className="lg:col-span-2 space-y-6">
+        <article
+          aria-labelledby="job-title"
+          className="lg:col-span-2 space-y-6"
+        >
           <JobHeader
             category={job.category}
             createdAt={job.createdAt}
@@ -104,7 +107,7 @@ const JobDetails = ({ job, isLoggedIn }: JobDetailsProps) => {
               <ChannelsBanner />
             </div>
           )}
-        </div>
+        </article>
 
         {/* ACTION SIDEBAR */}
         <aside className="hidden lg:block sticky top-24 h-fit">
