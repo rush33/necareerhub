@@ -195,7 +195,7 @@ export default function Header() {
               <ThemeSwitch />
               <Button
                 as="a"
-                className="text-white font-medium bg-violet-500"
+                className="text-white font-medium bg-gradient-to-r from-violet-500 to-purple-600"
                 href="/login"
                 size="sm"
                 variant="shadow"

@@ -9,6 +9,7 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
     <>
       <Script
         defer
+        crossOrigin="anonymous"
         data-cf-beacon={`{"token": "${process.env.NEXT_PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN}"}`}
         src="https://static.cloudflareinsights.com/beacon.min.js"
         strategy="lazyOnload"

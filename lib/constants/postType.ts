@@ -5,4 +5,5 @@ export const POST_TYPE: LabelValueOptions = [
   { label: "All India", value: "central" },
   { label: "Exam", value: "exam" },
   { label: "Public Sector", value: "public-sector" },
+  { label: "Private", value: "private" },
 ];
