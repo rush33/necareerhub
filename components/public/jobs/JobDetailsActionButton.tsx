@@ -26,7 +26,7 @@ export const JobDetailsActionButtons = ({
           jobId={job.id}
           saved={job.isSaved}
         />
-        <ApplyButton applyUrl={job.applyUrl} isLoggedIn={isLoggedIn} />
+        <ApplyButton applyUrl={job.applyUrl} />
         <AdvertisementButton
           advertisementUrl={job.advertisementUrl}
           variant="bordered"
@@ -56,7 +56,7 @@ export const JobDetailsActionButtons = ({
         </div>
       </div>
 
-      <ApplyButton applyUrl={job.applyUrl} isLoggedIn={isLoggedIn} />
+      <ApplyButton applyUrl={job.applyUrl} />
       <ShareJobButton
         fullWidth
         className="justify-center"

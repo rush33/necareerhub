@@ -65,7 +65,7 @@ export default function JobDescription({ content }: JobDescriptionProps) {
       shadow="none"
     >
       <div className="text-default-700 leading-relaxed">
-        <article
+        <section
           ref={articleRef}
           className="
             prose-div:my-0
@@ -151,7 +151,7 @@ export default function JobDescription({ content }: JobDescriptionProps) {
           ) : (
             <div dangerouslySetInnerHTML={{ __html: content }} />
           )}
-        </article>
+        </section>
       </div>
     </Card>
   );
