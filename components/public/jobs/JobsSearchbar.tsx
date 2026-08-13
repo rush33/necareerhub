@@ -74,7 +74,7 @@ const JobsSearchbar = () => {
       <div className="absolute -inset-0 dark:-inset-0.5 rounded-[30px] blur-md dark:blur-xl opacity-10 dark:opacity-30 bg-gradient-to-r from-blue-600 via-purple-600 to-blue-600 animate-pulse" />
 
       <div className="relative flex flex-col gap-1">
-        <div className="relative flex items-center gap-2 rounded-2xl p-2 bg-white dark:bg-neutral-900/90 border border-white/20 dark:border-white/10 backdrop-blur-md">
+        <div className="relative flex items-center gap-2 rounded-2xl p-1 bg-white dark:bg-neutral-900/90 border border-white/20 dark:border-white/10 backdrop-blur-md">
           <Input
             aria-label="Search jobs"
             classNames={{
@@ -103,11 +103,11 @@ const JobsSearchbar = () => {
 
           <Button
             className="px-4 md:px-8 rounded-xl font-semibold shadow-lg shadow-blue-500/20"
-            color="primary"
-            size="lg"
+            color="secondary"
+            size="sm"
             type="submit"
           >
-            Find Jobs
+            Search
           </Button>
         </div>
       </div>
