@@ -1,6 +1,24 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
+const ONBOARDING_STEPS = [
+  "profile",
+  "identity",
+  "qualification",
+  "preferences",
+  "contact",
+  "functional-area",
+  "certifications",
+] as const;
+
+type OnboardingStep = (typeof ONBOARDING_STEPS)[number];
+
+function resolveTargetStep(nextStep: string | undefined): OnboardingStep {
+  return (ONBOARDING_STEPS as readonly string[]).includes(nextStep ?? "")
+    ? (nextStep as OnboardingStep)
+    : "profile";
+}
+
 export default async function middleware(req: NextRequest) {
   const res = NextResponse.next();
   const pathname = req.nextUrl.pathname;
@@ -8,18 +26,15 @@ export default async function middleware(req: NextRequest) {
   // ─────────────────────────────────────────────
   // 🚀 FAST PATH: Unauthenticated Early Exit
   // ─────────────────────────────────────────────
-  // Check if any Supabase auth cookie exists (handles chunked cookies too)
   const hasAuthCookie = req.cookies
     .getAll()
     .some((c) => c.name.startsWith("sb-") && c.name.includes("-auth-token"));
 
   if (!hasAuthCookie) {
-    // If no cookie, protect admin and onboarding routes
     if (pathname.startsWith("/admin") || pathname.startsWith("/onboarding")) {
       return NextResponse.redirect(new URL("/login", req.url));
     }
 
-    // Let them view /login or anything else
     return res;
   }
 
@@ -57,7 +72,6 @@ export default async function middleware(req: NextRequest) {
     return NextResponse.redirect(new URL("/login", req.url));
   }
 
-  // Skip onboarding checks for admin routes
   if (pathname.startsWith("/admin")) {
     return res;
   }
@@ -74,76 +88,37 @@ export default async function middleware(req: NextRequest) {
   }
 
   // ─────────────────────────────────────────────
-  // 3️⃣ Fetch onboarding state
+  // 3️⃣ Onboarding state — read from app_metadata (JWT), no DB query
   // ─────────────────────────────────────────────
-  const [{ data: profile }, { data: prefs }] = await Promise.all([
-    supabase
-      .from("profiles")
-      .select("name,state_id")
-      .eq("id", user.id)
-      .single(),
-    supabase
-      .from("user_preferences")
-      .select("categories")
-      .eq("user_id", user.id)
-      .single(),
-  ]);
-
-  const profileComplete = Boolean(profile?.name && profile?.state_id);
-  const hasPrefs = Boolean(prefs?.categories?.length);
+  const onboardingComplete = user.app_metadata?.onboarding_complete === true;
+  const nextStep = user.app_metadata?.next_step as string | undefined;
 
   // ─────────────────────────────────────────────
   // 4️⃣ Prevent logged-in users visiting login
   // ─────────────────────────────────────────────
   if (pathname.startsWith("/login")) {
-    if (!profileComplete) {
-      return NextResponse.redirect(new URL("/onboarding/profile", req.url));
-    }
-
-    if (!hasPrefs) {
-      return NextResponse.redirect(new URL("/onboarding/preferences", req.url));
-    }
-
-    return NextResponse.redirect(new URL("/", req.url));
-  }
-
-  // ─────────────────────────────────────────────
-  // 5️⃣ Handle /onboarding root
-  // ─────────────────────────────────────────────
-  if (pathname === "/onboarding") {
-    if (!profileComplete) {
-      return NextResponse.redirect(new URL("/onboarding/profile", req.url));
-    }
-
-    if (!hasPrefs) {
-      return NextResponse.redirect(new URL("/onboarding/preferences", req.url));
+    if (!onboardingComplete) {
+      return NextResponse.redirect(
+        new URL(`/onboarding/${resolveTargetStep(nextStep)}`, req.url),
+      );
     }
 
     return NextResponse.redirect(new URL("/", req.url));
   }
 
   // ─────────────────────────────────────────────
-  // 6️⃣ Step enforcement
+  // 5️⃣ Step enforcement — resume from last saved step
   // ─────────────────────────────────────────────
+  if (!onboardingComplete && !pathname.startsWith("/onboarding")) {
+    const targetPath = `/onboarding/${resolveTargetStep(nextStep)}`;
 
-  // Step 1: Profile
-  if (!profileComplete) {
-    if (!pathname.startsWith("/onboarding/profile")) {
-      return NextResponse.redirect(new URL("/onboarding/profile", req.url));
-    }
-  }
-
-  // Step 2: Preferences
-  if (profileComplete && !hasPrefs) {
-    if (!pathname.startsWith("/onboarding/preferences")) {
-      return NextResponse.redirect(new URL("/onboarding/preferences", req.url));
-    }
+    return NextResponse.redirect(new URL(targetPath, req.url));
   }
 
   // ─────────────────────────────────────────────
-  // 7️⃣ Fully onboarded → block onboarding pages
+  // 6️⃣ Fully onboarded → block onboarding pages
   // ─────────────────────────────────────────────
-  if (profileComplete && hasPrefs && pathname.startsWith("/onboarding")) {
+  if (onboardingComplete && pathname.startsWith("/onboarding")) {
     return NextResponse.redirect(new URL("/", req.url));
   }
 
@@ -151,5 +126,5 @@ export default async function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/login", "/onboarding/:path*", "/admin/:path*"],
+  matcher: ["/", "/login", "/admin/:path*", "/onboarding/:path*"],
 };

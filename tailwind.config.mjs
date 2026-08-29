@@ -16,7 +16,29 @@ const config = {
     },
   },
   darkMode: "class",
-  plugins: [require("@tailwindcss/typography"), heroui()],
+  plugins: [
+    require("@tailwindcss/typography"),
+    heroui({
+      themes: {
+        light: {
+          colors: {
+            primary: {
+              DEFAULT: "#9d31bd",
+              foreground: "#ffffff",
+            },
+          },
+        },
+        dark: {
+          colors: {
+            primary: {
+              DEFAULT: "#e79cff",
+              foreground: "#120e24",
+            },
+          },
+        },
+      },
+    }),
+  ],
 };
 
 module.exports = config;

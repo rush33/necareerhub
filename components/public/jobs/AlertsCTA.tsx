@@ -55,8 +55,7 @@ export default function AlertsCTA({
 
         <Button
           as="a"
-          className="mt-4 bg-amber-400 text-black font-semibold"
-          color="primary"
+          className="mt-4 font-semibold bg-amber-400 text-black"
           href={ctaHref}
           radius="lg"
         >

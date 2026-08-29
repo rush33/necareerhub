@@ -83,7 +83,9 @@ export async function fetchJobs(
       ? {
           created_at: lastJob.created_at,
           id: lastJob.id,
-          state: shouldPrioritizeStateResults ? lastJob.state : undefined,
+          state: shouldPrioritizeStateResults
+            ? (lastJob.states?.name ?? undefined)
+            : undefined,
           excludeIds: excludeIds.length > 0 ? excludeIds : undefined,
         }
       : null;
@@ -117,14 +119,14 @@ export async function fetchJobBySlug({
       source_website,
       created_at,
       is_active,
-      sub_category,
-      min_qualification,
-      state,
       salary_min,
       salary_max,
       departments (
         name,
         image_url
+      ),
+      states (
+        name
       )`,
     )
     .eq("slug", slug)

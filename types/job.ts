@@ -193,6 +193,7 @@ export type SessionUser = {
   id: string;
   name: string;
   avatar: string;
+  role?: string;
 } | null;
 
 export type Cursor = {

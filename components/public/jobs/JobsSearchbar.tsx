@@ -103,9 +103,9 @@ const JobsSearchbar = () => {
 
           <Button
             className="px-4 md:px-8 rounded-xl font-semibold shadow-lg shadow-blue-500/20"
-            color="secondary"
             size="sm"
             type="submit"
+            variant="faded"
           >
             Search
           </Button>

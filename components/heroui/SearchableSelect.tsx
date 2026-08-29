@@ -2,6 +2,7 @@
 
 import { Autocomplete, AutocompleteItem } from "@heroui/autocomplete";
 import Link from "next/link";
+import { normalizeString } from "@/utils/helpers";
 
 import { SearchableSelectProps } from "@/types/inputfields";
 
@@ -16,6 +17,10 @@ export default function SearchableSelect({
   selectedKey,
   onSelectionChange,
 }: SearchableSelectProps) {
+  const customFilter = (text: string, inputValue: string): boolean => {
+    return normalizeString(text).includes(normalizeString(inputValue));
+  };
+
   return (
     <div className="space-y-1">
       <Autocomplete
@@ -24,6 +29,7 @@ export default function SearchableSelect({
         placeholder={placeholder}
         selectedKey={selectedKey ?? null}
         variant="flat"
+        defaultFilter={customFilter}
         onClear={() => {
           onSelectionChange(null);
         }}
@@ -34,7 +40,15 @@ export default function SearchableSelect({
         }}
       >
         {options.map((option) => (
-          <AutocompleteItem key={option.key}>{option.label}</AutocompleteItem>
+          <AutocompleteItem
+            key={option.key}
+            textValue={option.label}
+            classNames={{
+              title: "text-base md:text-lg",
+            }}
+          >
+            {option.label}
+          </AutocompleteItem>
         ))}
       </Autocomplete>
 

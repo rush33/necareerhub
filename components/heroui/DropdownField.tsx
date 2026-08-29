@@ -31,13 +31,21 @@ const DropdownField = ({
 
       <DropdownMenu
         aria-label={title}
+        className="max-h-[280px] overflow-y-auto"
         disabledKeys={isDisabled ? options.map((o) => o.value) : []}
         selectedKeys={[selectedState]}
         selectionMode="single"
         onAction={(key) => onSelectionChange(String(key))}
       >
         {options.map((state) => (
-          <DropdownItem key={state.value}>{state.label}</DropdownItem>
+          <DropdownItem
+            key={state.value}
+            classNames={{
+              title: "text-sm md:text-base",
+            }}
+          >
+            {state.label}
+          </DropdownItem>
         ))}
       </DropdownMenu>
     </Dropdown>

@@ -48,12 +48,14 @@ export default function ShareJobButton({
       startContent={copied ? <FaCheck size={16} /> : <FaShareAlt size={16} />}
       variant={
         variant === "desktop"
-          ? "faded"
+          ? "bordered"
           : variant === "mobile"
             ? "light"
             : "shadow"
       }
       onPress={handleShare}
+      size="sm"
+    
     >
       {copied ? "Link copied" : "Share this job"}
     </Button>

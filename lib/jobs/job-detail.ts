@@ -24,14 +24,14 @@ export async function fetchJobBySlug({
       source_website,
       created_at,
       is_active,
-      sub_category,
-      min_qualification,
-      state,
       salary_min,
       salary_max,
       departments (
         name,
         image_url
+      ),
+      states (
+        name
       )`,
     )
     .eq("slug", slug)

@@ -23,7 +23,6 @@ export async function GET(request: NextRequest) {
      * STEP 1: Establish Session (if not already established client-side)
      */
     if (code) {
-      // Handles Google OAuth redirects
       const { error } = await supabase.auth.exchangeCodeForSession(code);
 
       if (error) {
@@ -53,7 +52,6 @@ export async function GET(request: NextRequest) {
     } = await supabase.auth.getUser();
 
     if (userError || !user) {
-      // If there's no code, no token, AND no active session, reject the request.
       await logWarn(
         hasAuthParams
           ? "Auth params present but session not established"
@@ -77,46 +75,13 @@ export async function GET(request: NextRequest) {
     });
 
     /**
-     * STEP 3: Check onboarding (Profile Name)
+     * STEP 3: Check onboarding completion — single source of truth,
+     * no extra DB query, read straight off the JWT claim.
      */
-    const existingName =
-      user.user_metadata?.full_name || user.user_metadata?.name;
+    const onboardingComplete = user.app_metadata?.onboarding_complete === true;
 
-    if (!existingName) {
-      await logInfo("User missing profile name, redirecting to onboarding", {
-        route: "/confirm",
-        context: "auth_callback",
-        category: "auth",
-        user_id: user.id,
-      });
-
-      return NextResponse.redirect(`${origin}/onboarding/profile`);
-    }
-
-    /**
-     * STEP 4: Check onboarding (Preferences)
-     */
-    const { data: prefs, error: prefsError } = await supabase
-      .from("user_preferences")
-      .select("categories")
-      .eq("user_id", user.id)
-      .maybeSingle();
-
-    if (prefsError) {
-      await logError(prefsError, {
-        route: "/confirm",
-        context: "auth_callback",
-        service: "database",
-        operation: "fetch_user_preferences",
-        user_id: user.id,
-      });
-    }
-
-    const needsOnboarding =
-      !prefs || !prefs.categories || prefs.categories.length === 0;
-
-    if (needsOnboarding) {
-      await logInfo("User missing preferences, redirecting to onboarding", {
+    if (!onboardingComplete) {
+      await logInfo("User has not completed onboarding, redirecting", {
         route: "/confirm",
         context: "auth_callback",
         category: "auth",
@@ -124,11 +89,9 @@ export async function GET(request: NextRequest) {
       });
 
       const onboardingResponse = NextResponse.redirect(
-        `${origin}/onboarding/preferences`,
+        `${origin}/onboarding/profile`,
       );
 
-      // Pre-set so the cookie exists from the moment auth is confirmed.
-      // savePreferences action will also write it as the authoritative final write.
       onboardingResponse.cookies.set("nech-auth", "1", {
         path: "/",
         maxAge: 60 * 60 * 24 * 365,
@@ -141,7 +104,7 @@ export async function GET(request: NextRequest) {
     }
 
     /**
-     * STEP 5: User ready
+     * STEP 4: User ready
      */
     const response = NextResponse.redirect(`${origin}${next}`);
 

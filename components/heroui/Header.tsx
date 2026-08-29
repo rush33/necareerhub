@@ -13,6 +13,7 @@ import { Button } from "@heroui/button";
 import { link as linkStyles } from "@heroui/theme";
 import NextLink from "next/link";
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import clsx from "clsx";
 import {
   BookOpenIcon,
@@ -33,6 +34,7 @@ import { NavbarProfileDropdown } from "./NavbarDropdown";
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { isAuthenticated, user, logout } = useAuth();
+  const pathname = usePathname();
 
   const handleLogout = async () => {
     await logout();
@@ -52,19 +54,13 @@ export default function Header() {
           <Logo />
         </NavbarBrand>
 
-        {isAuthenticated === null ? (
-          <div className="hidden sm:flex items-center gap-3 ml-2">
-            <div className="h-4 w-16 rounded bg-default-200 animate-pulse" />
-            <div className="h-4 w-20 rounded bg-default-200 animate-pulse" />
-            <div className="h-4 w-16 rounded bg-default-200 animate-pulse" />
-          </div>
-        ) : !isAuthenticated ? (
-          <ul className="hidden sm:flex gap-4 justify-start ml-2">
+        {(isAuthenticated === null || !isAuthenticated) && (
+          <ul className="hidden lg:flex gap-4 justify-start ml-2">
             <NavbarItem>
               <NextLink
                 className={clsx(
                   linkStyles({ color: "foreground" }),
-                  "text-sm data-[active=true]:text-primary data-[active=true]:font-medium",
+                  "text-sm data-[active=true]:font-bold data-[active=true]:text-[#c986e6] dark:data-[active=true]:text-[#dca0f2]",
                 )}
                 href="/blog"
                 prefetch={false}
@@ -76,7 +72,7 @@ export default function Header() {
               <NextLink
                 className={clsx(
                   linkStyles({ color: "foreground" }),
-                  "text-sm data-[active=true]:text-primary data-[active=true]:font-medium",
+                  "text-sm data-[active=true]:font-bold data-[active=true]:text-[#c986e6] dark:data-[active=true]:text-[#dca0f2]",
                 )}
                 href="/feedback"
                 prefetch={false}
@@ -88,7 +84,7 @@ export default function Header() {
               <NextLink
                 className={clsx(
                   linkStyles({ color: "foreground" }),
-                  "text-sm data-[active=true]:text-primary data-[active=true]:font-medium",
+                  "text-sm data-[active=true]:font-bold data-[active=true]:text-[#c986e6] dark:data-[active=true]:text-[#dca0f2]",
                 )}
                 href="/donate"
                 prefetch={false}
@@ -97,14 +93,43 @@ export default function Header() {
               </NextLink>
             </NavbarItem>
           </ul>
-        ) : (
-          <ul className="hidden sm:flex gap-4 justify-start ml-2">
+        )}
+
+        {isAuthenticated === true && (
+          <ul className="hidden lg:flex gap-4 justify-start ml-2">
+            {user?.role === "admin" && (
+              <NavbarItem>
+                <NextLink
+                  className={clsx(
+                    "text-sm font-semibold text-violet-500 dark:text-violet-400 hover:opacity-80 transition-opacity",
+                  )}
+                  href="/admin"
+                  prefetch={false}
+                >
+                  Admin Dashboard 🛠️
+                </NextLink>
+              </NavbarItem>
+            )}
             <NavbarItem>
               <NextLink
                 className={clsx(
                   linkStyles({ color: "foreground" }),
-                  "text-sm data-[active=true]:text-primary data-[active=true]:font-medium",
+                  "text-sm data-[active=true]:font-bold data-[active=true]:text-[#c986e6] dark:data-[active=true]:text-[#dca0f2]",
                 )}
+                data-active={pathname === "/profile"}
+                href="/profile"
+                prefetch={false}
+              >
+                Profile
+              </NextLink>
+            </NavbarItem>
+            <NavbarItem>
+              <NextLink
+                className={clsx(
+                  linkStyles({ color: "foreground" }),
+                  "text-sm data-[active=true]:font-bold data-[active=true]:text-[#c986e6] dark:data-[active=true]:text-[#dca0f2]",
+                )}
+                data-active={pathname === "/saved"}
                 href="/saved"
                 prefetch={false}
               >
@@ -115,8 +140,9 @@ export default function Header() {
               <NextLink
                 className={clsx(
                   linkStyles({ color: "foreground" }),
-                  "text-sm data-[active=true]:text-primary data-[active=true]:font-medium",
+                  "text-sm data-[active=true]:font-bold data-[active=true]:text-[#c986e6] dark:data-[active=true]:text-[#dca0f2]",
                 )}
+                data-active={pathname === "/resources"}
                 href="/resources"
                 prefetch={false}
               >
@@ -127,8 +153,9 @@ export default function Header() {
               <NextLink
                 className={clsx(
                   linkStyles({ color: "foreground" }),
-                  "text-sm data-[active=true]:text-primary data-[active=true]:font-medium",
+                  "text-sm data-[active=true]:font-bold data-[active=true]:text-[#c986e6] dark:data-[active=true]:text-[#dca0f2]",
                 )}
+                data-active={pathname === "/feedback"}
                 href="/feedback"
                 prefetch={false}
               >
@@ -139,8 +166,9 @@ export default function Header() {
               <NextLink
                 className={clsx(
                   linkStyles({ color: "foreground" }),
-                  "text-sm data-[active=true]:text-primary data-[active=true]:font-medium",
+                  "text-sm data-[active=true]:font-bold data-[active=true]:text-[#c986e6] dark:data-[active=true]:text-[#dca0f2]",
                 )}
+                data-active={pathname === "/donate"}
                 href="/donate"
                 prefetch={false}
               >
@@ -151,51 +179,35 @@ export default function Header() {
         )}
       </NavbarContent>
 
-      {isAuthenticated === null ? (
-        <>
-          <NavbarContent
-            className="hidden sm:flex basis-1/5 sm:basis-full"
-            justify="end"
-          >
-            <NavbarItem className="flex items-center gap-2">
+      {isAuthenticated === true ? (
+        <NavbarContent className="basis-1/5 sm:basis-full" justify="end">
+          <NavbarItem className="flex items-center gap-2">
+            {user ? (
+              <>
+                <NotificationsProvider userId={user.id} />
+                <NavbarProfileDropdown
+                  avatar={user.avatar}
+                  userName={user.name}
+                  onLogout={handleLogout}
+                />
+              </>
+            ) : (
               <div className="h-8 w-8 rounded-full bg-default-200 animate-pulse" />
-              <div className="h-8 w-20 rounded-xl bg-default-200 animate-pulse" />
-            </NavbarItem>
-          </NavbarContent>
-          <NavbarContent className="sm:hidden basis-1 pl-4" justify="end">
-            <div className="h-8 w-8 rounded-md bg-default-200 animate-pulse" />
-          </NavbarContent>
-        </>
-      ) : isAuthenticated ? (
-        <>
-          <NavbarContent className="basis-1/5 sm:basis-full" justify="end">
-            <NavbarItem className="flex items-center gap-2">
-              {user ? (
-                <>
-                  <NotificationsProvider userId={user.id} />
-                  <NavbarProfileDropdown
-                    avatar={user.avatar}
-                    userName={user.name}
-                    onLogout={handleLogout}
-                  />
-                </>
-              ) : (
-                <div className="h-8 w-8 rounded-full bg-default-200 animate-pulse" />
-              )}
-            </NavbarItem>
-          </NavbarContent>
-        </>
+            )}
+          </NavbarItem>
+        </NavbarContent>
       ) : (
         <>
           <NavbarContent
-            className="hidden sm:flex basis-1/5 sm:basis-full"
+            className="hidden lg:flex basis-1/5 lg:basis-full"
             justify="end"
           >
             <NavbarItem className="flex items-center gap-2">
               <ThemeSwitch />
               <Button
                 as="a"
-                className="text-white font-medium bg-gradient-to-r from-violet-500 to-purple-600"
+                className="font-medium shadow-[0_8px_24px_rgba(157,49,189,0.2)] dark:shadow-[0_8px_24px_rgba(231,156,255,0.18)]"
+                color="primary"
                 href="/login"
                 size="sm"
                 variant="shadow"
@@ -205,11 +217,7 @@ export default function Header() {
             </NavbarItem>
           </NavbarContent>
 
-          <NavbarContent
-            as="div"
-            className="sm:hidden basis-1 pl-4"
-            justify="end"
-          >
+          <NavbarContent className="lg:hidden basis-1 pl-4" justify="end">
             <NavbarMenuToggle
               aria-label={isMenuOpen ? "Close menu" : "Open menu"}
             />
@@ -294,7 +302,8 @@ export default function Header() {
             <NavbarMenuItem>
               <Button
                 as="a"
-                className="text-white w-full mt-4 font-medium bg-violet-500"
+                className="w-full mt-4 font-medium"
+                color="primary"
                 href="/login"
                 size="lg"
                 variant="shadow"

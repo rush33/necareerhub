@@ -636,3 +636,4 @@ export const Constants = {
     Enums: {},
   },
 } as const;
+export * from "./types/supabase";

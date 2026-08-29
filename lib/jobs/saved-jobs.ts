@@ -17,13 +17,15 @@ export async function getSavedJobs() {
         slug,
         title,
         category,
-        state,
+        states (
+          name
+        ),
         last_date,
         created_at,
         is_active,
         departments (
-        name,
-        image_url
+          name,
+          image_url
         )
       )
     `,

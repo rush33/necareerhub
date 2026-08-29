@@ -10,14 +10,15 @@ import { JobDetailsProps } from "@/types/job";
 import { createClient } from "@/lib/supabase/client";
 import { useAuth } from "@/components/auth/AuthProvider";
 
-import { StickyDeadlineBanner } from "../banner/StickyDeadlineBanner";
 import { ChannelsBanner } from "../banner/ChannelsBanner";
+import { EligibleJobsTeaser } from "../banner/EligibleJobsTeaser";
 
 import JobDescription from "./JobDescription";
 import { JobDetailsActionButtons } from "./JobDetailsActionButton";
+import { CompleteOnboarding } from "./CompleteOnboarding";
 
 const JobDetails = ({ job, isLoggedIn }: JobDetailsProps) => {
-  const { isAuthenticated, user } = useAuth();
+  const { isAuthenticated, user, onboardingComplete } = useAuth();
   const [isLoggedInClient, setIsLoggedInClient] = useState(isLoggedIn);
   const [isSavedClient, setIsSavedClient] = useState(job.isSaved);
 
@@ -88,18 +89,9 @@ const JobDetails = ({ job, isLoggedIn }: JobDetailsProps) => {
             title={job.title}
           />
 
-          <StickyDeadlineBanner
-            isLoggedIn={isLoggedInClient}
-            lastDate={job.lastDate}
-          />
+          {!isLoggedInClient && <EligibleJobsTeaser />}
 
-          {isLoggedInClient && (
-            <div>
-              <span className="text-yellow-600 dark:text-yellow-400 underline underline-offset-4 decoration-dotted decoration-yellow-400/50 text-xs md:text-sm mb-5">
-                🔔 Hint: Save this job to get a reminder before last date.
-              </span>
-            </div>
-          )}
+          {isLoggedInClient && !onboardingComplete && <CompleteOnboarding />}
 
           <JobDescription content={job.description} />
           {!isLoggedInClient && (
@@ -112,10 +104,10 @@ const JobDetails = ({ job, isLoggedIn }: JobDetailsProps) => {
         {/* ACTION SIDEBAR */}
         <aside className="hidden lg:block sticky top-24 h-fit">
           <Card
-            className="border border-default-200 rounded-xl p-6 bg-content1 space-y-4"
+            className="border border-slate-300 dark:border-white/20 rounded-[28px] p-6 bg-slate-50/50 dark:bg-white/[0.02] backdrop-blur-md space-y-4"
             shadow="none"
           >
-            <h3 className="text-xl font-semibold">Important Links</h3>
+            <h3 className="text-xl font-bold">Important Links</h3>
             <JobDetailsActionButtons
               isLoggedIn={isLoggedInClient}
               job={clientJob}
@@ -131,7 +123,7 @@ const JobDetails = ({ job, isLoggedIn }: JobDetailsProps) => {
 
         {/* MOBILE STICKY ACTION BAR */}
         <div className="fixed bottom-0 left-0 right-0 z-50 lg:hidden">
-          <div className="dark:bg-[#0f0d18] border-t border-default-200 bg-content1 px-3 py-2">
+          <div className="dark:bg-[#0f0d18] border-t border-slate-300 dark:border-white/20 bg-content1 px-3 py-2">
             <JobDetailsActionButtons
               isMobile
               isLoggedIn={isLoggedInClient}

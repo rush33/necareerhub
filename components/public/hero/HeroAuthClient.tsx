@@ -59,14 +59,14 @@ export default function HeroAuthClient() {
           className="
               w-full sm:w-auto
               rounded-2xl
-              bg-gradient-to-r from-violet-500 to-purple-600
-              text-white font-semibold
-              shadow-lg shadow-violet-500/20
+              font-semibold
+              shadow-lg shadow-[#9d31bd]/20 dark:shadow-[#e79cff]/20
               transition-all duration-200
-              hover:shadow-violet-500/40
+              hover:shadow-[#9d31bd]/40 dark:hover:shadow-[#e79cff]/35
               hover:-translate-y-0.5
               px-7 py-3
             "
+          color="primary"
           href="/login"
           startContent={<HiMiniBellAlert className="w-4 h-4" />}
           variant="solid"

@@ -28,7 +28,7 @@ export default function JobHeader({
 }: JobHeaderProps) {
   return (
     <Card
-      className="border border-default-100 rounded-xl p-4 bg-content1"
+      className="border border-slate-300 dark:border-white/20 rounded-[28px] px-6 pt-6 pb-2 bg-slate-50/50 dark:bg-white/[0.02] backdrop-blur-md"
       shadow="none"
     >
       <div className="relative">
@@ -73,25 +73,25 @@ export default function JobHeader({
       </div>
 
       <div className="mt-4 mb-2 text-xs md:text-sm">
-        <span className="inline-flex items-center flex-wrap gap-2">
+        <div className="flex">
           <JobChip
-            className="inline-flex align-middle"
+            className="w-full justify-center sm:justify-start sm:w-auto"
             label={`Closes: ${formatDateWithTime(lastDate).includes("11:59") ? formatDate(lastDate) : formatDateWithTime(lastDate)}`}
             type="date"
           />
 
           {salaryMin != 0 && salaryMax != 0 && (
             <JobChip
-              className="inline-flex align-middle"
+              className="w-full justify-center sm:justify-start sm:w-auto"
               label={
                 salaryMin == salaryMax
-                  ? `Pay: ${formatINR(salaryMax)}`
-                  : `Pay: ${formatINR(salaryMin)} - ${formatINR(salaryMax)}`
+                  ? `${formatINR(salaryMax)}`
+                  : `${formatINR(salaryMin)} - ${formatINR(salaryMax)}`
               }
               type="payScale"
             />
           )}
-        </span>
+        </div>
       </div>
 
       <p className="mt-2 text-[13px] md:text-base !text-gray-700 dark:!text-white">
@@ -99,7 +99,12 @@ export default function JobHeader({
       </p>
 
       <div className="mt-4 flex justify-center lg:hidden">
-        <ShareJobButton overview={overview} title={title} variant="mobile" />
+        <ShareJobButton
+          className="font-semibold"
+          overview={overview}
+          title={title}
+          variant="mobile"
+        />
       </div>
     </Card>
   );

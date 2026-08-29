@@ -25,7 +25,7 @@ const JobSaveButton = ({
     return (
       <Button
         aria-label="Save"
-        className={`w-fullrelative overflow-hidden border-2 border-default-400 ${isSaved ? savedStyles : ""}`}
+        className={`w-full font-semibold relative overflow-hidden border border-slate-300 dark:border-white/20 rounded-2xl ${isSaved ? savedStyles : ""}`}
         isDisabled={loading}
         variant="bordered"
         onPress={toggleSave}
@@ -39,7 +39,7 @@ const JobSaveButton = ({
   return (
     <Button
       aria-label="Save Job"
-      className={`text-sm relative overflow-hidden border-2 border-default-400   w-full ${isSaved ? savedStyles : ""}`}
+      className={`text-sm relative overflow-hidden border  font-semibold border-slate-300 dark:border-white/20 rounded-2xl w-full ${isSaved ? savedStyles : ""}`}
       endContent={<AnimatedBookmark saved={isSaved} />}
       isDisabled={loading}
       variant="bordered"

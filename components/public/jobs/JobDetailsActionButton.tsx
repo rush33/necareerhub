@@ -59,7 +59,7 @@ export const JobDetailsActionButtons = ({
       <ApplyButton applyUrl={job.applyUrl} />
       <ShareJobButton
         fullWidth
-        className="justify-center"
+        className="justify-center overflow-hidden border  font-semibold border-slate-300 dark:border-white/20 rounded-xl"
         overview={job.overview}
         title={job.title}
         variant="desktop"

@@ -95,7 +95,11 @@ export default async function StateJobsPage({ params }: StatePageProps) {
   const lastJob = trimmedData[trimmedData.length - 1];
   const nextCursor =
     hasMore && lastJob
-      ? { created_at: lastJob.created_at, id: lastJob.id, state: lastJob.state }
+      ? {
+          created_at: lastJob.created_at,
+          id: lastJob.id,
+          state: lastJob.states?.name ?? undefined,
+        }
       : null;
 
   // Fetch minimal data required for snapshot stats info

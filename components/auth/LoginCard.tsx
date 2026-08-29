@@ -110,38 +110,6 @@ export default function LoginCard() {
     setMessage({ text: "New code sent! Check your inbox.", status: "success" });
   }, [email, sendOtp]);
 
-  // const handleVerifyOtp = useCallback(
-  //   async (e: React.FormEvent) => {
-  //     e.preventDefault();
-
-  //     if (otp.length !== 6) {
-  //       setOtpError("Enter the 6-digit code from your email");
-
-  //       return;
-  //     }
-
-  //     setLoading(true);
-  //     setOtpError("");
-  //     setMessage(null);
-
-  //     const { error } = await supabase.auth.verifyOtp({
-  //       email,
-  //       token: otp,
-  //       type: "email",
-  //     });
-
-  //     if (error) {
-  //       setOtpError(error.message || "Invalid code. Please try again.");
-  //       setLoading(false);
-
-  //       return;
-  //     }
-
-  //     window.location.href = `${redirectOrigin}/confirm`;
-  //   },
-  //   [email, otp],
-  // );
-
   const handleVerifyOtp = useCallback(
     async (otp: string) => {
       setLoading(true);
@@ -192,7 +160,7 @@ export default function LoginCard() {
       <CardBody className="gap-4 p-6 sm:p-8">
         <div>
           <h2 className="hidden md:block text-xl font-semibold sm:text-2xl">
-            NE Career Hub
+            Build My Profile
           </h2>
           <p className="text-sm mt-1 md:mt-3 text-default-600">
             {step === "email" ? "" : `Enter the 6-digit code sent to ${email}`}
@@ -235,12 +203,12 @@ export default function LoginCard() {
                 }}
               />
               <Button
-                className="w-full"
-                color="secondary"
+                className="w-full font-semibold"
+                color="primary"
                 isLoading={loading}
                 type="submit"
               >
-                Continue with email
+                Continue with email →
               </Button>
             </form>
           </>

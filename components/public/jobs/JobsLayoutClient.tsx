@@ -13,6 +13,7 @@ import QuickStatePills from "../filters/QuickStatePills";
 import JobsSearchbar from "./JobsSearchbar";
 import QuickStatePillsLoading from "./loading/QuickStatePillsLoading";
 import JobsFiltersLoading from "./loading/JobsFiltersLoading";
+import BackToFeedCard from "./BackToFeedCard";
 
 export default function JobsLayoutClient({
   children,
@@ -89,6 +90,7 @@ export default function JobsLayoutClient({
                 </Suspense>
               </div>
             )}
+            <BackToFeedCard />
             {/* Server-rendered jobs go here */}
             {children}
           </div>

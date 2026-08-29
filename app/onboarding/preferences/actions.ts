@@ -1,34 +1,22 @@
 "use server";
 
-import { redirect } from "next/navigation";
+import type { ActionResult } from "@/types/actions";
+
 import { cookies } from "next/headers";
 
 import { createServerSupabaseClient } from "@/lib/supabase/server";
-import {
-  ALLOWED_CATEGORY_VALUES,
-  MAX_CATEGORIES_FOR_ALERTS,
-} from "@/lib/constants/jobCategories";
+import { supabaseAdmin } from "@/lib/supabase/admin";
 
-export async function savePreferences(formData: FormData) {
-  const categories = formData.getAll("categories") as string[];
-
+export async function savePreferences(
+  preferredSectorIds: number[],
+): Promise<ActionResult> {
   // 🔒 Validation (authoritative)
-  if (!categories || categories.length === 0) {
-    return { error: "Please select at least one category" };
+  if (!preferredSectorIds || preferredSectorIds.length === 0) {
+    return { error: "Please select at least one job category" };
   }
 
-  if (categories.length > MAX_CATEGORIES_FOR_ALERTS) {
-    return {
-      error: `You can select up to ${MAX_CATEGORIES_FOR_ALERTS} categories`,
-    };
-  }
-
-  const invalidCategories = categories.filter(
-    (cat) => !ALLOWED_CATEGORY_VALUES.includes(cat),
-  );
-
-  if (invalidCategories.length > 0) {
-    return { error: "Invalid job category selected" };
+  if (preferredSectorIds.length > 3) {
+    return { error: "You can select up to 3 sectors." };
   }
 
   try {
@@ -43,19 +31,19 @@ export async function savePreferences(formData: FormData) {
       return { error: "Your session has expired. Please log in again." };
     }
 
-    // Upsert preferences
+    const userId = user.id;
+
+    // Upsert preferences using preferred_sector_ids
     const { error: dbError } = await supabase.from("user_preferences").upsert({
-      user_id: user.id,
-      categories,
+      user_id: userId,
+      preferred_sector_ids: preferredSectorIds,
       alert_frequency: "daily",
+      updated_at: new Date().toISOString(),
     });
 
     if (dbError) {
       return { error: "Failed to save preferences. Please try again." };
     }
-    await supabase.auth.updateUser({
-      data: { onboarding_completed: true },
-    });
 
     // Ensure nech-auth cookie is present so PublicShell shows auth state
     // immediately on redirect, without needing the Supabase fallback.
@@ -68,10 +56,20 @@ export async function savePreferences(formData: FormData) {
       secure: process.env.NODE_ENV === "production",
       sameSite: "lax",
     });
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+
+    const { error: adminError } = await supabaseAdmin.auth.admin.updateUserById(
+      user.id,
+      {
+        app_metadata: { next_step: "experience" },
+      },
+    );
+
+    if (adminError) {
+      console.error("Failed to set next_step:", adminError);
+    }
+
+    return { success: true };
   } catch (err) {
     return { error: "An unexpected error occurred." };
   }
-
-  redirect("/");
 }

@@ -40,6 +40,9 @@ export default function StateIntro({
 }) {
   const currentYear = new Date().getFullYear();
 
+  const slug = state.toLowerCase().replace(/\s+/g, "-");
+  const upcomingText = UPCOMING_JOBS[slug];
+
   return (
     <Card
       isBlurred

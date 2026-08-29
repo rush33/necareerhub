@@ -4,15 +4,16 @@ import NextLink from "next/link";
 import { usePathname } from "next/navigation";
 import clsx from "clsx";
 import {
+  BriefcaseIcon,
   BookmarkIcon,
-  HomeIcon,
   GlobeAltIcon,
+  UserIcon,
 } from "@heroicons/react/24/outline";
 
 import { useAuth } from "@/components/auth/AuthProvider";
 
 const tabs = [
-  { href: "/", label: "Home", Icon: HomeIcon },
+  { href: "/jobs-for-you", label: "Jobs", Icon: BriefcaseIcon },
   {
     href: "/resources",
     label: "Resources",
@@ -20,6 +21,7 @@ const tabs = [
     aliases: ["/blog"],
   },
   { href: "/saved", label: "Saved", Icon: BookmarkIcon },
+  { href: "/profile", label: "Profile", Icon: UserIcon },
 ];
 
 export default function BottomNavbar() {
@@ -41,9 +43,9 @@ export default function BottomNavbar() {
   };
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-[60] md:hidden">
+    <nav className="fixed bottom-0 left-0 right-0 z-[60] lg:hidden">
       <div
-        className="flex justify-around items-center h-[72px] px-2 pb-1 bg-white 
+        className="flex items-center h-[64px] px-2 pb-0.5 bg-white 
     dark:bg-[#0f0d18] border-t  dark:border-white/[0.06]  border-gray-200"
       >
         {tabs.map((tab) => {
@@ -51,26 +53,24 @@ export default function BottomNavbar() {
           const active = isActive(tab);
 
           return (
-            <NextLink
-              key={href}
-              className={clsx(
-                "relative flex flex-col items-center justify-center gap-1",
-                "px-5 py-2 rounded-2xl transition-colors duration-200",
-                active
-                  ? "bg-primary/10 text-primary"
-                  : "text-default-400 hover:text-default-300",
-              )}
-              href={href}
-              prefetch={false}
-            >
-              <Icon className="h-5 w-5 stroke-[1.7]" />
-              <span className="text-[10px] font-medium tracking-wide">
-                {label}
-              </span>
-              {active && (
-                <span className="absolute bottom-1 w-1 h-1 rounded-full bg-primary" />
-              )}
-            </NextLink>
+            <div key={href} className="flex-1 min-w-0 px-1">
+              <NextLink
+                className={clsx(
+                  "relative w-full h-[46px] flex flex-col items-center justify-center gap-0.5 rounded-xl",
+                  "transition-colors duration-200",
+                  active
+                    ? "bg-[#c986e6]/10 text-[#c986e6] dark:bg-[#dca0f2]/10 dark:text-[#dca0f2]"
+                    : "text-default-400 hover:text-default-300",
+                )}
+                href={href}
+                prefetch={false}
+              >
+                <Icon className="h-4.5 w-4.5 shrink-0 stroke-[1.8]" />
+                <span className="text-[9px] font-medium tracking-wide leading-none">
+                  {label}
+                </span>
+              </NextLink>
+            </div>
           );
         })}
       </div>
