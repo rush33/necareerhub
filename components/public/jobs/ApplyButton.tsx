@@ -15,7 +15,7 @@ export const ApplyButton = ({
     return (
       <Button
         as="a"
-        className="w-full rounded-2xl font-semibold text-fuchsia-50"
+        className="w-full rounded-2xl font-semibold"
         color="primary"
         endContent={<ArrowTopRightOnSquareIcon className="h-4 w-4" />}
         href={applyUrl[0].url}
