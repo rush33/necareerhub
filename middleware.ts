@@ -118,7 +118,11 @@ export default async function middleware(req: NextRequest) {
   // ─────────────────────────────────────────────
   // 6️⃣ Fully onboarded → block onboarding pages
   // ─────────────────────────────────────────────
-  if (onboardingComplete && pathname.startsWith("/onboarding")) {
+  if (
+    onboardingComplete &&
+    pathname.startsWith("/onboarding") &&
+    pathname !== "/onboarding/finish"
+  ) {
     return NextResponse.redirect(new URL("/", req.url));
   }
 
