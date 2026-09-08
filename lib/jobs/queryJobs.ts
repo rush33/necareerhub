@@ -84,7 +84,8 @@ async function applyFilters(
       stateId,
     );
     if (stateId) {
-      query = query.eq("state_id", stateId);
+      // State pages include national jobs, represented by a null state_id.
+      query = query.or(`state_id.eq.${stateId},state_id.is.null`);
     }
   }
   if (params.category) {
@@ -92,7 +93,7 @@ async function applyFilters(
       "[applyFilters] Resolving category unique key lookup for:",
       params.category,
     );
-    const { data: sector } = await supabase
+    const { data: sector } = await (supabase as any)
       .from("master_sectors")
       .select("id")
       .eq("legacy_key", params.category.toLowerCase())
@@ -102,8 +103,8 @@ async function applyFilters(
       "[applyFilters] Category lookup resolved sector:",
       JSON.stringify(sector),
     );
-    if (sector) {
-      query = query.eq("sector_id", sector.id);
+    if (sector && (sector as any).id) {
+      query = query.eq("sector_id", (sector as any).id);
     } else {
       query = query.eq("sector_id", -1);
     }
@@ -128,7 +129,9 @@ async function applyFilters(
         "with IDs:",
         ids,
       );
-      const { data: criteriaRows, error: criteriaError } = await supabase
+      const { data: criteriaRows, error: criteriaError } = await (
+        supabase as any
+      )
         .from("job_eligibility_criteria")
         .select("job_id")
         .in(filterColumn, ids);
@@ -140,7 +143,7 @@ async function applyFilters(
         );
       }
 
-      const jobIds = (criteriaRows ?? []).map((r) => r.job_id);
+      const jobIds = ((criteriaRows ?? []) as any[]).map((r) => r.job_id);
 
       console.log(
         "[applyFilters] Resolved matching jobIds count:",

@@ -169,6 +169,7 @@ export type Database = {
           job_id: string;
           qualification_level_id: number;
           required_certification_ids: number[];
+          role_name: string | null;
           specialization_id: number | null;
           updated_at: string;
         };
@@ -182,6 +183,7 @@ export type Database = {
           job_id: string;
           qualification_level_id: number;
           required_certification_ids?: number[];
+          role_name?: string | null;
           specialization_id?: number | null;
           updated_at?: string;
         };
@@ -195,6 +197,7 @@ export type Database = {
           job_id?: string;
           qualification_level_id?: number;
           required_certification_ids?: number[];
+          role_name?: string | null;
           specialization_id?: number | null;
           updated_at?: string;
         };
@@ -593,7 +596,7 @@ export type Database = {
           certification_ids: number[] | null;
           created_at: string;
           date_of_birth: string | null;
-          domicile_state_id: number | null;
+          state_id: number | null;
           email: string;
           gender: string | null;
           id: string;
@@ -609,7 +612,7 @@ export type Database = {
           certification_ids?: number[] | null;
           created_at?: string;
           date_of_birth?: string | null;
-          domicile_state_id?: number | null;
+          state_id?: number | null;
           email: string;
           gender?: string | null;
           id: string;
@@ -625,7 +628,7 @@ export type Database = {
           certification_ids?: number[] | null;
           created_at?: string;
           date_of_birth?: string | null;
-          domicile_state_id?: number | null;
+          state_id?: number | null;
           email?: string;
           gender?: string | null;
           id?: string;
@@ -644,8 +647,8 @@ export type Database = {
             referencedColumns: ["id"];
           },
           {
-            foreignKeyName: "profiles_domicile_state_id_fkey";
-            columns: ["domicile_state_id"];
+            foreignKeyName: "profiles_state_id_fkey";
+            columns: ["state_id"];
             isOneToOne: false;
             referencedRelation: "states";
             referencedColumns: ["id"];

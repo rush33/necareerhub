@@ -40,7 +40,9 @@ export async function fetchJobBySlug({
 
   if (error || !data) return null;
 
-  const mapped = mapJobDetails(data as Parameters<typeof mapJobDetails>[0]);
+  const mapped = mapJobDetails(
+    data as unknown as Parameters<typeof mapJobDetails>[0],
+  );
 
   return { ...mapped, isSaved: false };
 }

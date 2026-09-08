@@ -21,6 +21,7 @@ export interface JobCardProps {
   createdAt: string;
   departmentName: string;
   departmentLogo: string;
+  roleName?: string | null;
 }
 export interface SavedJobItem {
   savedAt: string;
@@ -82,6 +83,7 @@ export interface JobHeaderProps {
   departmentLogo: string;
   salaryMax?: number;
   salaryMin?: number;
+  roleName?: string | null;
 }
 
 export type HomePageProps = {
@@ -108,6 +110,7 @@ export type JobSearchParams = {
 
 export type JobPageProps = {
   params: Promise<{ slug: string }>;
+  searchParams?: Promise<{ role?: string }>;
 };
 
 export type StatePageProps = {
@@ -147,6 +150,7 @@ export interface JobDetails {
   isSaved: boolean;
   salaryMax?: number | null;
   salaryMin?: number | null;
+  roleName?: string | null;
 }
 
 export type TelegramJob = {

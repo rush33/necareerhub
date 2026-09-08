@@ -197,13 +197,12 @@ export default function ProfilePage() {
 
   // Formatter & Mappers
   const selectedStateName = useMemo(() => {
-    if (!profile?.domicile_state_id) return "Not set";
+    if (!profile?.state_id) return "Not set";
 
     return (
-      masterStates.find((s) => s.id === profile.domicile_state_id)?.name ??
-      "Not set"
+      masterStates.find((s) => s.id === profile.state_id)?.name ?? "Not set"
     );
-  }, [profile?.domicile_state_id, masterStates]);
+  }, [profile?.state_id, masterStates]);
 
   const selectedCategoryCode = useMemo(() => {
     if (!profile?.category_id) return "Not set";
@@ -298,7 +297,7 @@ export default function ProfilePage() {
     let score = 0;
 
     if (profile?.name) score += 15;
-    if (profile?.domicile_state_id) score += 15;
+    if (profile?.state_id) score += 15;
     if (profile?.date_of_birth) score += 15;
     if (profile?.category_id) score += 15;
     if (profile?.phone_number) score += 15;
@@ -312,7 +311,7 @@ export default function ProfilePage() {
   const handleFinishProfile = () => {
     if (
       !profile?.name ||
-      !profile?.domicile_state_id ||
+      !profile?.state_id ||
       !profile?.date_of_birth ||
       !profile?.category_id
     ) {

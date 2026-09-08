@@ -64,6 +64,7 @@ export default async function OnboardingFinishPage() {
       .select(
         `
         id,
+        title,
         salary_min,
         salary_max,
         departments (
@@ -107,7 +108,8 @@ export default async function OnboardingFinishPage() {
 
       matchedCards.push({
         id: r.id,
-        title: r.title,
+        title: details?.title ?? r.title ?? "",
+        roleName: r.role_name ?? undefined,
         salary: salaryStr,
         company: deptData?.name ?? "Government Department",
         match: Number.isFinite(score) ? String(Math.round(score)) : "0",

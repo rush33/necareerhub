@@ -38,6 +38,7 @@ interface EligibilityRequirement {
 
 interface EligibilityGroup {
   id: string; // temp client id
+  role_name?: string;
   requirements: EligibilityRequirement[];
 }
 
@@ -57,6 +58,7 @@ export default function EligibilityCriteriaSection({
   const [groups, setGroups] = useState<EligibilityGroup[]>([
     {
       id: crypto.randomUUID(),
+      role_name: "",
       requirements: [
         {
           id: crypto.randomUUID(),
@@ -85,6 +87,7 @@ export default function EligibilityCriteriaSection({
         if (Array.isArray(parsed) && parsed.length > 0) {
           const mapped = parsed.map((g: any) => ({
             id: g.id || crypto.randomUUID(),
+            role_name: g.role_name || g.roleName || "",
             requirements: (g.requirements || []).map((r: any) => ({
               id: r.id || crypto.randomUUID(),
               qualification_level_id: r.qualification_level_id
@@ -119,6 +122,7 @@ export default function EligibilityCriteriaSection({
     const validGroups = groups
       .map((g) => ({
         ...g,
+        role_name: g.role_name || "",
         requirements: g.requirements.filter((r) => r.qualification_level_id),
       }))
       .filter((g) => g.requirements.length > 0);
@@ -132,6 +136,7 @@ export default function EligibilityCriteriaSection({
       ...groups,
       {
         id: crypto.randomUUID(),
+        role_name: "",
         requirements: [
           {
             id: crypto.randomUUID(),
@@ -145,6 +150,16 @@ export default function EligibilityCriteriaSection({
         ],
       },
     ]);
+  };
+
+  // Update role_name for a group
+  const updateGroupRoleName = (groupId: string, roleName: string) => {
+    setGroups(
+      groups.map((g) => {
+        if (g.id !== groupId) return g;
+        return { ...g, role_name: roleName };
+      }),
+    );
   };
 
   // Delete an OR Group
@@ -286,6 +301,16 @@ export default function EligibilityCriteriaSection({
                   )}
                 </CardHeader>
                 <CardBody className="p-6 space-y-6">
+                  <div className="max-w-md">
+                    <Input
+                      label="Role Name"
+                      placeholder="e.g. Grade IV — Peon"
+                      value={group.role_name || ""}
+                      variant="bordered"
+                      description="Leave blank if this path leads to the same role as your other paths"
+                      onValueChange={(val) => updateGroupRoleName(group.id, val)}
+                    />
+                  </div>
                   <div className="space-y-4">
                     <AnimatePresence initial={false}>
                       {group.requirements.map((req, reqIdx) => {

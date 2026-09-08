@@ -49,7 +49,7 @@ export default async function EditJobPage({ params }: EditJobPageProps) {
   }
 
   // Fetch eligibility criteria for this job
-  const { data: criteriaRows, error: criteriaError } = await supabase
+  const { data: criteriaRows, error: criteriaError } = await (supabase as any)
     .from("job_eligibility_criteria")
     .select("*")
     .eq("job_id", id);
@@ -60,10 +60,12 @@ export default async function EditJobPage({ params }: EditJobPageProps) {
 
   // Group eligibility criteria by group_id
   const groupsMap: Record<number, any[]> = {};
+  const groupRoleMap: Record<number, string> = {};
   (criteriaRows || []).forEach((row) => {
     const gId = row.group_id;
     if (!groupsMap[gId]) {
       groupsMap[gId] = [];
+      groupRoleMap[gId] = row.role_name || "";
     }
     groupsMap[gId].push({
       qualification_level_id: row.qualification_level_id ? String(row.qualification_level_id) : "",
@@ -78,6 +80,7 @@ export default async function EditJobPage({ params }: EditJobPageProps) {
   const eligibilityCriteria = Object.keys(groupsMap)
     .sort((a, b) => Number(a) - Number(b))
     .map((gId) => ({
+      role_name: groupRoleMap[Number(gId)] || "",
       requirements: groupsMap[Number(gId)],
     }));
 

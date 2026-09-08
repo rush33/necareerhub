@@ -132,11 +132,13 @@ export async function createJobPosting(
 
     parsedCriteria.data.forEach((group, groupIdx) => {
       const groupId = groupIdx + 1;
+      const roleName = group.role_name?.trim() || null;
 
       group.requirements.forEach((req) => {
         criteriaInsertRows.push({
           job_id: jobId,
           group_id: groupId,
+          role_name: roleName,
           qualification_level_id: req.qualification_level_id,
           degree_id: req.degree_id || null,
           specialization_id: req.specialization_id || null,
@@ -148,7 +150,7 @@ export async function createJobPosting(
     });
 
     if (criteriaInsertRows.length > 0) {
-      const { error: criteriaError } = await supabaseAdmin
+      const { error: criteriaError } = await (supabaseAdmin as any)
         .from("job_eligibility_criteria")
         .insert(criteriaInsertRows);
 

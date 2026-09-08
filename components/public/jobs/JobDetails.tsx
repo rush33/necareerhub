@@ -84,6 +84,7 @@ const JobDetails = ({ job, isLoggedIn }: JobDetailsProps) => {
             departmentName={job.departmentName}
             lastDate={job.lastDate}
             overview={job.overview}
+            roleName={job.roleName}
             salaryMax={job.salaryMax ?? undefined}
             salaryMin={job.salaryMin ?? undefined}
             title={job.title}

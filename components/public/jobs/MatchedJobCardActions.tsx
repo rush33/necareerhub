@@ -11,6 +11,7 @@ type MatchedJobCardActionsProps = {
   jobId: string;
   saved: boolean;
   slug: string;
+  roleName?: string | null;
 };
 
 export default function MatchedJobCardActions({
@@ -18,12 +19,17 @@ export default function MatchedJobCardActions({
   jobId,
   saved,
   slug,
+  roleName,
 }: MatchedJobCardActionsProps) {
   const { isSaved, loading, toggleSave } = useJobSaveState({
     isLoggedIn,
     jobId,
     saved,
   });
+
+  const detailHref = roleName?.trim()
+    ? `/job/${slug}?role=${encodeURIComponent(roleName.trim())}`
+    : `/job/${slug}`;
 
   return (
     <div className="mt-2.5 grid grid-cols-2 gap-2">
@@ -43,7 +49,7 @@ export default function MatchedJobCardActions({
         className="h-8.5 w-full rounded-2xl text-sm font-medium shadow-[0_3px_8px_rgba(157,49,189,0.14)] dark:shadow-[0_3px_8px_rgba(231,156,255,0.16)]"
         color="primary"
         endContent={<LuArrowRight />}
-        href={`/job/${slug}`}
+        href={detailHref}
       >
         View Details
       </Button>

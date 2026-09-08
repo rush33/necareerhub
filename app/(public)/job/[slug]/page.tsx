@@ -55,8 +55,13 @@ export async function generateMetadata({
   };
 }
 
-export default async function JobDetailPage({ params }: JobPageProps) {
+export default async function JobDetailPage({
+  params,
+  searchParams,
+}: JobPageProps) {
   const { slug } = await params;
+  const searchParamsResolved = searchParams ? await searchParams : undefined;
+  const roleName = searchParamsResolved?.role || undefined;
 
   const job = await getJob(slug);
 
@@ -139,7 +144,10 @@ export default async function JobDetailPage({ params }: JobPageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         type="application/ld+json"
       />
-      <JobDetails isLoggedIn={false} job={{ ...job, isSaved: false }} />
+      <JobDetails
+        isLoggedIn={false}
+        job={{ ...job, roleName, isSaved: false }}
+      />
       <div className="mt-5 md:mb-10 min-h-[280px] w-full block overflow-hidden">
         <AdBanner key={`${slug}-bottom`} />
       </div>

@@ -9,7 +9,7 @@ import NotFound from "@/components/public/not-found/NotFound";
 import JobsLayoutClient from "@/components/public/jobs/JobsLayoutClient";
 import JobsLayoutSkeleton from "@/components/skeleton-loaders/JobsLayoutSkeleton";
 import BrowseByStates from "@/components/public/brose-states/BrowseByStates";
-import { getStateName } from "@/utils/helpers";
+import { getStateIdFromSlug, getStateName } from "@/utils/helpers";
 import { STATES_SLUGS } from "@/lib/constants/states";
 import BrowseByStateQualification from "@/components/public/browse-state-qualification/BrowseByStateQualification";
 import StickyAlertsBanner from "@/components/public/jobs/StickyAlertsBanner";
@@ -74,6 +74,7 @@ export default async function StateJobsPage({ params }: StatePageProps) {
   if (!stateObj) return <NotFound label="State" />;
 
   const stateName = getStateName(state) ?? "";
+  const stateId = getStateIdFromSlug(state);
   const searchParams = { state };
 
   // Fetch paginated job listings
@@ -103,11 +104,15 @@ export default async function StateJobsPage({ params }: StatePageProps) {
       : null;
 
   // Fetch minimal data required for snapshot stats info
-  const { data: snapshotJobs } = await supabaseAdmin
+  const { data: snapshotJobs, error: snapshotError } = await supabaseAdmin
     .from("jobs")
     .select("title, last_date")
     .eq("is_active", true)
-    .or(`state.eq.${state},state.eq.all`);
+    .or(`state_id.eq.${stateId},state_id.is.null`);
+
+  if (snapshotError) {
+    console.error("[StateIntro] Failed to load state snapshot:", snapshotError);
+  }
 
   const activeJobs = snapshotJobs || [];
 
@@ -190,7 +195,7 @@ export default async function StateJobsPage({ params }: StatePageProps) {
         >
           <JobsResultClient
             baseSearchParams={searchParams}
-            currentState={state}
+            currentState={stateName}
             initialData={{
               jobs,
               expiringJobs: [],

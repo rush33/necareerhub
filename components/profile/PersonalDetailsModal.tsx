@@ -49,9 +49,7 @@ export default function PersonalDetailsModal({
       setEditName(profile.name ?? "");
       setEditDob(profile.date_of_birth ?? "");
       setEditCategory(profile.category_id ? String(profile.category_id) : "");
-      setEditState(
-        profile.domicile_state_id ? String(profile.domicile_state_id) : "",
-      );
+      setEditState(profile.state_id ? String(profile.state_id) : "");
       setErrorMsg("");
     }
   }, [isOpen, profile]);
@@ -87,7 +85,7 @@ export default function PersonalDetailsModal({
           name: editName.trim(),
           date_of_birth: editDob,
           category_id: Number(editCategory),
-          domicile_state_id: Number(editState),
+          state_id: Number(editState),
           updated_at: new Date().toISOString(),
         });
 
@@ -99,7 +97,7 @@ export default function PersonalDetailsModal({
             name: editName.trim(),
             date_of_birth: editDob,
             category_id: Number(editCategory),
-            domicile_state_id: Number(editState),
+            state_id: Number(editState),
           });
           onClose();
         }

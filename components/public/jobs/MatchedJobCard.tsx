@@ -18,6 +18,10 @@ export default function MatchedJobCard({
   salary,
 }: MatchedJobCardProps) {
   const formattedDate = formatDate(job.lastDate);
+  const showRoleName = Boolean(
+    job.roleName?.trim() &&
+      job.roleName.trim().toLowerCase() !== job.title.trim().toLowerCase(),
+  );
 
   return (
     <Card
@@ -70,6 +74,7 @@ export default function MatchedJobCard({
         <MatchedJobCardActions
           isLoggedIn={job.isLoggedIn}
           jobId={job.id}
+          roleName={job.roleName}
           saved={job.isSaved}
           slug={job.slug}
         />

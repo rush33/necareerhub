@@ -60,7 +60,7 @@ export async function deleteJobPosting(jobId: string) {
   }
 
   // Delete from job_eligibility_criteria
-  const { error: criteriaError } = await supabaseAdmin
+  const { error: criteriaError } = await (supabaseAdmin as any)
     .from("job_eligibility_criteria")
     .delete()
     .eq("job_id", jobId);
@@ -220,7 +220,7 @@ export async function updateJobPosting(
     };
   }
 
-  const { error: deleteCriteriaError } = await supabaseAdmin
+  const { error: deleteCriteriaError } = await (supabaseAdmin as any)
     .from("job_eligibility_criteria")
     .delete()
     .eq("job_id", jobId);
@@ -238,11 +238,13 @@ export async function updateJobPosting(
 
     parsedCriteria.data.forEach((group, groupIdx) => {
       const groupId = groupIdx + 1;
+      const roleName = group.role_name?.trim() || null;
 
       group.requirements.forEach((req) => {
         criteriaInsertRows.push({
           job_id: jobId,
           group_id: groupId,
+          role_name: roleName,
           qualification_level_id: req.qualification_level_id,
           degree_id: req.degree_id || null,
           specialization_id: req.specialization_id || null,
@@ -254,7 +256,7 @@ export async function updateJobPosting(
     });
 
     if (criteriaInsertRows.length > 0) {
-      const { error: criteriaError } = await supabaseAdmin
+      const { error: criteriaError } = await (supabaseAdmin as any)
         .from("job_eligibility_criteria")
         .insert(criteriaInsertRows);
 

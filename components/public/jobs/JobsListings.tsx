@@ -7,7 +7,7 @@ import { loadMoreJobs } from "@/app/(public)/actions";
 import { createClient } from "@/lib/supabase/client";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { QUALIFICATIONS } from "@/lib/constants/qualifications";
-import { getStateName } from "@/utils/helpers";
+import { getStateName, normalizeString } from "@/utils/helpers";
 
 import { ExpiringJobsSection } from "./ExpiringJobsSection";
 import { MainJobsSection } from "./MainJobsSection";
@@ -127,8 +127,17 @@ const JobsListings = ({
   };
 
   const splitState = currentState ?? searchParams.state ?? "";
-  const stateJobs = currentJobs.filter((job) => job.state === splitState);
-  const allIndiaJobs = currentJobs.filter((job) => job.state === "all");
+  const normalizedSplitState = normalizeString(splitState);
+  const stateJobs = currentJobs.filter(
+    (job) => normalizeString(job.state) === normalizedSplitState,
+  );
+  const allIndiaJobs = currentJobs.filter(
+    (job) =>
+      normalizeString(job.state) === "allindia" ||
+      normalizeString(job.state) === "all",
+  );
+  const isStatePage =
+    viewMode !== "home" && (viewMode === "state" || Boolean(currentState));
 
   return (
     <main className="lg:col-span-3 space-y-6">
@@ -151,7 +160,7 @@ const JobsListings = ({
         </>
       )}
 
-      {viewMode === "state" && (
+      {isStatePage && (
         <>
           {stateJobs.length > 0 && (
             <MainJobsSection

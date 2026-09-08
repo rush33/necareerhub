@@ -36,7 +36,7 @@ export default function ProfileForm() {
 
       const { data: profileData, error: profileError } = await supabase
         .from("profiles")
-        .select("name, domicile_state_id")
+        .select("name, state_id")
         .eq("id", user.id)
         .maybeSingle();
 
@@ -44,8 +44,8 @@ export default function ProfileForm() {
         if (profileData.name) {
           setNameDefault(profileData.name);
         }
-        if (profileData.domicile_state_id) {
-          setSelectedStateId(profileData.domicile_state_id.toString());
+        if (profileData.state_id) {
+          setSelectedStateId(profileData.state_id.toString());
         }
       }
 

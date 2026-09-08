@@ -102,6 +102,15 @@ export default function SwipeJobCard({
               <h2 className="line-clamp-2 text-xl font-black leading-tight tracking-[-0.03em] text-slate-900 dark:text-white">
                 {card.title}
               </h2>
+              {Boolean(
+                card.roleName?.trim() &&
+                  card.roleName.trim().toLowerCase() !==
+                    card.title.trim().toLowerCase(),
+              ) && (
+                <p className="mt-1 line-clamp-1 text-xs font-bold text-purple-600 dark:text-purple-300">
+                  Eligible for: {card.roleName}
+                </p>
+              )}
               <p className="mt-1 line-clamp-1 text-sm font-semibold text-slate-500 dark:text-slate-300">
                 {card.company}
               </p>

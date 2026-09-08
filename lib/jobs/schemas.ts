@@ -60,6 +60,7 @@ export const EligibilityRequirementSchema = z.object({
 
 export const EligibilityGroupSchema = z.object({
   id: z.string().optional(),
+  role_name: z.string().trim().optional().nullable(),
   requirements: z
     .array(EligibilityRequirementSchema)
     .min(1, "Each group must have at least one qualification requirement"),

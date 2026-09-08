@@ -35,7 +35,7 @@ export async function saveProfile(formData: FormData): Promise<ActionResult> {
       id: user.id,
       email: user.email!,
       name,
-      domicile_state_id: parsedStateId,
+      state_id: parsedStateId,
       updated_at: new Date().toISOString(),
     });
 

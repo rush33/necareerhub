@@ -12,7 +12,6 @@ import { mapToJobCardWithAuth } from "@/lib/jobs/mappers";
 import { DbJobCardRow } from "@/types/db";
 import { STATES } from "@/lib/constants/states";
 import { TELEGRAM_LINK, WHATSAPP_LINK } from "@/lib/constants/constants";
-import { getStateName, getStateNameFromId } from "@/utils/helpers";
 
 export const metadata: Metadata = {
   title: "Jobs For You",
@@ -27,6 +26,7 @@ export default async function JobsForYouPage() {
     id: string;
     total_relevance_score: number;
     match_tier?: number | null;
+    role_name?: string | null;
   };
 
   const supabase = await createServerSupabaseClient();
@@ -48,7 +48,7 @@ export default async function JobsForYouPage() {
 
   const profile = profileResult?.data;
   const userName = profile?.name || user.email?.split("@")[0] || "Candidate";
-  const userState = STATES.find((s) => s.id === profile?.domicile_state_id);
+  const userState = STATES.find((s) => s.id === profile?.state_id);
 
   const { data: matchedRows, error: rpcError } = rpcResult;
   const matchedRowsTyped = (matchedRows ?? []) as PersonalisedJobRow[];
@@ -101,13 +101,13 @@ export default async function JobsForYouPage() {
             >
               Browse All Jobs
             </Button>
-            {/* {profile?.domicile_state_id ? (
+            {/* {profile?.state_id ? (
               <Button
                 as="a"
                 className="bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-white/[0.05] dark:hover:bg-white/[0.1] dark:text-[#efeaff] font-bold rounded-2xl px-6 py-3 transition-all duration-200"
                 href="/"
               >
-                Browse {getStateNameFromId(profile?.domicile_state_id)} Jobs
+                Browse {getStateNameFromId(profile?.state_id)} Jobs
               </Button>
             ) : (
               <Button
@@ -198,8 +198,13 @@ export default async function JobsForYouPage() {
         salary = `₹${salaryMin.toLocaleString("en-IN")}`;
       }
 
+      const roleName = scoreRow?.role_name || undefined;
+
       return {
-        jobCardProps: mapToJobCardWithAuth(j, { isLoggedIn: true }),
+        jobCardProps: {
+          ...mapToJobCardWithAuth(j, { isLoggedIn: true }),
+          roleName,
+        },
         score,
         salary,
       };
@@ -241,7 +246,7 @@ export default async function JobsForYouPage() {
             <h1 className="text-[1.875rem] md:text-[2.25rem] leading-tight font-bold tracking-tight text-slate-900 dark:text-white">
               Job Matches for{" "}
               <span className="text-[#9d31bd] dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-[#dca0f2] dark:to-[#f9d4ff]">
-                {userName}
+                {userName.split(" ")[0]}
               </span>
             </h1>
             <p className="text-slate-600 dark:text-slate-400 text-xs md:text-sm max-w-xl leading-relaxed">
