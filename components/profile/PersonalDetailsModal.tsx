@@ -1,3 +1,5 @@
+import type { PersonalDetailsModalProps } from "@/types/profile";
+
 import { useState, useTransition, useMemo, useEffect } from "react";
 import {
   Modal,
@@ -11,18 +13,6 @@ import { Button } from "@heroui/button";
 import { LuUser } from "react-icons/lu";
 
 import { createClient } from "@/lib/supabase/client";
-
-import { CategoryObj, StateObj } from "./types";
-
-interface PersonalDetailsModalProps {
-  isOpen: boolean;
-  onClose: () => void;
-  userId: string;
-  profile: any;
-  masterCategories: CategoryObj[];
-  masterStates: StateObj[];
-  onSuccess: (updatedProfile: any) => void;
-}
 
 export default function PersonalDetailsModal({
   isOpen,

@@ -1,12 +1,8 @@
 "use client";
 
-import { LuHeart } from "react-icons/lu";
+import type { SwipeActionButtonsProps } from "@/types/onboarding";
 
-type SwipeActionButtonsProps = {
-  isAnimatingAway: boolean;
-  onPass: () => void;
-  onApply: () => void;
-};
+import { LuHeart } from "react-icons/lu";
 
 export default function SwipeActionButtons({
   isAnimatingAway,

@@ -1,14 +1,13 @@
 "use client";
 
+import type { FeedbackActionState } from "@/types/actions";
+
 import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
 import { Button } from "@heroui/button";
 import { Input, Textarea } from "@heroui/input";
 
-import {
-  submitFeedback,
-  type FeedbackActionState,
-} from "@/app/(public)/feedback/actions";
+import { submitFeedback } from "@/app/(public)/feedback/actions";
 
 const initialState: FeedbackActionState = {};
 

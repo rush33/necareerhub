@@ -1,4 +1,4 @@
-import type { FinishJobCard } from "./types";
+import type { FinishJobCard } from "@/types/onboarding";
 
 import { redirect } from "next/navigation";
 

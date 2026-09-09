@@ -1,4 +1,4 @@
-import { Database } from "@/database.types";
+import { Database } from "@/types/database.types";
 
 export type AdvertisementsJson =
   Database["public"]["Tables"]["jobs"]["Row"]["advertisement_url"];

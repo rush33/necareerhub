@@ -1,10 +1,9 @@
-import { ReactNode } from "react";
-import { LuChevronRight } from "react-icons/lu";
+import type {
+  ProfileRowButtonProps,
+  ProfileSectionProps,
+} from "@/types/profile";
 
-interface ProfileSectionProps {
-  title: string;
-  children: ReactNode;
-}
+import { LuChevronRight } from "react-icons/lu";
 
 export function ProfileSection({ title, children }: ProfileSectionProps) {
   return (
@@ -21,13 +20,6 @@ export function ProfileSection({ title, children }: ProfileSectionProps) {
       </div>
     </div>
   );
-}
-
-interface ProfileRowButtonProps {
-  label: string;
-  value: string;
-  onClick: () => void;
-  badge?: ReactNode;
 }
 
 export function ProfileRowButton({

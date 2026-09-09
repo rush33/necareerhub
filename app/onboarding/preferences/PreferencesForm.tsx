@@ -1,5 +1,7 @@
 "use client";
 
+import type { SectorOption } from "@/types/onboarding";
+
 import { useEffect, useState, useTransition } from "react";
 import { Skeleton } from "@heroui/skeleton";
 import {
@@ -24,12 +26,6 @@ import OnboardingBottomBar from "@/components/onboarding/OnboardingBottomBar";
 import { createClient } from "@/lib/supabase/client";
 
 import { savePreferences } from "./actions";
-
-type SectorOption = {
-  id: number;
-  legacy_key: string;
-  name: string;
-};
 
 const CATEGORY_ICONS: Record<
   string,

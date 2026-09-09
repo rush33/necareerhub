@@ -1,10 +1,7 @@
+import type { ProfileCompletenessCardProps } from "@/types/profile";
+
 import { motion } from "framer-motion";
 import { Button } from "@heroui/button";
-
-interface ProfileCompletenessCardProps {
-  completeness: number;
-  onFinishProfile: () => void;
-}
 
 export default function ProfileCompletenessCard({
   completeness,

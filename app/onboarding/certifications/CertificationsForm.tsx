@@ -1,6 +1,8 @@
 /* eslint-disable @next/next/no-html-link-for-pages */
 "use client";
 
+import type { CertificationOption } from "@/types/onboarding";
+
 import { useEffect, useState, useTransition } from "react";
 import { Skeleton } from "@heroui/skeleton";
 import { motion } from "framer-motion";
@@ -9,11 +11,6 @@ import OnboardingBottomBar from "@/components/onboarding/OnboardingBottomBar";
 import { createClient } from "@/lib/supabase/client";
 
 import { saveCertifications } from "./actions";
-
-type CertificationOption = {
-  id: number;
-  name: string;
-};
 
 export default function CertificationsForm() {
   const [certifications, setCertifications] = useState<CertificationOption[]>(

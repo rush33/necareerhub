@@ -1,6 +1,6 @@
 "use client";
 
-import type { FinishJobCard } from "./types";
+import type { FinishClientProps, FinishJobCard } from "@/types/onboarding";
 
 import { useMemo, useState, useTransition } from "react";
 import {
@@ -17,10 +17,6 @@ import OnboardingBottomBar from "@/components/onboarding/OnboardingBottomBar";
 import EmptyFinishState from "./EmptyFinishState";
 import SwipeActionButtons from "./SwipeActionButtons";
 import SwipeJobCard from "./SwipeJobCard";
-
-interface FinishClientProps {
-  initialCards: FinishJobCard[];
-}
 
 const SWIPE_THRESHOLD = 110;
 

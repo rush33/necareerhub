@@ -18,7 +18,7 @@ import {
   SectorObj,
   FunctionalAreaObj,
   UserQualInput,
-} from "@/components/profile/types";
+} from "@/types/profile";
 import {
   ProfileSection,
   ProfileRowButton,

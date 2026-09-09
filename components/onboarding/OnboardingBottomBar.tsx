@@ -1,24 +1,10 @@
 "use client";
 
+import type { OnboardingBottomBarProps } from "@/types/onboarding";
+
 import { Button } from "@heroui/button";
 import { LuArrowLeft } from "react-icons/lu";
 import clsx from "clsx";
-
-interface OnboardingBottomBarProps {
-  onBackClick?: () => void;
-  backHref?: string;
-  nextHref?: string;
-  nextText?: string; // e.g. "Continue", "Finish", "See My Jobs", "Build My Profile"
-  isDisabled?: boolean;
-  isLoading?: boolean;
-  isSubmit?: boolean; // if true, renders type="submit"
-  isFullWidth?: boolean; // if true, next button spans full width (like finish screen)
-  isCentered?: boolean; // if true, next button is centered (like profile and welcome screen)
-  nextSubText?: string; // optional subtext below centered button (e.g. "Takes 2 minutes.")
-  onNextClick?: (e: React.MouseEvent<any>) => void;
-  isCompact?: boolean;
-  bottomOffsetClass?: string;
-}
 
 const NEXT_BUTTON_STYLE =
   "bg-primary text-white dark:text-[#120e24] shadow-[0_10px_30px_rgba(157,49,189,0.3)] dark:shadow-[0_0_40px_rgba(231,156,255,0.35)]";

@@ -5,6 +5,7 @@ import {
   JobDetails,
   JobSearchParams,
   ReelWithJob,
+  ViewMode,
 } from "@/types/job";
 import { DbReelJobRow } from "@/types/db";
 
@@ -13,8 +14,6 @@ import { createPublicServerClient } from "../supabase/public-server";
 
 import { queryExpiringJobs, queryJobs, queryJobsFromReels } from "./queryJobs";
 import { mapJobDetails, mapToJobCardWithAuth } from "./mappers";
-
-export type ViewMode = "home" | "state" | "filtered";
 
 export async function fetchJobs(
   params: JobSearchParams,

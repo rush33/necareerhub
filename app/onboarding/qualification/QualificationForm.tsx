@@ -1,5 +1,14 @@
 "use client";
 
+import type {
+  FormQualification,
+  MasterDegree,
+  MasterLevel,
+  MasterSpecialization,
+  SaveQualificationInput,
+  SpecializationFieldConfig,
+} from "@/types/onboarding";
+
 import { useEffect, useMemo, useState, useTransition } from "react";
 import { Button } from "@heroui/button";
 import {
@@ -17,37 +26,7 @@ import AutocompleteField from "@/components/heroui/AutocompleteField";
 import OnboardingBottomBar from "@/components/onboarding/OnboardingBottomBar";
 import { createClient } from "@/lib/supabase/client";
 
-import { saveQualifications, SaveQualificationInput } from "./actions";
-
-type FormQualification = {
-  id: string;
-  levelId: string;
-  degreeId: string;
-  specializationId: string;
-};
-
-type MasterLevel = {
-  id: number;
-  name: string;
-};
-
-type MasterDegree = {
-  id: number;
-  name: string;
-  qualification_level_id: number;
-};
-
-type MasterSpecialization = {
-  id: number;
-  name: string;
-  degree_id: number | null;
-};
-
-type SpecializationFieldConfig = {
-  label: string;
-  placeholder: string;
-  isDisabled: boolean;
-};
+import { saveQualifications } from "./actions";
 
 function normalizeText(value: string) {
   return value
@@ -522,8 +501,6 @@ export default function QualificationForm() {
 
       <Modal
         backdrop="blur"
-        placement="center"
-        size="sm"
         classNames={{
           base: [
             "bg-white dark:bg-[#0f0b26]",
@@ -551,6 +528,8 @@ export default function QualificationForm() {
           ],
         }}
         isOpen={isConfirmOpen}
+        placement="center"
+        size="sm"
         onOpenChange={setIsConfirmOpen}
       >
         <ModalContent>

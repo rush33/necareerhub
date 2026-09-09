@@ -1,29 +1,8 @@
 "use client";
 
-import type { FinishJobCard } from "./types";
+import type { SwipeJobCardProps } from "@/types/onboarding";
 
-import {
-  motion,
-  type LegacyAnimationControls,
-  type MotionStyle,
-  type PanInfo,
-  type TargetAndTransition,
-} from "framer-motion";
-
-type SwipeJobCardProps = {
-  card: FinishJobCard;
-  isTop: boolean;
-  isAnimatingAway: boolean;
-  index: number;
-  style?: MotionStyle;
-  animate?: LegacyAnimationControls | TargetAndTransition;
-  applyOpacity?: MotionStyle["opacity"];
-  passOpacity?: MotionStyle["opacity"];
-  onDragEnd?: (
-    event: MouseEvent | TouchEvent | PointerEvent,
-    info: PanInfo,
-  ) => void;
-};
+import { motion } from "framer-motion";
 
 export default function SwipeJobCard({
   card,

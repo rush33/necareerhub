@@ -1,9 +1,4 @@
-export interface StateCopyDetail {
-  trendingIntro: string;
-  recruitmentBodies: string[];
-  majorRecruitersSummary: string;
-  upcomingJobs: string;
-}
+import type { QualificationCopyDetail, StateCopyDetail } from "@/types/content";
 
 export const STATE_COPY_DATA: Record<string, StateCopyDetail> = {
   assam: {
@@ -130,11 +125,6 @@ export const STATE_COPY_DATA: Record<string, StateCopyDetail> = {
       "**Upcoming Recruitments:** Upcoming vacancies are expected through **SPSC administrative recruitments**, **forest & environment** departments, plus technical and clerical services.",
   },
 };
-
-export interface QualificationCopyDetail {
-  shortIntro: string;
-  keyInsights: string[];
-}
 
 export const QUALIFICATION_COPY_DATA: Record<string, QualificationCopyDetail> =
   {

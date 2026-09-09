@@ -1,3 +1,5 @@
+import type { AlertsModalProps } from "@/types/profile";
+
 import { useState, useTransition, useMemo, useEffect } from "react";
 import {
   Modal,
@@ -11,14 +13,6 @@ import { Input } from "@heroui/input";
 import { LuPhone } from "react-icons/lu";
 
 import { createClient } from "@/lib/supabase/client";
-
-interface AlertsModalProps {
-  isOpen: boolean;
-  onClose: () => void;
-  userId: string;
-  profile: any;
-  onSuccess: (updatedProfile: any) => void;
-}
 
 export default function AlertsModal({
   isOpen,

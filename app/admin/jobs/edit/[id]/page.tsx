@@ -13,6 +13,7 @@ import {
 } from "@/lib/jobs/master";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { STATES } from "@/lib/constants/states";
+import { GroupCriteria } from "@/types/job";
 
 interface EditJobPageProps {
   params: Promise<{
@@ -20,13 +21,17 @@ interface EditJobPageProps {
   }>;
 }
 
-function formatToDateTimeLocal(dateString: string | null | undefined): string | null {
+function formatToDateTimeLocal(
+  dateString: string | null | undefined,
+): string | null {
   if (!dateString) return null;
   try {
     const d = new Date(dateString);
+
     if (isNaN(d.getTime())) return null;
     const tzOffset = 5.5 * 60 * 60 * 1000; // India Standard Time (UTC+5:30) offset
     const localTime = new Date(d.getTime() + tzOffset);
+
     return localTime.toISOString().slice(0, 16);
   } catch {
     return null;
@@ -49,7 +54,7 @@ export default async function EditJobPage({ params }: EditJobPageProps) {
   }
 
   // Fetch eligibility criteria for this job
-  const { data: criteriaRows, error: criteriaError } = await (supabase as any)
+  const { data: criteriaRows, error: criteriaError } = await supabase
     .from("job_eligibility_criteria")
     .select("*")
     .eq("job_id", id);
@@ -59,21 +64,33 @@ export default async function EditJobPage({ params }: EditJobPageProps) {
   }
 
   // Group eligibility criteria by group_id
-  const groupsMap: Record<number, any[]> = {};
+  const groupsMap: Record<number, GroupCriteria[]> = {};
   const groupRoleMap: Record<number, string> = {};
+
   (criteriaRows || []).forEach((row) => {
     const gId = row.group_id;
+
     if (!groupsMap[gId]) {
       groupsMap[gId] = [];
       groupRoleMap[gId] = row.role_name || "";
     }
     groupsMap[gId].push({
-      qualification_level_id: row.qualification_level_id ? String(row.qualification_level_id) : "",
+      qualification_level_id: row.qualification_level_id
+        ? String(row.qualification_level_id)
+        : "",
       degree_id: row.degree_id ? String(row.degree_id) : "",
-      specialization_id: row.specialization_id ? String(row.specialization_id) : "",
-      functional_area_id: row.functional_area_id ? String(row.functional_area_id) : "",
-      exp_years_required: row.exp_years_required ? String(row.exp_years_required) : "0",
-      required_certification_ids: (row.required_certification_ids || []).map(String),
+      specialization_id: row.specialization_id
+        ? String(row.specialization_id)
+        : "",
+      functional_area_id: row.functional_area_id
+        ? String(row.functional_area_id)
+        : "",
+      exp_years_required: row.exp_years_required
+        ? String(row.exp_years_required)
+        : "0",
+      required_certification_ids: (row.required_certification_ids || []).map(
+        String,
+      ),
     });
   });
 
@@ -146,11 +163,11 @@ export default async function EditJobPage({ params }: EditJobPageProps) {
         degrees={degrees}
         departmentOptions={departments}
         functionalAreas={functionalAreas}
+        initialValues={initialValues}
+        jobId={id}
         qualificationLevels={qualificationLevels}
         sectors={sectors}
         specializations={specializations}
-        jobId={id}
-        initialValues={initialValues}
       />
     </div>
   );

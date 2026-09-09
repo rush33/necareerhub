@@ -1,3 +1,5 @@
+import type { PreferencesModalProps } from "@/types/profile";
+
 import { useState, useTransition, useMemo, useEffect } from "react";
 import {
   Modal,
@@ -13,19 +15,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import { LuSettings, LuCheck } from "react-icons/lu";
 
 import { createClient } from "@/lib/supabase/client";
-
-import { SectorObj, FunctionalAreaObj } from "./types";
-
-interface PreferencesModalProps {
-  isOpen: boolean;
-  onClose: () => void;
-  userId: string;
-  preferences: any;
-  experience: any;
-  masterSectors: SectorObj[];
-  masterFunctionalAreas: FunctionalAreaObj[];
-  onSuccess: (updatedPrefs: any, updatedExp: any) => void;
-}
 
 export default function PreferencesModal({
   isOpen,

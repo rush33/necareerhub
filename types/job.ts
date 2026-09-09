@@ -206,3 +206,29 @@ export type Cursor = {
   state?: string;
   excludeIds?: string[];
 };
+
+export interface JobEligibilityCriteria {
+  id: string;
+  job_id: string;
+  group_id: number;
+  qualification_level_id: number;
+  degree_id: number | null;
+  specialization_id: number | null;
+  functional_area_id: number | null;
+  exp_years_required: number;
+  required_certification_ids: number[];
+  created_at: string;
+  updated_at: string;
+  role_name: string | null;
+}
+
+export type GroupCriteria = {
+  qualification_level_id: string;
+  degree_id: string;
+  specialization_id: string;
+  functional_area_id: string;
+  exp_years_required: string;
+  required_certification_ids: string[];
+};
+
+export type ViewMode = "home" | "state" | "filtered";

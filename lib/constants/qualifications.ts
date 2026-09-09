@@ -1,3 +1,5 @@
+import type { OnboardingQualificationOption } from "@/types/content";
+
 import { QualificationOption } from "@/types/inputfields";
 
 export const QUALIFICATIONS: QualificationOption[] = [
@@ -12,13 +14,6 @@ export const QUALIFICATIONS: QualificationOption[] = [
   { label: "Engineering", value: "engineering", rank: 45 },
   { label: "Medical", value: "medical", rank: 55 },
 ];
-
-export type OnboardingQualificationOption = {
-  id: number;
-  name: string;
-  title: string;
-  subtitle: string;
-};
 
 export const ONBOARDING_QUALIFICATIONS: OnboardingQualificationOption[] = [
   { id: 1, name: "Schooling", title: "10th", subtitle: "MATRICULATION" },

@@ -1,10 +1,6 @@
-import { useRouter } from "next/navigation";
+import type { ProfileStatsProps } from "@/types/profile";
 
-interface ProfileStatsProps {
-  matchedJobsCount: number;
-  savedJobsCount: number;
-  examsTrackedCount: number;
-}
+import { useRouter } from "next/navigation";
 
 export default function ProfileStats({
   matchedJobsCount,

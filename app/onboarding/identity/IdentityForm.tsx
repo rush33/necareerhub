@@ -1,5 +1,7 @@
 "use client";
 
+import type { CategoryOption, DobState } from "@/types/onboarding";
+
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import clsx from "clsx";
@@ -11,17 +13,6 @@ import OnboardingBottomBar from "@/components/onboarding/OnboardingBottomBar";
 import { createClient } from "@/lib/supabase/client";
 
 import { saveIdentity } from "./actions";
-
-type CategoryOption = {
-  id: number;
-  name: string;
-};
-
-type DobState = {
-  dd: string;
-  mm: string;
-  yyyy: string;
-};
 
 const DOB_INPUT_CLASSNAMES = {
   inputWrapper:

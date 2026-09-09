@@ -1,6 +1,6 @@
 import { SupabaseClient } from "@supabase/supabase-js";
 
-import { Database } from "@/database.types";
+import { Database } from "@/types/database.types";
 import { Cursor, JobCardProps, JobSearchParams } from "@/types/job";
 import { DbJobCardRow } from "@/types/db";
 import { getStateIdFromSlug } from "@/utils/helpers";

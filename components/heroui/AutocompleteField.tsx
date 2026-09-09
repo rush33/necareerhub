@@ -1,23 +1,10 @@
 "use client";
 
+import type { AutocompleteFieldProps } from "@/types/ui";
+
 import { Autocomplete, AutocompleteItem } from "@heroui/autocomplete";
+
 import { normalizeString } from "@/utils/helpers";
-
-export type AutocompleteOption = {
-  value: string;
-  label: string;
-};
-
-type AutocompleteFieldProps = {
-  /** Placeholder shown inside the input when nothing is selected. */
-  placeholder: string;
-  options: AutocompleteOption[];
-  selectedValue: string;
-  onSelectionChange: (value: string) => void;
-  isDisabled?: boolean;
-  /** aria-label for accessibility */
-  label: string;
-};
 
 /**
  * Searchable autocomplete styled to match the onboarding underline aesthetic.
@@ -38,7 +25,6 @@ const AutocompleteField = ({
   return (
     <Autocomplete
       aria-label={label}
-      defaultFilter={customFilter}
       classNames={{
         base: "w-full",
         listboxWrapper: "max-h-[280px]",
@@ -47,6 +33,7 @@ const AutocompleteField = ({
         popoverContent:
           "bg-white dark:bg-[#1a1728] border border-slate-200 dark:border-white/10 rounded-xl shadow-lg",
       }}
+      defaultFilter={customFilter}
       inputProps={{
         classNames: {
           base: "w-full",
@@ -73,8 +60,8 @@ const AutocompleteField = ({
       {options.map((opt) => (
         <AutocompleteItem
           key={opt.value}
-          textValue={opt.label}
           classNames={{ title: "text-sm md:text-base" }}
+          textValue={opt.label}
         >
           {opt.label}
         </AutocompleteItem>

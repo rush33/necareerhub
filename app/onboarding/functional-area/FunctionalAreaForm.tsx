@@ -1,5 +1,7 @@
 "use client";
 
+import type { FunctionalAreaOption } from "@/types/onboarding";
+
 import { useEffect, useState, useTransition } from "react";
 import { Input } from "@heroui/input";
 import { Skeleton } from "@heroui/skeleton";
@@ -10,11 +12,6 @@ import AutocompleteField from "@/components/heroui/AutocompleteField";
 import { createClient } from "@/lib/supabase/client";
 
 import { saveFunctionalArea } from "./actions";
-
-type FunctionalAreaOption = {
-  id: number;
-  name: string;
-};
 
 export default function FunctionalAreaForm() {
   const [functionalAreas, setFunctionalAreas] = useState<

@@ -3,16 +3,7 @@
 import { headers } from "next/headers";
 
 import { createServerSupabaseClient } from "@/lib/supabase/server";
-
-export type FeedbackActionState = {
-  error?: string;
-  success?: string;
-  formValues?: {
-    name?: string;
-    email?: string;
-    message?: string;
-  };
-};
+import type { FeedbackActionState } from "@/types/actions";
 
 function cleanValue(value: FormDataEntryValue | null) {
   return typeof value === "string" ? value.trim() : "";

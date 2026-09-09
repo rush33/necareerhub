@@ -11,27 +11,7 @@ import { Divider } from "@heroui/divider";
 import { LuGraduationCap, LuPlus, LuTrash2, LuCheck } from "react-icons/lu";
 
 import { createClient } from "@/lib/supabase/client";
-
-import {
-  UserQualInput,
-  LevelObj,
-  DegreeObj,
-  SpecializationObj,
-  CertificationObj,
-} from "./types";
-
-interface EducationModalProps {
-  isOpen: boolean;
-  onClose: () => void;
-  userId: string;
-  profile: any;
-  qualifications: UserQualInput[];
-  masterLevels: LevelObj[];
-  masterDegrees: DegreeObj[];
-  masterSpecializations: SpecializationObj[];
-  masterCertifications: CertificationObj[];
-  onSuccess: (updatedQuals: UserQualInput[], updatedProfile: any) => void;
-}
+import { UserQualInput, EducationModalProps } from "@/types/profile";
 
 export default function EducationModal({
   isOpen,

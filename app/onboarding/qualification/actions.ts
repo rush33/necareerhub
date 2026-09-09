@@ -1,15 +1,10 @@
 "use server";
 
 import type { ActionResult } from "@/types/actions";
+import type { SaveQualificationInput } from "@/types/onboarding";
 
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
-
-export type SaveQualificationInput = {
-  qualification_level_id: number;
-  degree_id: number;
-  specialization_id: number | null;
-};
 
 export async function saveQualifications(
   qualificationsList: SaveQualificationInput[],
