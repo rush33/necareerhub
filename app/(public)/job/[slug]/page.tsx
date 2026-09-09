@@ -72,9 +72,6 @@ export default async function JobDetailPage({
   const expiryDate = job.lastDate
     ? new Date(job.lastDate).toISOString()
     : new Date("2099-12-31").toISOString();
-  const isPanIndia = job.state === "all";
-  const stateName = getStateName(job.state as StateKey) ?? job.state;
-  const mappedCredential = mapQualificationToGoogleEnum(job.minQualification);
   const cleanDescription = stripHtmlToText(job.description);
   const hasVisibleSalary = Boolean(job.salaryMin && job.salaryMax);
 
@@ -96,24 +93,6 @@ export default async function JobDetailPage({
       ...(job.sourceWebsite ? { sameAs: job.sourceWebsite } : {}),
       ...(job.departmentLogo ? { logo: job.departmentLogo } : {}),
     },
-    ...(isPanIndia
-      ? {
-          jobLocationType: "TELECOMMUTE",
-          applicantLocationRequirements: {
-            "@type": "Country",
-            name: "India",
-          },
-        }
-      : {
-          jobLocation: {
-            "@type": "Place",
-            address: {
-              "@type": "PostalAddress",
-              addressRegion: stateName,
-              addressCountry: "IN",
-            },
-          },
-        }),
     ...(hasVisibleSalary
       ? {
           baseSalary: {
@@ -125,14 +104,6 @@ export default async function JobDetailPage({
               maxValue: job.salaryMax,
               unitText: "MONTH",
             },
-          },
-        }
-      : {}),
-    ...(mappedCredential
-      ? {
-          educationRequirements: {
-            "@type": "EducationalOccupationalCredential",
-            credentialCategory: mappedCredential,
           },
         }
       : {}),

@@ -240,17 +240,17 @@ export type Database = {
           is_active: boolean;
           keywords: string[];
           last_date: string;
-          min_qualification: string;
-          min_qualification_rank: number;
+          min_qualification: string | null;
+          min_qualification_rank: number | null;
           overview: string;
           salary_max: number | null;
           salary_min: number | null;
           sector_id: number | null;
           slug: string;
           source_website: string;
-          state: string;
+          state: string | null;
           state_id: number | null;
-          sub_category: string;
+          sub_category: string | null;
           title: string;
         };
         Insert: {
@@ -267,17 +267,17 @@ export type Database = {
           is_active?: boolean;
           keywords: string[];
           last_date: string;
-          min_qualification: string;
-          min_qualification_rank: number;
+          min_qualification?: string | null;
+          min_qualification_rank?: number | null;
           overview: string;
           salary_max?: number | null;
           salary_min?: number | null;
           sector_id?: number | null;
           slug: string;
           source_website: string;
-          state: string;
+          state?: string | null;
           state_id?: number | null;
-          sub_category: string;
+          sub_category?: string | null;
           title: string;
         };
         Update: {
@@ -294,17 +294,17 @@ export type Database = {
           is_active?: boolean;
           keywords?: string[];
           last_date?: string;
-          min_qualification?: string;
-          min_qualification_rank?: number;
+          min_qualification?: string | null;
+          min_qualification_rank?: number | null;
           overview?: string;
           salary_max?: number | null;
           salary_min?: number | null;
           sector_id?: number | null;
           slug?: string;
           source_website?: string;
-          state?: string;
+          state?: string | null;
           state_id?: number | null;
-          sub_category?: string;
+          sub_category?: string | null;
           title?: string;
         };
         Relationships: [

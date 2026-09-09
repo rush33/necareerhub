@@ -144,9 +144,6 @@ export interface JobDetails {
   createdAt: string;
   departmentName: string;
   departmentLogo: string;
-  minQualification: string;
-  subCategory: string;
-  state: string;
   isSaved: boolean;
   salaryMax?: number | null;
   salaryMin?: number | null;
@@ -157,7 +154,6 @@ export type TelegramJob = {
   slug: string;
   title: string;
   state: string;
-  minQualification: string;
   departmentName: string;
   lastDate: string;
 };

@@ -8,7 +8,6 @@ export function formatTelegramPost(job: TelegramJob) {
 🔔 ${cleanJobTitle(job.title)}
 🏢 ${job.departmentName}
 📍 ${job.state}
-🎓 ${job.minQualification || "Check Notification"}
 📅 Last Date: ${formatDate(job.lastDate)}
 
 View Full Details & Apply Here 👇
