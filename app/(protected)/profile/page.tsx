@@ -8,6 +8,7 @@ import { LuPencil } from "react-icons/lu";
 
 import { createClient } from "@/lib/supabase/client";
 import { useAuth } from "@/components/auth/AuthProvider";
+import { useEligibleJobs } from "@/components/eligible-jobs/EligibleJobsProvider";
 import {
   StateObj,
   CategoryObj,
@@ -33,6 +34,7 @@ import AlertsModal from "@/components/profile/AlertsModal";
 export default function ProfilePage() {
   const router = useRouter();
   const { logout } = useAuth();
+  const { eligibleJobsCount } = useEligibleJobs();
   const supabase = useMemo(() => createClient(), []);
 
   // Fetching States
@@ -46,7 +48,6 @@ export default function ProfilePage() {
   const [preferences, setPreferences] = useState<any>(null);
 
   // Statistics
-  const [matchedJobsCount, setMatchedJobsCount] = useState(0);
   const [savedJobsCount, setSavedJobsCount] = useState(0);
   const [examsTrackedCount, setExamsTrackedCount] = useState(0);
 
@@ -94,7 +95,6 @@ export default function ProfilePage() {
           prefRes,
           savedCountRes,
           examsCountRes,
-          matchedRes,
           statesRes,
           categoriesRes,
           levelsRes,
@@ -127,7 +127,6 @@ export default function ProfilePage() {
             .from("notifications")
             .select("id", { count: "exact", head: true })
             .eq("user_id", user.id),
-          supabase.rpc("get_eligible_jobs_mvp", { p_user_id: user.id }),
           supabase.from("states").select("id, name").order("name"),
           supabase
             .from("master_category_reservations")
@@ -174,8 +173,6 @@ export default function ProfilePage() {
 
         setSavedJobsCount(savedCountRes.count ?? 0);
         setExamsTrackedCount(examsCountRes.count ?? 0);
-        setMatchedJobsCount(matchedRes.data ? matchedRes.data.length : 0);
-
         // Master lists
         if (statesRes.data) setMasterStates(statesRes.data);
         if (categoriesRes.data) setMasterCategories(categoriesRes.data);
@@ -395,7 +392,7 @@ export default function ProfilePage() {
       {/* Counters statistics Row */}
       <ProfileStats
         examsTrackedCount={examsTrackedCount}
-        matchedJobsCount={matchedJobsCount}
+        matchedJobsCount={eligibleJobsCount}
         savedJobsCount={savedJobsCount}
       />
 

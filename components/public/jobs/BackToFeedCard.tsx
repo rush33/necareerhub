@@ -6,56 +6,31 @@ import { Button } from "@heroui/button";
 import { Skeleton } from "@heroui/skeleton";
 import { LuLock } from "react-icons/lu";
 
+import { useEligibleJobs } from "@/components/eligible-jobs/EligibleJobsProvider";
 import { jobCard } from "@/components/heroui/primitives";
 import { useAuth } from "@/components/auth/AuthProvider";
-import { createPublicServerClient } from "@/lib/supabase/public-server";
 
 const BackToFeedCard = () => {
-  const { user, isAuthenticated } = useAuth();
-  const [count, setCount] = useState<number>(0);
+  const { user } = useAuth();
+  const { eligibleJobsCount, isEligibleJobsCountLoading } = useEligibleJobs();
   const [displayCount, setDisplayCount] = useState<number>(0);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    if (isAuthenticated === null) return;
-
-    if (!user?.id) {
-      setLoading(false);
-      setCount(0);
-
-      return;
-    }
-    const supabase = createPublicServerClient();
-    const controller = new AbortController();
-
-    supabase
-      .rpc("get_eligible_jobs_count" as any, { p_user_id: user.id })
-      .abortSignal(controller.signal)
-      .then(({ data, error }) => {
-        if (error) {
-          console.error(error);
-          setCount(0);
-        } else {
-          setCount(data ?? 0);
-        }
-        setLoading(false);
-      });
-
-    return () => controller.abort();
-  }, [user?.id, isAuthenticated]);
 
   // Count-up animation when loading finishes
   useEffect(() => {
-    if (loading || count === 0) return;
+    if (isEligibleJobsCountLoading || eligibleJobsCount === 0) {
+      setDisplayCount(0);
+
+      return;
+    }
     let start = 0;
     const duration = 400;
     const stepTime = 16;
     const steps = Math.ceil(duration / stepTime);
-    const increment = count / steps;
+    const increment = eligibleJobsCount / steps;
     const timer = setInterval(() => {
       start += increment;
-      if (start >= count) {
-        setDisplayCount(count);
+      if (start >= eligibleJobsCount) {
+        setDisplayCount(eligibleJobsCount);
         clearInterval(timer);
       } else {
         setDisplayCount(Math.floor(start));
@@ -63,7 +38,7 @@ const BackToFeedCard = () => {
     }, stepTime);
 
     return () => clearInterval(timer);
-  }, [loading, count]);
+  }, [eligibleJobsCount, isEligibleJobsCountLoading]);
 
   return (
     <Card
@@ -75,7 +50,7 @@ const BackToFeedCard = () => {
       <div className="flex w-full flex-col md:grid md:grid-cols-[minmax(0,1fr)_auto] md:items-center gap-6 md:gap-8">
         {/* Let the text grow naturally on desktop while keeping the CTA compact. */}
         <div className="min-w-0">
-          {loading ? (
+          {isEligibleJobsCountLoading ? (
             <>
               <Skeleton className="h-4 w-40 rounded-md bg-[#c986e6]/20 mb-3" />
               <Skeleton className="h-12 w-52 rounded-xl bg-[#c986e6]/20 mb-3" />
