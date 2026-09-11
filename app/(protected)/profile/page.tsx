@@ -33,7 +33,7 @@ import AlertsModal from "@/components/profile/AlertsModal";
 
 export default function ProfilePage() {
   const router = useRouter();
-  const { logout } = useAuth();
+  const { isAuthenticated, user, logout } = useAuth();
   const { eligibleJobsCount } = useEligibleJobs();
   const supabase = useMemo(() => createClient(), []);
 
@@ -77,13 +77,9 @@ export default function ProfilePage() {
   useEffect(() => {
     async function loadData() {
       try {
-        const {
-          data: { session },
-        } = await supabase.auth.getSession();
+        if (isAuthenticated === null) return;
 
-        if (!session?.user) return;
-
-        const user = session.user;
+        if (!isAuthenticated || !user?.id) return;
 
         setUserId(user.id);
 
