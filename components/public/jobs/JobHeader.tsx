@@ -3,6 +3,7 @@
 import { Card } from "@heroui/card";
 
 import { JobHeaderProps } from "@/types/job";
+import { LuCheck } from "react-icons/lu";
 import {
   formatDate,
   formatDateWithTime,
