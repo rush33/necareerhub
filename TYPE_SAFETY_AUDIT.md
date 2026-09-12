@@ -1,584 +1,473 @@
-# TypeScript & Supabase Type Safety Audit Report
-
-**Project:** NECareerHub (`necareerhub`)  
-**Audit Date:** September 9, 2026  
-**Auditor:** Antigravity AI  
-**Scope:** Entire Codebase (Supabase/Database typing, escape hatches, untyped callbacks, data structure typing, TypeScript config, null safety, architecture)
+# TYPE_SAFETY_AUDIT.md
+> Generated: 2026-09-09 | Codebase: necareerhub (Next.js 15 + Supabase)
 
 ---
 
-## Executive Summary
+## 1. Supabase Typing
 
-An exhaustive type safety audit of the `necareerhub` codebase was conducted. The codebase contains severe type degradation, schema drift, unhandled build errors, and widespread bypasses of TypeScript's type system via `as any`, `(supabase as any)`, `as unknown as`, and `: any`.
+### 1.1 — Duplicate, Divergent Database Type Files
 
-Currently, **`npx tsc --noEmit` fails with 4 fatal compilation errors** caused by schema drift between the generated Supabase types and application mapping functions. Developers have increasingly resorted to `(supabase as any)` and double assertions (`as unknown as`) to bypass TypeScript instead of updating mapping interfaces.
+**Severity:** Critical  
+**Files:** `types/database.types.ts` and `types/supabase.ts`
 
----
+**Problem:** There are **two separate generated-type files** that describe the same database but have diverged from each other. Key differences confirmed:
 
-# 1. Supabase and Database Type Audit
+| Table / Column | `database.types.ts` | `supabase.ts` |
+|---|---|---|
+| `blogs` | has `read_time`, `type` | missing both |
+| `jobs` | has `min_qualification`, `min_qualification_rank`, `state`, `sub_category` | missing all four |
+| `master_category_reservations` | column: `name` | column: `category_code` |
+| `master_degrees` | has `degree_family_id`, `is_level_gate` | missing both |
+| `profiles` | has `agreed_to_terms` | missing it |
+| `user_preferences` | has `categories` column | missing it |
+| RPC Functions | has `get_eligible_jobs_mvp`, `get_eligible_jobs_count`, `is_onboarding_complete`, `latest_job_per_state` | has `get_personalised_jobs`, `latest_job_per_state` (different set) |
 
-## 1.1 Supabase Client Implementations Audit
+`supabase.ts` also exports a `Database` type — the same export name as `database.types.ts`. Any consumer can accidentally import from the wrong file and silently operate against stale schema.
 
-| Client File | Client Constructor | Database Typed? | Status |
-| :--- | :--- | :--- | :--- |
-| `lib/supabase/client.ts` | `createBrowserClient(...)` | ❌ No | **CRITICAL** (Used in 20+ frontend pages & modals) |
-| `lib/supabase/server.ts` | `createServerClient<Database>(...)` | ✅ Yes | **HEALTHY** |
-| `lib/supabase/admin.ts` | `createClient(...)` | ❌ No | **CRITICAL** (Used in admin server actions & job mutations) |
-| `lib/supabase/public-server.ts` | `createClient<Database>(...)` | ✅ Yes | **HEALTHY** |
-| `lib/supabase/service.ts` | `createClient<Database>(...)` | ✅ Yes | **HEALTHY** |
-| `middleware.ts` | `createServerClient(...)` | ❌ No | **HIGH** |
-
-### Client-by-Client Findings
-
-```text
-File:
-lib/supabase/client.ts
-
-Current:
-export function createClient() {
-  return createBrowserClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
-  );
-}
-
-Issue:
-Browser client is not typed with Database. Every query executed via createClient() across all client components, custom hooks, and modals returns `any` data.
-
-Recommended:
-export function createClient() {
-  return createBrowserClient<Database>(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
-  );
-}
-```
-
-```text
-File:
-lib/supabase/admin.ts
-
-Current:
-export const supabaseAdmin = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.SUPABASE_SECRET_KEY!,
-);
-
-Issue:
-Admin client is created without <Database>. This forced developers to use `(supabaseAdmin as any)` in server actions when mutating tables like `job_eligibility_criteria`.
-
-Recommended:
-export const supabaseAdmin = createClient<Database>(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.SUPABASE_SECRET_KEY!,
-);
-```
-
-```text
-File:
-middleware.ts (Line 44)
-
-Current:
-const supabase = createServerClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
-  ...
-);
-
-Issue:
-Server client in Next.js middleware is instantiated without <Database>.
-
-Recommended:
-const supabase = createServerClient<Database>(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
-  ...
-);
-```
+**Recommended Fix:** Delete `types/supabase.ts`. Every import site must use `types/database.types.ts` exclusively. Establish a single `supabase gen types` target and commit only one canonical file.
 
 ---
 
-## 1.2 Generated Supabase Database Types Analysis
+### 1.2 — Supabase Browser Client Missing `<Database>` Generic
 
-The repository currently contains **TWO** database type definition files:
+**Severity:** High  
+**File:** `lib/supabase/client.ts`, Line 4
 
-1. **`types/database.types.ts`** (1,050 lines) — **CURRENT & ACTIVE**
-   - Generated recently. Contains latest schema updates including `read_time: number | null` and `type: string | null` on `blogs`.
-   - Imported by `lib/supabase/server.ts`, `lib/supabase/public-server.ts`, `lib/supabase/service.ts`, `lib/jobs/queryJobs.ts`, `lib/blogs/queryBlogs.ts`, `types/db.ts`.
-
-2. **`types/supabase.ts`** (1,024 lines) — **STALE & ABANDONED**
-   - Older version of generated types missing recent columns (`read_time`, `type` on `blogs`).
-   - **0 imports in the entire codebase**.
-   - Dead file creating confusion.
-
----
-
-## 1.3 Supabase Query Type Bypasses & Schema Drift
-
-Developers have systematically cast `supabase` to `any` across query files:
-
-```text
-File:
-lib/jobs/master.ts
-Lines: 5, 21, 37, 53, 69, 85
-
-Current Code:
-export async function fetchMasterSectors() {
-  const supabase = await createServerSupabaseClient();
-  const { data, error } = await (supabase as any)
-    .from("master_sectors")
-    .select("id, name");
-  ...
-}
-
-Issue:
-`createServerSupabaseClient()` returns a strongly-typed `SupabaseClient<Database>`, but the code explicitly casts it to `(supabase as any)` in 6 separate functions.
-
-Why it matters:
- Completely destroys type safety for all 6 master data queries (sectors, qualification levels, degrees, specializations, functional areas, certifications).
-
-Recommended Fix:
-Remove `as any`. Use `supabase.from("master_sectors").select("id, name")`.
-```
-
-```text
-File:
-lib/jobs/queryJobs.ts
-Lines: 96, 133, 146, 210, 252
-
-Current Code:
-const { data: sector } = await (supabase as any).from("master_sectors")...
-const { data: criteriaRows } = await (supabase as any).from("job_eligibility_criteria")...
-const { data, error } = await (query as unknown as PromiseLike<{ data: DbJobCardRow[] | null; error: any; }>);
-
-Issue:
-`queryJobs.ts` uses `(supabase as any)` for filtering queries and double type assertions (`as unknown as PromiseLike<...>`) to coerce complex join query results into custom `DbJobCardRow` interfaces.
-
-Why it matters:
-Hides schema mismatches between Supabase query joins and application data types.
-
-Recommended Fix:
-Use Supabase's `QueryData` helper type: `type DbJobCardRow = QueryData<typeof jobQuery>` instead of manual type assertions.
-```
-
-```text
-File:
-app/(protected)/jobs-for-you/page.tsx
-Line: 46
-
-Current Code:
-supabase.rpc("get_eligible_jobs_mvp" as any, { p_user_id: user.id })
-
-Issue:
-The RPC function name is cast `as any` because `get_eligible_jobs_mvp` is missing from `Database["public"]["Functions"]` in `types/database.types.ts`.
-
-Why it matters:
-RPC arguments and return types are untyped, risking runtime mismatches if Postgres function signatures change.
-
-Recommended Fix:
-Regenerate `types/database.types.ts` via `supabase gen types typescript` to include all RPC functions.
-```
-
-```text
-File:
-app/onboarding/finish/page.tsx
-Line: 38
-
-Current Code:
-const { data: matchedRows } = await (supabase as any).rpc("get_eligible_jobs_mvp", { p_user_id: user.id });
-const jobIds = (matchedRows as any[]).map((r: any) => r.id);
-
-Issue:
-Casts Supabase client to `any` and then casts result rows to `any[]` and callback parameter to `(r: any)`.
-
-Recommended Fix:
-Define RPC return type from generated Supabase types or explicit return interface.
-```
-
----
-
-# 2. Search for Type Safety Escape Hatches
-
-Audit of all occurrences of `any`, `as any`, `any[]`, `unknown`, `as unknown`.
-
-### Inventory of Bypasses Found
-
-| File | Line | Code Snippet | Classification | Problem |
-| :--- | :--- | :--- | :--- | :--- |
-| `lib/jobs/mappers.ts` | 44 | `data as unknown as Parameters<typeof mapJobDetails>[0]` | **CRITICAL** | Masks missing fields (`min_qualification`, `state`, `sub_category`) causing runtime `undefined` bugs. |
-| `lib/jobs/mappers.ts` | 3, 18 | `mapToBlog(blog: any)` / `mapToBlogCard(blog: any)` | **HIGH** | Function parameters typed as `any`. |
-| `lib/jobs/queryJobs.ts` | 62 | `applyFilters(..., query: any, ...)` | **HIGH** | Query builder passed as `any`. |
-| `lib/jobs/queryJobs.ts` | 210, 252 | `as unknown as PromiseLike<{ data: DbJobCardRow[]... }>` | **HIGH** | Double assertion masking query shape drift. |
-| `app/(protected)/profile/page.tsx` | 43, 45, 46 | `const [profile, setProfile] = useState<any>(null)` | **HIGH** | React state typed as `any`. |
-| `app/admin/jobs/actions.ts` | 63, 223, 259 | `(supabaseAdmin as any).from("job_eligibility_criteria")` | **HIGH** | Admin mutation bypasses DB types. |
-| `app/admin/jobs/actions.ts` | 138, 237 | `let eligibilityCriteria: any = [];` / `any[]` | **HIGH** | Form payload and DB insert rows typed `any`. |
-| `components/admin/BlogList.tsx` | 30, 35, 40, 70 | `initialBlogs: any[]`, `useState<any[]>()`, `blog: any` | **HIGH** | Entire blog admin list typed `any[]`. |
-| `components/admin/TiptapEditor.tsx` | 32 | `const Toolbar = ({ editor }: { editor: any })` | **MEDIUM** | Uses `any` instead of `@tiptap/react` `Editor`. |
-| `app/(public)/[stateSlug]/page.tsx` | 148, 153 | `(nearestJob as any).last_date`, `(nearestJob as any).title` | **MEDIUM** | Unnecessary `as any` assertion on object property. |
-| `types/profile.ts` | 29, 30, 37, 43, 50, 53, 60, 61, 64 | `profile: any`, `onSuccess: (updatedProfile: any) => void` | **HIGH** | Modal prop interfaces accept `any`. |
-| `lib/logger.ts` | 29, 35, 48, 92, 114 | `input: unknown`, `logError(error: unknown)` | **ACCEPTABLE** | Correct error boundary and type-safe logging handling. |
-
----
-
-# 3. Untyped Callback Parameters Audit
-
-Search for callback parameters that implicitly or explicitly have type `any`:
-
-```text
-File:
-app/onboarding/finish/page.tsx
-Lines: 60, 88, 89
-
-Current Code:
-const jobIds = (matchedRows as any[]).map((r: any) => r.id);
-(matchedRows as any[]).forEach((r: any) => {
-  const details = detailedJobs?.find((j) => j.id === r.id);
-  ...
-});
-
-Classification:
-High
-
-Why it is a problem:
-`r` is typed as `any`. Properties `r.id`, `r.total_relevance_score`, `r.role_name`, and `r.job_origin` are accessed without type checks or auto-completion. `j` in `.find()` is typed implicitly from `detailedJobs`, which is fine, but `r` breaks safety.
-
-Recommended Fix:
-Define `type EligibleJobRpcRow = Database["public"]["Functions"]["get_eligible_jobs_mvp"]["Returns"][number]` (or explicit type) and avoid `as any[]`.
-```
-
-```text
-File:
-app/(protected)/profile/page.tsx
-Line: 162
-
-Current Code:
-qualsRes.data.map((q: any) => ({
-  id: crypto.randomUUID(),
-  levelId: String(q.qualification_level_id),
-  degreeId: String(q.degree_id),
-  specializationId: q.specialization_id ? String(q.specialization_id) : "",
-}))
-
-Classification:
-High
-
-Why it is a problem:
-`q` is explicitly typed as `any` because `qualsRes.data` came from an untyped Supabase client (`createClient()`).
-
-Recommended Fix:
-Type `supabase` client with `<Database>`. `qualsRes.data` will infer `Tables<"user_qualifications">[]`, allowing `(q)` to be automatically typed by TypeScript inference without `(q: any)`.
-```
-
-```text
-File:
-components/admin/CreateJobForm/EligibilityCriteriaSection.tsx
-Lines: 88, 91
-
-Current Code:
-const mapped = parsed.map((g: any) => ({
-  ...
-  requirements: (g.requirements || []).map((r: any) => ({ ... }))
-}));
-
-Classification:
-Medium
-
-Why it is a problem:
-`g` and `r` are typed as `any` during form state hydration.
-
-Recommended Fix:
-Type with `z.infer<typeof EligibilityGroupSchema>`.
-```
-
----
-
-# 4. Database Types vs Application Types Audit
-
-## A. Database Types (Schema Drift & Manual Duplication)
-
-Developers have manually duplicated database row definitions in `types/job.ts`, `types/db.ts`, and `types/onboarding.ts` instead of referencing generated Supabase types.
-
-### Schema Drift Examples
-
-1. **`types/job.ts` — `JobEligibilityCriteria`**
-   - Manually typed interface that replicates `Database["public"]["Tables"]["job_eligibility_criteria"]["Row"]`.
-
-2. **`types/job.ts` & `types/db.ts` — `ReelJob` & `DbReelJobRow`**
-   - Contains fictional fields: `company`, `location`, `url`. The Postgres `jobs` table does NOT have `company`, `location`, or `url` columns (`department_id`, `state_id`, `apply_url` are used instead).
-
-3. **`lib/jobs/mappers.ts` — `mapJobDetails` & `mapJobToDb` (Fatal Build Error)**
-   - `mapJobDetails` accesses `data.min_qualification`, `data.state`, `data.sub_category` on `DbJobDetails`.
-   - `mapJobToDb` returns `Omit<DbJobInsert, "id">` which is missing `min_qualification`, `min_qualification_rank`, `state`, `sub_category`.
-   - **Root Cause:** The database schema evolved to remove legacy columns (`min_qualification`, `state`, `sub_category`) from the `jobs` table in favor of normalized relational tables (`job_eligibility_criteria`, `states`, `departments`). `database.types.ts` was updated, but `types/db.ts`, `types/job.ts`, and `lib/jobs/mappers.ts` were NOT updated!
-
----
-
-## B. Insert Types Audit
-
-- **`app/admin/jobs/actions.ts` & `new/manual/actions.ts`**:
-  `criteriaInsertRows` is initialized as `const criteriaInsertRows: any[] = []` before inserting into `job_eligibility_criteria`. Should use `Database["public"]["Tables"]["job_eligibility_criteria"]["Insert"][]`.
-- **`app/(public)/feedback/actions.ts`**:
-  Inserts feedback using `(supabase.from as any)("feedback_submissions").insert(...)` bypassing `Tables<"feedback_submissions">["Insert"]`.
-
----
-
-## C. Update Types Audit
-
-- **`app/admin/jobs/actions.ts` (`updateJobPosting`)**:
-  Performs `supabaseAdmin.from("jobs").update(updatableJobData)` where `updatableJobData` is produced by destructuring `mapJobToDb(...)`. Because `mapJobToDb` has type errors, `update` lacks strong type checking against `Tables<"jobs">["Update"]`.
-
----
-
-## D. Application / Transformation Types Audit
-
-Transformed domain models exist for UI display (e.g., `JobCardProps`, `JobDetails`, `FinishJobCard`, `BlogCardProps`). These are valid application types, but their mapper functions currently accept `any` instead of strict source database types.
-
----
-
-# 5. Object and Data Structure Typing Audit
-
-Found multiple instances where objects or arrays are initialized as untyped containers:
+**Problem:** `createBrowserClient()` is called **without the `<Database>` generic**. All client-side Supabase queries through this client return untyped data.
 
 ```ts
-// app/admin/jobs/actions.ts
-let eligibilityCriteria: any = []; // Should be EligibilityCriteriaInput[]
-const criteriaInsertRows: any[] = []; // Should be Tables<"job_eligibility_criteria">["Insert"][]
+// Current — no type parameter
+return createBrowserClient(
+  process.env.NEXT_PUBLIC_SUPABASE_URL!,
+  process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
+);
+```
 
-// components/admin/BlogList.tsx
-const [blogsList, setBlogsList] = useState<any[]>(initialBlogs); // Should be BlogCardProps[]
-const [blogToDelete, setBlogToDelete] = useState<any | null>(null); // Should be BlogCardProps | null
-
-// app/(protected)/profile/page.tsx
-const [profile, setProfile] = useState<any>(null); // Should be Tables<"profiles"> | null
-const [experience, setExperience] = useState<any>(null); // Should be Tables<"user_experiences"> | null
-const [preferences, setPreferences] = useState<any>(null); // Should be Tables<"user_preferences"> | null
-
-// components/admin/CreateJobForm/CreateJobForm.tsx
-initialValues?: any; // Should be Partial<JobFormValues>
+**Recommended Fix:**
+```ts
+import { Database } from "@/types/database.types";
+return createBrowserClient<Database>(url, key);
 ```
 
 ---
 
-# 6. Dangerous Type Assertions Audit
+### 1.3 — `supabaseAdmin` Client Missing `<Database>` Generic
 
-```text
-File:
-lib/jobs/job-detail.ts
-Line: 44
+**Severity:** High  
+**File:** `lib/supabase/admin.ts`, Line 3
 
-Code:
-const mapped = mapJobDetails(data as unknown as Parameters<typeof mapJobDetails>[0]);
+**Problem:** The admin client is created with bare `createClient()` — no `<Database>` type. Used in server actions for writes to `jobs`, `job_eligibility_criteria`, `saved_jobs`, `notifications`. All insert/update/delete operations are untyped. Root cause of every `(supabaseAdmin as any)` cast in the codebase.
 
-Classification:
-Unsafe Assertion / Critical
-
-Why it is a problem:
-Forces `data` (returned by Supabase query) to fit `DbJobDetails`. Because `DbJobDetails` references legacy non-existent columns (`min_qualification`, `state`, `sub_category`), this assertion masks runtime `undefined` values.
-
-Recommended Fix:
-Update `DbJobDetails` to match current query output and remove double assertion.
-```
-
-```text
-File:
-lib/jobs/queryJobs.ts
-Lines: 210, 252
-
-Code:
-await (query as unknown as PromiseLike<{ data: DbJobCardRow[] | null; error: any; }>);
-
-Classification:
-Unsafe Assertion / High
-
-Why it is a problem:
-Bypasses Supabase Postgrest query builder return type.
-
-Recommended Fix:
-Use `QueryData<typeof query>` for automatic return type inference.
-```
-
-```text
-File:
-lib/jobs/saved-jobs.ts & app/(protected)/jobs-for-you/page.tsx
-Lines: 34 (saved-jobs), 170 (jobs-for-you)
-
-Code:
-.overrideTypes<DbSavedJobRow[]>() / .overrideTypes<DbJobCardRow[]>()
-
-Classification:
-Unsafe Assertion / Medium
-
-Why it is a problem:
-Overrides Supabase type inference. If joined columns in `.select(...)` change, TypeScript won't catch discrepancies.
+**Recommended Fix:**
+```ts
+import { Database } from "@/types/database.types";
+export const supabaseAdmin = createClient<Database>(url, key);
 ```
 
 ---
 
-# 7. API and External Data Typing Audit
+### 1.4 — `(supabase as any)` to Access Tables That Are in the Schema
 
-- **Server Actions (`actions.ts`)**: Server actions extract form fields using `formData.get("key") as string`. Zod schemas (`JobPostingSchema`, `EligibilityCriteriaSchema`) ARE used for job creation and update validation (Good practice!).
-- **JSON Parsing**: Raw `JSON.parse(eligibilityCriteriaJson)` is used, but correctly validated with `EligibilityCriteriaSchema.safeParse(...)`.
-- **`parseJsonSafe` Helper**: Used for URLs (`apply_url`, `noticeLinks`), but returns `any`. Should return `unknown` and be validated with Zod (`AdvertisementsUrlSchema`).
+**Severity:** High
 
----
+| File | Lines | Table accessed |
+|---|---|---|
+| `lib/jobs/master.ts` | 5, 21, 37, 53, 69, 85 | `master_sectors`, `master_qualification_levels`, `master_degrees`, `master_specializations`, `master_functional_areas`, `master_certifications` |
+| `lib/jobs/queryJobs.ts` | 96, 133 | `master_sectors`, `job_eligibility_criteria` |
+| `app/admin/jobs/actions.ts` | 63, 223, 259 | `job_eligibility_criteria` |
+| `app/admin/jobs/new/manual/actions.ts` | 153 | `job_eligibility_criteria` |
 
-# 8. Null and Undefined Handling Audit
-
-1. **Falsy Checks Masking Null vs String Numbers**:
-   - `app/admin/jobs/edit/[id]/page.tsx` line 81: `degree_id: row.degree_id ? String(row.degree_id) : ""`
-   - `app/onboarding/qualification/QualificationForm.tsx` line 202: `degreeId: q.degree_id ? String(q.degree_id) : ""`
-   - `components/admin/CreateJobForm/EligibilityCriteriaSection.tsx` line 96: `degree_id: r.degree_id ? String(r.degree_id) : ""`
-   - **Risk**: If an ID or numeric field is `0`, truthiness `0 ? ...` evaluates to `false`, converting valid ID `0` to empty string `""`.
-   - **Fix**: Use explicit nullish checks: `degree_id: row.degree_id != null ? String(row.degree_id) : ""` or `String(row.degree_id ?? "")`.
-
-2. **Default fallback evaluation**:
-   - `app/admin/jobs/actions.ts` line 252: `exp_years_required: req.exp_years_required || 0`. Safe for numbers, but `req.exp_years_required ?? 0` is cleaner.
+**Problem:** All these tables exist in `types/database.types.ts`. Casts exist because `supabaseAdmin` lacks `<Database>` (issue 1.3). Fixing 1.3 eliminates all of these.
 
 ---
 
-# 9. Supabase Type Architecture Audit
+### 1.5 — `(supabase.from as any)` for Tables That Are in the Schema
 
-### Current Architecture
+**Severity:** High
 
-```text
-types/
-  database.types.ts  <-- Active generated types (1050 lines)
-  supabase.ts        <-- Stale unused duplicate (1024 lines) [DELETE]
-  db.ts              <-- Manual helper types with schema drift
-  job.ts             <-- Mixed UI props, Zod types, and manual DB duplicates
+| File | Line | Table |
+|---|---|---|
+| `app/admin/feedback/page.tsx` | 16 | `feedback_submissions` |
+| `app/(public)/feedback/actions.ts` | 48 | `feedback_submissions` |
 
-lib/
-  supabase/
-    client.ts        <-- UNTYPED createBrowserClient()
-    server.ts        <-- Typed createServerClient<Database>()
-    admin.ts         <-- UNTYPED createClient()
-    public-server.ts <-- Typed createClient<Database>()
-    service.ts       <-- Typed createClient<Database>()
+**Problem:** `feedback_submissions` is defined in the schema. `(supabase.from as any)(...)` bypasses the full query-builder type chain — query result type becomes `any`.
+
+**Recommended Fix:** Remove the cast; call `supabase.from("feedback_submissions")` directly.
+
+---
+
+### 1.6 — `(supabase as any).rpc()` for RPCs That Are in the Schema
+
+**Severity:** High
+
+| File | Line | RPC |
+|---|---|---|
+| `app/onboarding/finish/page.tsx` | 38 | `get_eligible_jobs_mvp` |
+| `app/(protected)/jobs-for-you/page.tsx` | 46 | `"get_eligible_jobs_mvp" as any` |
+| `components/public/jobs/BackToFeedCard.tsx` | 32 | `"get_eligible_jobs_count" as any` |
+
+**Problem:** `get_eligible_jobs_mvp` and `get_eligible_jobs_count` are both typed in `database.types.ts`. The casts discard the return type, causing downstream `as any[]` casts. Fixing 1.2 and 1.3 eliminates all three.
+
+---
+
+### 1.7 — `as unknown as PromiseLike<{...}>` Overrides on Query Builder
+
+**Severity:** High  
+**File:** `lib/jobs/queryJobs.ts`, Lines 210–213 and 252–255
+
+**Problem:** Two queries force the return type via `as unknown as PromiseLike<{ data: DbJobCardRow[] | null; error: any; }>`. Root cause is `applyFilters(query: any)` losing the builder's inferred type. The `error: any` inside the forced type also loses Supabase's structured `PostgrestError`.
+
+**Recommended Fix:** Type the `query` parameter in `applyFilters` properly (see section 3.1).
+
+---
+
+### 1.8 — Manually Recreated Row Types That Should Use Generated Types
+
+**Severity:** Medium
+
+| Type | File | Problem |
+|---|---|---|
+| `DbJobCardRow` | `types/db.ts` L14–30 | Manually replicated subset of `jobs` + `departments` + `states` join result. Will silently drift if DB schema changes. |
+| `DbJobRow` | `types/db.ts` L37–49 | Duplicate of `DbJobCardRow` without `states` and `saved_jobs`. |
+| `DbJobDetails` | `types/db.ts` L51–75 | Manually authored join type mixing `jobs` + `departments` + `states` + `saved_jobs`. |
+| `FeedbackRow` (local) | `app/admin/feedback/page.tsx` L3–12 | Local redeclaration of `feedback_submissions` row shape. Should be `Tables<"feedback_submissions">`. |
+
+**Recommended Fix:** Replace manual shapes with `Tables<"tablename">` or `Pick<Tables<"tablename">, "col1" | "col2">`.
+
+---
+
+## 2. `any` and Type Safety Bypasses
+
+### 2.1 — `any` in Public-Facing Type Definitions
+
+**Severity:** Critical  
+**File:** `types/profile.ts`
+
+```
+Line 29:  profile: any;
+Line 30:  onSuccess: (updatedProfile: any) => void;
+Line 37:  profile: any;
+Line 43:  onSuccess: (updatedQuals: UserQualInput[], updatedProfile: any) => void;
+Line 50:  profile: any;
+Line 53:  onSuccess: (updatedProfile: any) => void;
+Line 60:  preferences: any;
+Line 61:  experience: any;
+Line 64:  onSuccess: (updatedPrefs: any, updatedExp: any) => void;
 ```
 
-### Recommended Architecture
+Interfaces `AlertsModalProps`, `EducationModalProps`, `PersonalDetailsModalProps`, `PreferencesModalProps` all use `any` for their primary data props. These shapes are fully defined in `types/database.types.ts`.
 
-```text
-types/
-  database.types.ts  <-- Single source of truth (generated via Supabase CLI)
-  db.ts              <-- Database utility types derived directly via Tables<T>, TablesInsert<T>, TablesUpdate<T>, QueryData<T>
+**Recommended Fix:** Use `Tables<"profiles">`, `Tables<"user_preferences">`, and `Tables<"user_experiences">` (or appropriate `Pick` subsets).
 
-lib/
-  supabase/
-    client.ts        <-- export const createClient = () => createBrowserClient<Database>(...)
-    server.ts        <-- export const createServerSupabaseClient = () => createServerClient<Database>(...)
-    admin.ts         <-- export const supabaseAdmin = createClient<Database>(...)
-    public-server.ts <-- export const createPublicServerClient = () => createClient<Database>(...)
-    service.ts       <-- export const createServiceClient = () => createClient<Database>(...)
+---
+
+### 2.2 — `any[]` for Eligibility Criteria Insert Rows
+
+**Severity:** High
+
+| File | Line |
+|---|---|
+| `app/admin/jobs/actions.ts` | 237 |
+| `app/admin/jobs/new/manual/actions.ts` | 131 |
+
+```ts
+const criteriaInsertRows: any[] = [];
 ```
 
----
+**Problem:** These rows are inserted into `job_eligibility_criteria`. The insert shape is fully typed in the schema as `TablesInsert<"job_eligibility_criteria">`.
 
-# 10. Duplicate and Inconsistent Types
-
-| Type 1 | Type 2 | Status / Finding | Recommendation |
-| :--- | :--- | :--- | :--- |
-| `types/database.types.ts` | `types/supabase.ts` | **Duplicate File** (`types/supabase.ts` is stale & unused). | Delete `types/supabase.ts`. |
-| `DbJob` (`types/db.ts`) | `JobDetails` (`types/job.ts`) | **Inconsistent** (`DbJob` is raw DB row, `JobDetails` is transformed UI model). | Keep both, but derive `DbJob` strictly from `Tables<"jobs">`. |
-| `JobEligibilityCriteria` (`types/job.ts`) | `Tables<"job_eligibility_criteria">` | **Duplicate** (`JobEligibilityCriteria` is manually written). | Replace with `Tables<"job_eligibility_criteria">`. |
-| `LevelObj` (`types/profile.ts`) | `MasterLevel` (`types/onboarding.ts`) | **Duplicate** (Both defined `{ id: number; name: string }`). | Consolidate into `Tables<"master_qualification_levels">`. |
+**Recommended Fix:** `const criteriaInsertRows: TablesInsert<"job_eligibility_criteria">[] = [];`
 
 ---
 
-# 11. TypeScript Configuration Audit
+### 2.3 — `let eligibilityCriteria: any = []`
 
-### `tsconfig.json` Settings
+**Severity:** High
 
-```json
-{
-  "compilerOptions": {
-    "target": "es5",
-    "lib": ["dom", "dom.iterable", "esnext"],
-    "allowJs": true,
-    "skipLibCheck": true,
-    "strict": true,
-    "forceConsistentCasingInFileNames": true,
-    "noEmit": true,
-    "moduleResolution": "node"
-  }
-}
+| File | Line |
+|---|---|
+| `app/admin/jobs/actions.ts` | 138 |
+| `app/admin/jobs/new/manual/actions.ts` | 33 |
+
+**Problem:** Holds untrusted `JSON.parse()` result before passing to Zod. Should be `unknown`.
+
+**Recommended Fix:** `let eligibilityCriteria: unknown = [];`
+
+---
+
+### 2.4 — `catch (err: any)` Patterns
+
+**Severity:** Low  
+**Files:** `app/admin/jobs/actions.ts` (L58, L111), `components/admin/BlogList.tsx` (L95), `components/admin/JobList.tsx` (L92, L135), `components/admin/BlogForm.tsx` (L92), `components/admin/JobUploader/JobUploader.tsx` (L206)
+
+**Problem:** With `strict: true`, the catch variable is already `unknown`. `err: any` silently disables that protection.
+
+**Recommended Fix:** Use `catch (err)` and narrow with `err instanceof Error` before accessing `.message`.
+
+---
+
+## 3. Untyped Data and Objects
+
+### 3.1 — `query: any` in `applyFilters`
+
+**Severity:** Critical  
+**File:** `lib/jobs/queryJobs.ts`, Line 62
+
+```ts
+async function applyFilters(
+  supabase: SupabaseClient<Database>,
+  query: any,   // ← root cause of the forced casts at lines 210 & 252
+  params: JobSearchParams,
+)
 ```
 
-- **Strict Mode Status:** `"strict": true` is enabled in `tsconfig.json`.
-- **Build Errors Status:** `npx tsc --noEmit` fails with 4 compilation errors in `lib/jobs/mappers.ts`.
-- **Next.js Config (`next.config.js`):** Does NOT explicitly set `ignoreBuildErrors: true`, meaning standard `next build` will fail until mapper errors are resolved.
+**Problem:** `any` loses the Supabase query builder's full generic chain (table shape, selected columns, return type), forcing `as unknown as PromiseLike<{...}>` at call sites.
+
+**Recommended Fix:** Type the parameter with the query builder's inferred type, e.g. restrict to `PostgrestFilterBuilder` from `@supabase/postgrest-js`.
 
 ---
 
-# 12. Type Safety Red Flags Summary
+### 3.2 — `(criteriaRows ?? []) as any[]` After Typed Query
 
-## Critical Architecture Problems
-1. **Fatal Build Failure**: `npx tsc --noEmit` fails due to schema drift in `lib/jobs/mappers.ts`.
-2. **Untyped Browser Supabase Client**: `lib/supabase/client.ts` omits `<Database>`, causing 100% of client-side queries to return `any`.
-3. **Untyped Admin Supabase Client**: `lib/supabase/admin.ts` omits `<Database>`, forcing `(supabaseAdmin as any)` in server actions.
-4. **Stale Duplicate Type File**: `types/supabase.ts` is abandoned.
+**Severity:** High  
+**File:** `lib/jobs/queryJobs.ts`, Line 146
 
-## Database / Supabase Problems
-1. `(supabase as any)` used in `lib/jobs/master.ts` (6 functions), `app/(public)/feedback/actions.ts`, `app/admin/feedback/page.tsx`, `lib/jobs/queryJobs.ts`, `app/onboarding/finish/page.tsx`.
-2. `as unknown as PromiseLike` double assertions in `lib/jobs/queryJobs.ts` and `lib/jobs/job-detail.ts`.
-3. Fictional column definitions (`company`, `location`, `url`) in `ReelJob` and `DbReelJobRow`.
+```ts
+const jobIds = ((criteriaRows ?? []) as any[]).map((r) => r.job_id);
+```
 
-## Application Type Problems
-1. Extensive `any` usage in `ProfilePage` (`useState<any>`), `BlogList` (`any[]`), `types/profile.ts` (modal props `profile: any`).
-2. Transformed objects typed with `any` in mapping functions (`mapToBlog(blog: any)`).
-
-## Callback and Inference Problems
-1. Implicitly/explicitly `any` callback parameters in `app/onboarding/finish/page.tsx` (`map((r: any)`), `app/(protected)/profile/page.tsx` (`map((q: any)`).
-
-## Null Safety Problems
-1. Truthiness checks `row.degree_id ? String(row.degree_id) : ""` masking `null` vs `0`.
+**Problem:** `criteriaRows` comes from `.select("job_id")` on `job_eligibility_criteria`. With a proper typed client it would be `{ job_id: string }[]`. The `as any[]` discards the type.
 
 ---
 
-# 13. Prioritized Migration Plan
+### 3.3 — `mapToBlog` / `mapToBlogCard` Accept `any`
 
-### Phase 1 — Critical Foundation (Risk: Low, Order: 1)
-- Delete dead file `types/supabase.ts`.
-- Update `lib/supabase/client.ts`, `lib/supabase/admin.ts`, `middleware.ts` to include `<Database>`.
-- Fix the 4 compilation errors in `lib/jobs/mappers.ts` by updating `DbJobDetails` and `mapJobToDb` to match `types/database.types.ts`.
-- Verify clean `npx tsc --noEmit` build.
+**Severity:** High  
+**File:** `lib/blogs/mappers.ts`, Lines 3 and 18
 
-### Phase 2 — Supabase & Database Query Safety (Risk: Medium, Order: 2)
-- Remove `(supabase as any)` from `lib/jobs/master.ts` (6 functions).
-- Remove `(supabase.from as any)` from `app/(public)/feedback/actions.ts` and `app/admin/feedback/page.tsx`.
-- Refactor `lib/jobs/queryJobs.ts` and `lib/jobs/job-detail.ts` to use Supabase `QueryData` helper types instead of `as unknown as PromiseLike`.
-- Regenerate Supabase types if `get_eligible_jobs_mvp` RPC is missing from `Database["public"]["Functions"]`.
+```ts
+export function mapToBlog(blog: any): Blog { ... }
+export function mapToBlogCard(blog: any): BlogCardProps { ... }
+```
 
-### Phase 3 — Component & State Type Safety (Risk: Low, Order: 3)
-- Update `app/(protected)/profile/page.tsx` states (`profile`, `experience`, `preferences`) to use `Tables<"profiles"> | null`, etc.
-- Update `types/profile.ts` modal prop types to replace `profile: any`.
-- Update `components/admin/BlogList.tsx` and `BlogForm.tsx` to use `BlogCardProps` / `Blog` instead of `any[]`.
-- Type `TiptapEditor.tsx` toolbar parameter with `Editor` from `@tiptap/react`.
+**Problem:** The blog row shape (with `profiles` join) is deterministic from the query. `any` removes compile-time protection against wrong data shapes.
 
-### Phase 4 — Null Safety & Form Validation (Risk: Low, Order: 4)
-- Replace truthiness checks (`degree_id ? String(...) : ""`) with nullish checks (`degree_id != null ? String(...) : ""`).
-- Replace raw `parseJsonSafe(...) as any` with Zod schema validation.
-
-### Phase 5 — Type Consolidation & Cleanup (Risk: Low, Order: 5)
-- Consolidate duplicate master types (`LevelObj`, `MasterLevel`) into `Tables<"master_qualification_levels">`.
-- Remove fictional fields (`company`, `location`, `url`) from `ReelJob`.
+**Recommended Fix:** Define `DbBlogRow` derived from `Tables<"blogs">` and use it as the parameter type.
 
 ---
 
-# 14. Final Audit Score & Risk Assessment
+### 3.4 — `initialBlogs: any[]` and `useState<any[]>` in `BlogList`
 
-| Category | Score / 10 | Summary Note |
-| :--- | :---: | :--- |
-| **Supabase Type Safety** | **3 / 10** | Client and Admin clients untyped; widespread `(supabase as any)` usage. |
-| **Database Type Architecture** | **4 / 10** | Active generated types exist, but stale duplicate file exists & manual types drifted from schema. |
-| **TypeScript Strictness** | **5 / 10** | `"strict": true` set in `tsconfig.json`, but `tsc --noEmit` currently fails with 4 errors. |
-| **Application Type Safety** | **4 / 10** | High reliance on `any`, `any[]`, and `useState<any>` in core pages. |
-| **Null Safety** | **6 / 10** | Some good `!= null` checks, but several truthiness checks on numeric IDs. |
-| **API / External Data Safety** | **7 / 10** | Good use of Zod schemas in job forms, but JSON helpers return `any`. |
-| **Overall Type Safety** | **4.8 / 10** | **POOR** |
+**Severity:** High  
+**File:** `components/admin/BlogList.tsx`, Lines 30, 35, 40, 70
 
-### Current Risk Level
-**HIGH**
+```ts
+interface BlogListProps { initialBlogs: any[]; }
+const [blogsList, setBlogsList] = useState<any[]>(initialBlogs);
+const [blogToDelete, setBlogToDelete] = useState<any | null>(null);
+const openDeleteConfirm = (blog: any) => { ... }
+```
 
-### Technical Debt Assessment
-The type safety issues in this codebase are **widespread and architectural**. They stem from a historical schema migration where database tables were restructured, but application interfaces and mappers were not updated accordingly. To bypass compiler errors, developers introduced `(supabase as any)` and `as unknown as` double assertions. Restoring type safety does NOT require rewriting the application, but requires executing the 5-phase migration plan outlined above.
+**Problem:** The component accesses `.id`, `.slug`, `.title`, `.profiles?.name`, `.profiles?.avatar_url`, `.updated_at`, `.created_at`. All known properties — `any[]` provides no safety.
+
+**Recommended Fix:** Define `BlogAdminRow` derived from `Tables<"blogs">` extended with the `profiles` join fields.
+
+---
+
+### 3.5 — `initialValues?: any` in `CreateJobForm`
+
+**Severity:** High  
+**File:** `components/admin/CreateJobForm/CreateJobForm.tsx`, Line 27
+
+**Problem:** `initialValues` is spread into form state in the edit-job flow. Shape is effectively `JobFormValues` but typed as `any`.
+
+**Recommended Fix:** `initialValues?: Partial<JobFormValues>`
+
+---
+
+### 3.6 — `parsed.map((item: any) => ...)` in JSON Parsing Sections
+
+**Severity:** Medium
+
+| File | Line | Context |
+|---|---|---|
+| `components/admin/CreateJobForm/ApplyUrlSection.tsx` | 30 | Parsing apply URL JSON |
+| `components/admin/CreateJobForm/AdvertisementUrlsSection.tsx` | 30 | Parsing advertisement URL JSON |
+| `components/admin/CreateJobForm/EligibilityCriteriaSection.tsx` | 88, 91 | Parsing eligibility criteria JSON |
+
+**Problem:** All three parse user-controlled JSON and immediately map with callback parameters typed as `any`. Items should be validated before mapping.
+
+**Recommended Fix:** Use Zod schemas (e.g. `z.array(LabelledLinkSchema).safeParse(parsed)`) before mapping.
+
+---
+
+### 3.7 — `qualsRes.data.map((q: any) => ...)` for a Typed Query Result
+
+**Severity:** Medium  
+**File:** `app/(protected)/profile/page.tsx`, Line 162
+
+**Problem:** `qualsRes.data` comes from a typed Supabase client query on `user_qualifications`. The `any` annotation is unnecessary; the result would be `Tables<"user_qualifications">[]`.
+
+---
+
+### 3.8 — `(matchedRows as any[]).forEach((r: any) => ...)` After Typed RPC
+
+**Severity:** Medium  
+**File:** `app/onboarding/finish/page.tsx`, Lines 60, 88
+
+**Problem:** `matchedRows` comes from `get_eligible_jobs_mvp` which has a typed return in `database.types.ts`: `{ id: string; match_tier: number; role_name: string; total_relevance_score: number }[]`. The casts discard that type entirely.
+
+---
+
+## 4. Unsafe Type Assertions
+
+### 4.1 — `data as unknown as Parameters<typeof mapJobDetails>[0]`
+
+**Severity:** High
+
+| File | Line |
+|---|---|
+| `lib/jobs/job-detail.ts` | 44 |
+| `lib/jobs/jobs.ts` | 137 |
+
+**Problem:** The Supabase query selects specific columns and infers a precise return type. `mapJobDetails` expects `DbJobDetails` (a manually crafted type). Because the two types don't align, `as unknown as ...` is used to bridge the gap, hiding incompatible arguments at compile time.
+
+**Recommended Fix:** Align `DbJobDetails` with what the query actually selects, removing the need for the double-cast.
+
+---
+
+### 4.2 — `job as any` to Call `mapToJobCardWithAuth`
+
+**Severity:** High  
+**File:** `app/admin/jobs/page.tsx`, Line 39
+
+**Problem:** The query selects a subset that matches `DbJobCardRow` without `states`. Instead of fixing the mapper or the type, a blanket `as any` cast is used.
+
+---
+
+### 4.3 — `(nearestJob as any).last_date` / `(nearestJob as any).title`
+
+**Severity:** Medium  
+**File:** `app/(public)/[stateSlug]/page.tsx`, Lines 148, 153
+
+**Problem:** `nearestJob` is inferred as `(typeof activeJobs)[0] | null` where `activeJobs` comes from `.select("title, last_date")`. Both `.last_date` and `.title` are already on the inferred type — the `as any` casts are completely unnecessary.
+
+---
+
+### 4.4 — `data.apply_url as LabelledLink[]` and `data.advertisement_url as LabelledLink[]`
+
+**Severity:** Medium  
+**File:** `lib/jobs/mappers.ts`, Lines 53, 57
+
+**Problem:** Both fields are `Json` in the database schema. The casts assume runtime structure matches `LabelledLink[]` without validation. A different JSON structure would produce a silent runtime failure.
+
+**Recommended Fix:** Validate at runtime with Zod before asserting the shape.
+
+---
+
+### 4.5 — `j as DbJobCardRow & { salary_min?: ...; salary_max?: ... }`
+
+**Severity:** Medium  
+**File:** `app/(protected)/jobs-for-you/page.tsx`, Lines 187–190
+
+**Problem:** The query explicitly selects `salary_min` and `salary_max` — both already in the inferred type. The `.overrideTypes<DbJobCardRow[]>()` on line 170 then strips them (since `DbJobCardRow` doesn't declare them), requiring a patch intersection cast.
+
+---
+
+## 5. TypeScript Configuration
+
+### 5.1 — `strict: true` Is Enabled ✅
+
+**Status:** No issue. `strict: true` is correctly set in `tsconfig.json`.
+
+---
+
+### 5.2 — No `ignoreBuildErrors` in Next.js Config ✅
+
+**Status:** No issue. `typescript.ignoreBuildErrors` is not set in `next.config.js`.
+
+---
+
+### 5.3 — `moduleResolution: "node"` Is Outdated
+
+**Severity:** Low  
+**File:** `tsconfig.json`, Line 12
+
+**Problem:** `"moduleResolution": "node"` is the legacy resolver. For Next.js 14+/15, `"moduleResolution": "bundler"` is recommended. The legacy resolver can misresolve package exports.
+
+**Recommended Fix:** Change to `"moduleResolution": "bundler"`.
+
+---
+
+### 5.4 — `skipLibCheck: true` Masks Library Type Errors
+
+**Severity:** Low  
+**File:** `tsconfig.json`, Line 6
+
+**Problem:** Necessary for most projects but worth noting — type errors in `node_modules` (including Supabase client types) are silently ignored. If SDK types conflict with `database.types.ts`, you won't see the error at compile time.
+
+---
+
+---
+
+## Final Summary
+
+### Critical Issues
+
+| # | Issue |
+|---|---|
+| 1 | **Dual diverged database type files** (`database.types.ts` vs `supabase.ts`) — schema drift confirmed across 6+ tables and RPC sets |
+| 2 | **`applyFilters(query: any)`** — root cause of forced double-casts on every paginated job query |
+| 3 | **`any` throughout `types/profile.ts`** — primary data prop is `any` in every profile modal interface (9 occurrences) |
+
+### High Priority Issues
+
+| # | Issue |
+|---|---|
+| 4 | `createBrowserClient()` missing `<Database>` — all client-side Supabase queries untyped |
+| 5 | `supabaseAdmin` missing `<Database>` — root cause of all `(supabaseAdmin as any)` casts across admin actions |
+| 6 | 6× `(supabase as any)` in `lib/jobs/master.ts` for fully-typed tables |
+| 7 | `(supabase.from as any)` for `feedback_submissions` — typed table bypassed in 2 files |
+| 8 | `(supabase as any).rpc()` for typed RPCs (`get_eligible_jobs_mvp`, `get_eligible_jobs_count`) |
+| 9 | `as unknown as PromiseLike<{error: any}>` forced casts in `queryJobs.ts` (2 occurrences) |
+| 10 | `initialBlogs: any[]`, `useState<any[]>`, `openDeleteConfirm(blog: any)` in `BlogList.tsx` |
+| 11 | `mapToBlog(blog: any)` / `mapToBlogCard(blog: any)` — mapper inputs typed as `any` |
+| 12 | `criteriaInsertRows: any[]` when `TablesInsert<"job_eligibility_criteria">[]` is available |
+| 13 | `data as unknown as Parameters<typeof mapJobDetails>[0]` double-cast in `job-detail.ts` and `jobs.ts` |
+| 14 | `job as any` in admin jobs page to call `mapToJobCardWithAuth` |
+| 15 | `initialValues?: any` in `CreateJobForm` |
+
+### Medium Priority Issues
+
+| # | Issue |
+|---|---|
+| 16 | Manually authored `DbJobCardRow`, `DbJobRow`, `DbJobDetails`, `FeedbackRow` — should derive from generated types |
+| 17 | `(item: any)` in JSON parse callbacks across 3 form section components |
+| 18 | `(q: any)` in `qualsRes.data.map` on a typed query result |
+| 19 | `(matchedRows as any[]).forEach((r: any) => ...)` after a typed RPC call |
+| 20 | `(nearestJob as any).last_date` / `.title` — properties already on the inferred type |
+| 21 | `data.apply_url as LabelledLink[]` — unsafe cast on `Json` type without runtime validation |
+| 22 | Intersection cast `j as DbJobCardRow & { salary_min?; salary_max? }` — properties already in query result |
+
+---
+
+### Recommended Fix Order
+
+1. **Delete `types/supabase.ts`** and canonicalize on `types/database.types.ts` — unblocks everything else.
+2. **Add `<Database>` to `createBrowserClient` and `supabaseAdmin`** — eliminates ~10 `as any` casts in one change.
+3. **Fix `applyFilters(query: any)`** — eliminates forced double-casts on all paginated queries.
+4. **Fix `types/profile.ts`** — replace 9 `any` occurrences with derived DB types.
+5. **Fix `lib/jobs/master.ts`** — all 6 `(supabase as any)` casts go away after step 2.
+6. **Fix `lib/blogs/mappers.ts` and `BlogList.tsx`** — define `DbBlogRow` and use it consistently.
+7. **Fix `criteriaInsertRows: any[]`** in both action files.
+8. **Address medium-priority items** (JSON parse callbacks, `DbJobDetails` alignment, `as LabelledLink[]` validation).
+
+---
+
+### Scores
+
+| Area | Score | Rationale |
+|---|---|---|
+| **Supabase Typing** | **3 / 10** | `database.types.ts` is well-generated and most server clients use `<Database>`, but the browser client and admin client are untyped, there's a diverged duplicate type file, and the majority of `master_*` and `job_eligibility_criteria` queries bypass types with `(supabase as any)`. |
+| **TypeScript Safety** | **4 / 10** | `strict: true` is on and Zod is used at form boundaries. However, `any` appears in type definition files, mapper inputs, component props, and insert row arrays — defeating strict mode in the areas that matter most. |
+| **Overall Type Safety** | **4 / 10** | The foundation (generated types, strict config, Zod schemas) is solid. But the execution has significant gaps: untyped client factories, a diverged schema file, and pervasive `any` across the data layer and component types. Admin and onboarding paths are most severely affected. |

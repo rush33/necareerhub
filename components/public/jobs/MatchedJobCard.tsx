@@ -1,4 +1,5 @@
 import { Card } from "@heroui/card";
+import { LuBadgeDollarSign, LuCalendar } from "react-icons/lu";
 
 import { LogoAvatar } from "@/components/heroui/LogoAvatar";
 import { JobCardProps } from "@/types/job";
@@ -44,14 +45,14 @@ export default function MatchedJobCard({
             />
           </div>
 
-          <div className="min-w-0 flex-1 space-y-1.5">
+          <div className="min-w-0 flex-1 space-y-1.5 cursor-default">
             <div className="flex items-start justify-between gap-2">
-              <h3 className="break-words text-base md:text-lg font-semibold leading-snug text-slate-900 dark:text-white group-hover:text-[#9d31bd] dark:group-hover:text-[#dca0f2] transition-colors">
+              <h3 className="break-words text-base lg:text-lg font-semibold leading-snug text-slate-900 dark:text-white group-hover:text-[#9d31bd] dark:group-hover:text-[#dca0f2] transition-colors">
                 {job.title}
               </h3>
             </div>
 
-            <p className="break-words text-xs md:text-sm text-slate-500 dark:text-[#c1b5ce]">
+            <p className="break-words text-xs lg:text-[13px] text-slate-500 dark:text-[#c1b5ce]">
               {job.departmentName}
             </p>
           </div>
@@ -59,12 +60,14 @@ export default function MatchedJobCard({
 
         {/* Badges Row (Salary and Last Date) */}
         <div className="flex flex-nowrap gap-2 pt-1">
-          <span className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-rose-300/40 bg-rose-50 px-2.5 py-1 text-xs md:text-sm font-medium text-rose-700 dark:border-rose-400/20 dark:bg-rose-500/10 dark:text-rose-300">
-            Last Date: {formattedDate}
+          <span className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-rose-300/40 bg-rose-50 px-2.5 py-1 text-xs lg:text-[13px] font-medium text-rose-700 dark:border-rose-400/20 dark:bg-rose-500/10 dark:text-rose-300">
+            <LuCalendar className="mr-1" />
+            {formattedDate}
           </span>
 
-          <span className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-green-400/30 bg-green-100 px-2.5 py-1 text-xs md:text-sm font-medium text-green-800 dark:border-green-400/30 dark:bg-green-400/10 dark:text-green-300">
-            Pay: {salary}
+          <span className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-green-400/30 bg-green-100 px-2.5 py-1 text-xs lg:text-[13px] font-medium text-green-800 dark:border-green-400/30 dark:bg-green-400/10 dark:text-green-300">
+            <LuBadgeDollarSign className="mr-1" />
+            {salary}
           </span>
         </div>
       </div>
