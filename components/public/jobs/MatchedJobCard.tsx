@@ -26,7 +26,22 @@ export default function MatchedJobCard({
 
   return (
     <Card
-      className="relative group rounded-[28px] border border-slate-300 dark:border-white/20 bg-slate-50/50 dark:bg-white/[0.02] p-5  hover:-translate-y-1 hover:shadow-xl hover:border-[#9d31bd]/20 dark:hover:border-[#dca0f2]/20 transition-all duration-300 flex flex-col justify-between h-full     overflow-visible"
+      className="
+    relative group
+    rounded-[28px]
+    border border-slate-300 dark:border-white/15
+    bg-slate-50
+    dark:bg-[#12121c]/95
+    p-5
+    hover:-translate-y-1
+    hover:shadow-xl
+    hover:border-[#9d31bd]/30
+    dark:hover:border-[#dca0f2]/30
+    transition-all duration-300
+    flex flex-col justify-between
+    h-full
+    overflow-visible
+  "
       isDisabled={!job.isActive}
       shadow="none"
     >
