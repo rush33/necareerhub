@@ -25,10 +25,16 @@ export default function JobHeader({
   createdAt,
   salaryMax,
   salaryMin,
+  roleName,
 }: JobHeaderProps) {
+  const showRoleName = Boolean(
+    roleName?.trim() &&
+      roleName.trim().toLowerCase() !== title.trim().toLowerCase(),
+  );
+
   return (
     <Card
-      className="border border-default-100 rounded-xl p-4 bg-content1"
+      className="border border-slate-300 dark:border-white/20 rounded-[28px] px-6 pt-6 pb-2 bg-content1 backdrop-blur-md"
       shadow="none"
     >
       <div className="relative">
@@ -73,33 +79,57 @@ export default function JobHeader({
       </div>
 
       <div className="mt-4 mb-2 text-xs md:text-sm">
-        <span className="inline-flex items-center flex-wrap gap-2">
+        <div className="flex">
           <JobChip
-            className="inline-flex align-middle"
+            className="w-full justify-center sm:justify-start sm:w-auto"
             label={`Closes: ${formatDateWithTime(lastDate).includes("11:59") ? formatDate(lastDate) : formatDateWithTime(lastDate)}`}
             type="date"
           />
 
           {salaryMin != 0 && salaryMax != 0 && (
             <JobChip
-              className="inline-flex align-middle"
+              className="w-full justify-center sm:justify-start sm:w-auto"
               label={
                 salaryMin == salaryMax
-                  ? `Pay: ${formatINR(salaryMax)}`
-                  : `Pay: ${formatINR(salaryMin)} - ${formatINR(salaryMax)}`
+                  ? `${formatINR(salaryMax)}`
+                  : `${formatINR(salaryMin)} - ${formatINR(salaryMax)}`
               }
               type="payScale"
             />
           )}
-        </span>
+        </div>
       </div>
 
       <p className="mt-2 text-[13px] md:text-base !text-gray-700 dark:!text-white">
         {overview}
       </p>
 
+      {/* {showRoleName && (
+        <div className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-purple-400/30 bg-purple-500/10 px-3 py-1">
+          <LuCheck className="h-3.5 w-3.5 text-purple-600 dark:text-purple-300" />
+          <span className="text-sm font-medium text-purple-700 dark:text-purple-300">
+            Eligible for {roleName}
+          </span>
+        </div>
+      )} */}
+
+      {showRoleName && (
+        <p className="mt-2 flex items-center gap-2 text-sm font-medium text-purple-700 dark:text-purple-300">
+          <span className="h-1.5 w-1.5 rounded-full bg-purple-500" />
+          You are eligible for{" "}
+          <span className="font-semibold dark:text-fuchsia-400 text-fuchsia-700 underline underline-offset-4 decoration-fuchsia-400/50">
+            {roleName}
+          </span>
+        </p>
+      )}
+
       <div className="mt-4 flex justify-center lg:hidden">
-        <ShareJobButton overview={overview} title={title} variant="mobile" />
+        <ShareJobButton
+          className="font-semibold"
+          overview={overview}
+          title={title}
+          variant="mobile"
+        />
       </div>
     </Card>
   );

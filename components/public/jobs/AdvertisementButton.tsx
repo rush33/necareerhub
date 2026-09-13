@@ -15,7 +15,7 @@ export const AdvertisementButton = ({
     return (
       <Button
         as="a"
-        className="w-full"
+        className="w-full rounded-2xl border border-slate-300 font-semibold dark:border-white/20"
         endContent={<DocumentTextIcon className="h-4 w-4" />}
         href={advertisementUrl[0].url}
         target="_blank"
@@ -29,7 +29,7 @@ export const AdvertisementButton = ({
   return (
     <Popover backdrop="opaque" placement="bottom-start">
       <PopoverTrigger>
-        <Button className="w-full" variant={variant}>
+        <Button className="w-full rounded-2xl border border-slate-300 dark:border-white/20" variant={variant}>
           Notice ({advertisementUrl.length})
         </Button>
       </PopoverTrigger>

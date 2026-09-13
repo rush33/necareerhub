@@ -7,7 +7,7 @@ export function ProfileDropdownSkeleton() {
     <>
       {/* Desktop */}
       <NavbarContent
-        className="hidden sm:flex basis-1/5 sm:basis-full"
+        className="hidden lg:flex basis-1/5 lg:basis-full"
         justify="end"
       >
         <NavbarItem className="flex items-center gap-1">
@@ -17,7 +17,7 @@ export function ProfileDropdownSkeleton() {
       </NavbarContent>
 
       {/* Mobile */}
-      <NavbarContent className="sm:hidden basis-1 pl-4" justify="end">
+      <NavbarContent className="lg:hidden basis-1 pl-4" justify="end">
         <div className="w-16 h-7 rounded-full bg-default-100 animate-pulse" />
       </NavbarContent>
     </>

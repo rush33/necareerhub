@@ -24,9 +24,6 @@ export type JobFormValues = {
   title?: string | null;
   department_id?: string | null;
   category?: string | null;
-  sub_category?: string | null;
-  state?: string | null;
-  min_qualification?: string | null;
   overview?: string | null;
   description?: string | null;
   application_fee?: number | null;
@@ -35,6 +32,14 @@ export type JobFormValues = {
   last_date?: string | null;
   keywords?: string[];
   advertisement_url?: unknown;
+  age_min?: number | null;
+  age_max_gen?: number | null;
+  sector_id?: number | null;
+  state_id?: number | null;
+  eligibility_criteria?: string | null;
+  salary_min?: number | null;
+  salary_max?: number | null;
+  state?: string | null;
 };
 
 export type CreateJobState = {

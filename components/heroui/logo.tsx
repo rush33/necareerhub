@@ -1,11 +1,22 @@
-/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import NextLink from "next/link";
 
-const Logo = () => {
+import { useAuth } from "@/components/auth/AuthProvider";
+
+type LogoProps = {
+  href?: string;
+};
+
+const Logo = ({ href: hrefOverride }: LogoProps) => {
+  const { isAuthenticated } = useAuth();
+
+  const href =
+    hrefOverride ?? (isAuthenticated === true ? "/jobs-for-you" : "/");
+
   return (
-    <NextLink className="flex items-center gap-1" href="/" prefetch={false}>
+    <NextLink className="flex items-center gap-1" href={href} prefetch={false}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         alt="NE Career Hub logo"
         className="block dark:hidden h-[30px] w-[30px]"
@@ -15,6 +26,7 @@ const Logo = () => {
         width={30}
       />
 
+      {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         alt="NE Career Hub logo"
         className="hidden dark:block h-[30px] w-[30px]"

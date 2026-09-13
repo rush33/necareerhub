@@ -122,18 +122,21 @@ export function ThemeSwitch({
       >
         <DropdownItem
           key="light"
+          classNames={{ title: "text-base md:text-lg" }}
           startContent={<SunIcon className="h-4 w-4" />}
         >
           Light
         </DropdownItem>
         <DropdownItem
           key="dark"
+          classNames={{ title: "text-base md:text-lg" }}
           startContent={<MoonIcon className="h-4 w-4" />}
         >
           Dark
         </DropdownItem>
         <DropdownItem
           key="system"
+          classNames={{ title: "text-base md:text-lg" }}
           description={
             mounted && resolvedTheme
               ? `Following ${resolvedTheme} mode`

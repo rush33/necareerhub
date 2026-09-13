@@ -1,8 +1,8 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
 import { Input } from "@heroui/input";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { LuBriefcase } from "react-icons/lu";
 
 import SearchableSelect from "@/components/heroui/SearchableSelect";
 import { JobDetailsSectionProps } from "@/types/addjob";
@@ -16,14 +16,26 @@ export default function JobDetailsSection({
     null,
   );
 
+  // Sync state if values dynamically change (e.g. from AI helper)
+  useEffect(() => {
+    if (values?.department_id) {
+      setSelectedDepartment(values.department_id);
+    }
+  }, [values]);
+
   return (
     <div className="rounded-2xl border border-divider bg-background p-6 space-y-4 mb-6">
-      <h2 className="text-xl font-semibold">Job Details</h2>
+      <h2 className="text-xl font-semibold flex items-center gap-2">
+        <LuBriefcase className="text-purple-500" size={24} />
+        Job Details
+      </h2>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {/* Title */}
         <div>
           <Input
             isRequired
+            defaultValue={values?.title ?? undefined}
             label="Job Title"
             name="title"
             placeholder="Assam Police Recruitment 2026 – Constable, SI, Driver & Grade IV Posts"
@@ -34,6 +46,7 @@ export default function JobDetailsSection({
           )}
         </div>
 
+        {/* Department */}
         <div>
           <SearchableSelect
             isRequired
@@ -58,8 +71,15 @@ export default function JobDetailsSection({
           )}
         </div>
 
+        {/* Overview */}
         <div>
-          <Input isRequired label="Overview" name="overview" variant="faded" />
+          <Input
+            isRequired
+            defaultValue={values?.overview ?? undefined}
+            label="Overview"
+            name="overview"
+            variant="faded"
+          />
           {fieldErrors?.overview && (
             <p className="text-danger text-xs mt-1">
               {fieldErrors.overview[0]}
@@ -67,9 +87,15 @@ export default function JobDetailsSection({
           )}
         </div>
 
+        {/* Fee */}
         <div>
           <Input
             isRequired
+            defaultValue={
+              values?.application_fee != null
+                ? String(values.application_fee)
+                : undefined
+            }
             label="Application Fee"
             name="application_fee"
             type="number"
@@ -82,9 +108,11 @@ export default function JobDetailsSection({
           )}
         </div>
 
+        {/* Last Date */}
         <div>
           <Input
             isRequired
+            defaultValue={values?.last_date ?? undefined}
             label="Last Date"
             name="last_date"
             type="datetime-local"
@@ -97,9 +125,13 @@ export default function JobDetailsSection({
           )}
         </div>
 
+        {/* Keywords */}
         <div>
           <Input
             isRequired
+            defaultValue={
+              values?.keywords ? values.keywords.join(",") : undefined
+            }
             label="Keywords (separated by comma)"
             name="keywords"
             variant="faded"
@@ -111,9 +143,11 @@ export default function JobDetailsSection({
           )}
         </div>
 
+        {/* Source */}
         <div>
           <Input
             isRequired
+            defaultValue={values?.source_website ?? undefined}
             label="Source Website"
             name="source_website"
             variant="faded"
@@ -125,29 +159,82 @@ export default function JobDetailsSection({
           )}
         </div>
 
+        {/* Salary Limits */}
         <div className="flex gap-4">
-          <Input
-            label="Min Salary (₹)"
-            name="salary_min"
-            type="number"
-            variant="faded"
-          />
-          {fieldErrors?.salary_min && (
-            <p className="text-danger text-xs mt-1">
-              {fieldErrors.salary_min[0]}
-            </p>
-          )}
-          <Input
-            label="Max Salary (₹)"
-            name="salary_max"
-            type="number"
-            variant="faded"
-          />
-          {fieldErrors?.salary_max && (
-            <p className="text-danger text-xs mt-1">
-              {fieldErrors.salary_max[0]}
-            </p>
-          )}
+          <div className="flex-1">
+            <Input
+              defaultValue={
+                values?.salary_min != null
+                  ? String(values.salary_min)
+                  : undefined
+              }
+              label="Min Salary (₹)"
+              name="salary_min"
+              type="number"
+              variant="faded"
+            />
+            {fieldErrors?.salary_min && (
+              <p className="text-danger text-xs mt-1">
+                {fieldErrors.salary_min[0]}
+              </p>
+            )}
+          </div>
+          <div className="flex-1">
+            <Input
+              defaultValue={
+                values?.salary_max != null
+                  ? String(values.salary_max)
+                  : undefined
+              }
+              label="Max Salary (₹)"
+              name="salary_max"
+              type="number"
+              variant="faded"
+            />
+            {fieldErrors?.salary_max && (
+              <p className="text-danger text-xs mt-1">
+                {fieldErrors.salary_max[0]}
+              </p>
+            )}
+          </div>
+        </div>
+
+        {/* Age Limits */}
+        <div className="flex gap-4 col-span-1 md:col-span-2">
+          <div className="flex-1">
+            <Input
+              defaultValue={
+                values?.age_min != null ? String(values.age_min) : undefined
+              }
+              label="Min Age Limit"
+              name="age_min"
+              type="number"
+              variant="faded"
+            />
+            {fieldErrors?.age_min && (
+              <p className="text-danger text-xs mt-1">
+                {fieldErrors.age_min[0]}
+              </p>
+            )}
+          </div>
+          <div className="flex-1">
+            <Input
+              defaultValue={
+                values?.age_max_gen != null
+                  ? String(values.age_max_gen)
+                  : undefined
+              }
+              label="Max Age Limit (General)"
+              name="age_max_gen"
+              type="number"
+              variant="faded"
+            />
+            {fieldErrors?.age_max_gen && (
+              <p className="text-danger text-xs mt-1">
+                {fieldErrors.age_max_gen[0]}
+              </p>
+            )}
+          </div>
         </div>
       </div>
     </div>

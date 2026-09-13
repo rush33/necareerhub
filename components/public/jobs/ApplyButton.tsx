@@ -15,6 +15,7 @@ export const ApplyButton = ({
     return (
       <Button
         as="a"
+        className="w-full rounded-2xl font-semibold"
         color="primary"
         endContent={<ArrowTopRightOnSquareIcon className="h-4 w-4" />}
         href={applyUrl[0].url}
@@ -29,7 +30,7 @@ export const ApplyButton = ({
   return (
     <Popover backdrop="blur" placement="bottom-start">
       <PopoverTrigger>
-        <Button className="w-full" color="primary">
+        <Button className="w-full rounded-2xl" color="primary">
           Apply
         </Button>
       </PopoverTrigger>

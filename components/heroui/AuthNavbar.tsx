@@ -8,7 +8,7 @@ export default function AuthNavbar() {
     <Navbar maxWidth="xl" position="sticky">
       <li className="list-none">
         <NavbarBrand className="gap-3 max-w-fit">
-          <Logo />
+          <Logo href="#" />
         </NavbarBrand>
       </li>
       <NavbarContent justify="end">

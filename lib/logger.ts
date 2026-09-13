@@ -95,6 +95,7 @@ async function write(
   const payload = normalizePayload(level, input, context);
 
   // Always keep local console logs
+  /* eslint-disable no-console */
   if (level === "info") console.log(payload);
   if (level === "warn") console.warn(payload);
   if (level === "error") console.error(payload);

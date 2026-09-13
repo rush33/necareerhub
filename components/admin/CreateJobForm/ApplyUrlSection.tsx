@@ -1,17 +1,45 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Input } from "@heroui/input";
 import { Button } from "@heroui/button";
 import { Tooltip } from "@heroui/tooltip";
 import { XMarkIcon } from "@heroicons/react/24/outline";
+import { LuExternalLink } from "react-icons/lu";
 
 import { ApplyUrlEntry, JobFormSectionProps } from "@/types/addjob";
 
-export default function ApplyUrlSection({ fieldErrors }: JobFormSectionProps) {
+export default function ApplyUrlSection({
+  fieldErrors,
+  values,
+}: JobFormSectionProps) {
   const [entries, setEntries] = useState<ApplyUrlEntry[]>([
     { id: crypto.randomUUID(), label: "", url: "" },
   ]);
+
+  useEffect(() => {
+    if (values?.apply_url) {
+      try {
+        const parsed = Array.isArray(values.apply_url)
+          ? values.apply_url
+          : typeof values.apply_url === "string"
+            ? JSON.parse(values.apply_url)
+            : null;
+
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          const mapped = parsed.map((item: any) => ({
+            id: item.id || crypto.randomUUID(),
+            label: item.label || "",
+            url: item.url || "",
+          }));
+
+          setEntries(mapped);
+        }
+      } catch (e) {
+        console.error("Error parsing apply URLs:", e);
+      }
+    }
+  }, [values?.apply_url]);
 
   const handleAddEntry = () => {
     setEntries((prev) => [
@@ -38,7 +66,10 @@ export default function ApplyUrlSection({ fieldErrors }: JobFormSectionProps) {
 
   return (
     <div className="rounded-2xl border border-divider bg-background p-6 space-y-4 mb-6">
-      <h2 className="text-xl font-semibold">Apply Links</h2>
+      <h2 className="text-xl font-semibold flex items-center gap-2">
+        <LuExternalLink className="text-purple-500" size={24} />
+        Apply Links
+      </h2>
 
       <input
         name="apply_url"

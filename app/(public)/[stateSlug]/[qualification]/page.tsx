@@ -146,10 +146,14 @@ export default async function StateQualificationPage({
         isSearchVisible={false}
         isStateVisible={false}
       >
-        <Suspense fallback={<JobsLayoutSkeleton viewMode="filtered" />}>
+        <Suspense
+          fallback={
+            <JobsLayoutSkeleton stateName={stateName} viewMode="state" />
+          }
+        >
           <JobsResultClient
             baseSearchParams={searchParams}
-            currentState={state}
+            currentState={stateName}
             initialData={{
               jobs,
               expiringJobs: [],

@@ -1,63 +1,59 @@
 "use server";
 
-import { redirect } from "next/navigation";
+import type { ActionResult } from "@/types/actions";
 
 import { createServerSupabaseClient } from "@/lib/supabase/server";
-import { getStateIdFromSlug } from "@/utils/helpers";
+import { supabaseAdmin } from "@/lib/supabase/admin";
 
-export async function saveProfile(formData: FormData) {
+export async function saveProfile(formData: FormData): Promise<ActionResult> {
   const name = formData.get("name")?.toString().trim();
-  const stateSlug = formData.get("state")?.toString().trim();
+  const stateId = formData.get("state_id")?.toString().trim();
 
-  if (!name) {
-    throw new Error("Name is required");
-  }
+  if (!name) return { error: "Name is required" };
+  if (name.length < 2) return { error: "Please enter your full name" };
+  if (name.length > 80) return { error: "Name is too long" };
+  if (!stateId) return { error: "State is required" };
 
-  if (name.length < 2) {
-    throw new Error("Please enter your full name");
-  }
+  const parsedStateId = parseInt(stateId);
 
-  if (name.length > 80) {
-    throw new Error("Name is too long");
-  }
-
-  if (!stateSlug) {
-    return { error: "State is required" };
-  }
-
-  const stateId = getStateIdFromSlug(stateSlug);
-
-  if (!stateId) {
-    return { error: "Invalid state selected" };
-  }
+  if (isNaN(parsedStateId)) return { error: "Invalid state selected" };
 
   try {
     const supabase = await createServerSupabaseClient();
-
     const {
-      data: { user },
+      data: { session },
       error: authError,
-    } = await supabase.auth.getUser();
+    } = await supabase.auth.getSession();
 
-    if (!user || authError || !user.email) {
+    if (!session?.user || authError) {
       return { error: "Your session has expired. Please log in again." };
     }
 
+    const user = session.user;
+
     const { error: dbError } = await supabase.from("profiles").upsert({
       id: user.id,
-      email: user.email,
+      email: user.email!,
       name,
-      state_id: stateId,
+      state_id: parsedStateId,
+      updated_at: new Date().toISOString(),
     });
 
-    if (dbError) {
-      return { error: "Failed to save profile. Please try again." };
+    if (dbError) return { error: "Failed to save profile. Please try again." };
+
+    const { error: adminError } = await supabaseAdmin.auth.admin.updateUserById(
+      user.id,
+      {
+        app_metadata: { next_step: "qualification" },
+      },
+    );
+
+    if (adminError) {
+      console.error("Failed to set next_step:", adminError);
     }
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  } catch (err) {
+
+    return { success: true };
+  } catch {
     return { error: "An unexpected error occurred." };
   }
-
-  // Go to next onboarding step
-  redirect("/onboarding/preferences");
 }

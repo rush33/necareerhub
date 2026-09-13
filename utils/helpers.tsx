@@ -120,6 +120,10 @@ export function getStateName(slug: string) {
   return STATES.find((s) => s.slug === slug)?.name;
 }
 
+export function getStateNameFromId(id: number): string {
+  return STATES.find((s) => s.id === id)?.name ?? "";
+}
+
 export function getStateIdFromSlug(slug: string) {
   return STATES.find((s) => s.slug === slug)?.id;
 }
@@ -195,4 +199,10 @@ export function formatBoldText(text: string) {
   return parts.map((part, index) =>
     index % 2 === 1 ? <strong key={index}>{part}</strong> : part,
   );
+}
+
+export function normalizeString(str: string): string {
+  if (!str) return "";
+
+  return str.toLowerCase().replace(/[.\s\-_/\\,()]+/g, "");
 }

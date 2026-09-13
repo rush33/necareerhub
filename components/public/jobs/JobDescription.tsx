@@ -23,7 +23,7 @@ export default function JobDescription({ content }: JobDescriptionProps) {
       const wrapper = document.createElement("div");
 
       wrapper.className =
-        "table-scroll-wrapper overflow-x-auto w-full my-4 rounded-lg border border-divider shadow-sm";
+        "table-scroll-wrapper overflow-x-auto w-full my-4 rounded-2xl border border-slate-300 dark:border-white/20 shadow-sm";
 
       table.parentNode?.insertBefore(wrapper, table);
       wrapper.appendChild(table);
@@ -61,7 +61,7 @@ export default function JobDescription({ content }: JobDescriptionProps) {
 
   return (
     <Card
-      className="border border-default-100 rounded-xl p-4 bg-content1"
+      className="border border-slate-300 dark:border-white/20 rounded-[28px] p-6 bg-content1 backdrop-blur-md"
       shadow="none"
     >
       <div className="text-default-700 leading-relaxed">

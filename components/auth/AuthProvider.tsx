@@ -15,6 +15,7 @@ import { AuthState, SessionUser } from "@/types/job";
 type AuthContextValue = {
   isAuthenticated: AuthState;
   user: SessionUser;
+  onboardingComplete: boolean;
   logout: () => Promise<void>;
 };
 
@@ -70,12 +71,13 @@ function mapSessionUser(
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [isAuthenticated, setIsAuthenticated] = useState<AuthState>(null);
   const [user, setUser] = useState<SessionUser>(null);
+  const [onboardingComplete, setOnboardingComplete] = useState(false);
   const supabase = useMemo(() => createClient(), []);
 
   useEffect(() => {
     let mounted = true;
 
-    const applySession = (
+    const applySession = async (
       session: Awaited<
         ReturnType<ReturnType<typeof createClient>["auth"]["getSession"]>
       >["data"]["session"],
@@ -85,7 +87,32 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (!mounted) return;
 
       setIsAuthenticated(authenticated);
-      setUser(mapSessionUser(session));
+
+      setOnboardingComplete(
+        session?.user?.app_metadata?.onboarding_complete === true,
+      );
+
+      if (session?.user) {
+        try {
+          const { data: profile } = await supabase
+            .from("profiles")
+            .select("role")
+            .eq("id", session.user.id)
+            .single();
+
+          setUser({
+            id: session.user.id,
+            name: session.user.user_metadata?.name?.split(" ")[0] || "Profile",
+            avatar: session.user.user_metadata?.avatar_url || "",
+            role: profile?.role || "user",
+          });
+        } catch {
+          setUser(mapSessionUser(session));
+        }
+      } else {
+        setUser(null);
+      }
+
       document.documentElement.setAttribute(
         "data-auth",
         authenticated ? "authenticated" : "guest",
@@ -122,12 +149,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     () => ({
       isAuthenticated,
       user,
+      onboardingComplete,
       logout: async () => {
         await supabase.auth.signOut();
         clearNechAuthCookie();
         document.documentElement.setAttribute("data-auth", "guest");
         setIsAuthenticated(false);
         setUser(null);
+        setOnboardingComplete(false);
       },
     }),
     [isAuthenticated, user, supabase],

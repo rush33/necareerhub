@@ -21,6 +21,7 @@ export interface JobCardProps {
   createdAt: string;
   departmentName: string;
   departmentLogo: string;
+  roleName?: string | null;
 }
 export interface SavedJobItem {
   savedAt: string;
@@ -82,6 +83,7 @@ export interface JobHeaderProps {
   departmentLogo: string;
   salaryMax?: number;
   salaryMin?: number;
+  roleName?: string | null;
 }
 
 export type HomePageProps = {
@@ -108,6 +110,7 @@ export type JobSearchParams = {
 
 export type JobPageProps = {
   params: Promise<{ slug: string }>;
+  searchParams?: Promise<{ role?: string }>;
 };
 
 export type StatePageProps = {
@@ -141,19 +144,16 @@ export interface JobDetails {
   createdAt: string;
   departmentName: string;
   departmentLogo: string;
-  minQualification: string;
-  subCategory: string;
-  state: string;
   isSaved: boolean;
   salaryMax?: number | null;
   salaryMin?: number | null;
+  roleName?: string | null;
 }
 
 export type TelegramJob = {
   slug: string;
   title: string;
   state: string;
-  minQualification: string;
   departmentName: string;
   lastDate: string;
 };
@@ -193,6 +193,7 @@ export type SessionUser = {
   id: string;
   name: string;
   avatar: string;
+  role?: string;
 } | null;
 
 export type Cursor = {
@@ -201,3 +202,29 @@ export type Cursor = {
   state?: string;
   excludeIds?: string[];
 };
+
+export interface JobEligibilityCriteria {
+  id: string;
+  job_id: string;
+  group_id: number;
+  qualification_level_id: number;
+  degree_id: number | null;
+  specialization_id: number | null;
+  functional_area_id: number | null;
+  exp_years_required: number;
+  required_certification_ids: number[];
+  created_at: string;
+  updated_at: string;
+  role_name: string | null;
+}
+
+export type GroupCriteria = {
+  qualification_level_id: string;
+  degree_id: string;
+  specialization_id: string;
+  functional_area_id: string;
+  exp_years_required: string;
+  required_certification_ids: string[];
+};
+
+export type ViewMode = "home" | "state" | "filtered";

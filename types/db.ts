@@ -1,4 +1,4 @@
-import { Database } from "@/database.types";
+import { Database } from "@/types/database.types";
 
 export type AdvertisementsJson =
   Database["public"]["Tables"]["jobs"]["Row"]["advertisement_url"];
@@ -16,13 +16,15 @@ export type DbJobCardRow = {
   slug: string;
   title: string;
   category: string;
-  state: string;
   last_date: string;
   created_at: string;
   is_active: boolean;
   departments: {
     name: string;
     image_url: string;
+  } | null;
+  states: {
+    name: string;
   } | null;
   saved_jobs?: { job_id: string; user_id?: string }[];
 };
@@ -60,14 +62,14 @@ export type DbJobDetails = {
   created_at: string;
   department_id?: string;
   keywords?: string[];
-  min_qualification: string;
   salary_max?: number | null;
   salary_min?: number | null;
-  state: string;
-  sub_category: string;
   departments?: {
     name: string;
     image_url: string;
+  } | null;
+  states?: {
+    name: string;
   } | null;
   saved_jobs?: { job_id: string }[];
 };

@@ -1,19 +1,45 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Input } from "@heroui/input";
 import { Button } from "@heroui/button";
 import { Tooltip } from "@heroui/tooltip";
 import { XMarkIcon } from "@heroicons/react/24/outline";
+import { LuMegaphone } from "react-icons/lu";
 
 import { ApplyUrlEntry, JobFormSectionProps } from "@/types/addjob";
 
 export default function AdvertisementUrlsSection({
   fieldErrors,
+  values,
 }: JobFormSectionProps) {
   const [entries, setEntries] = useState<ApplyUrlEntry[]>([
     { id: crypto.randomUUID(), label: "", url: "" },
   ]);
+
+  useEffect(() => {
+    if (values?.advertisement_url) {
+      try {
+        const parsed = Array.isArray(values.advertisement_url)
+          ? values.advertisement_url
+          : typeof values.advertisement_url === "string"
+            ? JSON.parse(values.advertisement_url)
+            : null;
+
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          const mapped = parsed.map((item: any) => ({
+            id: item.id || crypto.randomUUID(),
+            label: item.label || "",
+            url: item.url || "",
+          }));
+
+          setEntries(mapped);
+        }
+      } catch (e) {
+        console.error("Error parsing advertisement URLs:", e);
+      }
+    }
+  }, [values?.advertisement_url]);
 
   const handleAddEntry = () => {
     setEntries((prev) => [
@@ -40,7 +66,10 @@ export default function AdvertisementUrlsSection({
 
   return (
     <div className="rounded-2xl border border-divider bg-background p-6 space-y-4 mb-6">
-      <h2 className="text-xl font-semibold">Advertisement Links</h2>
+      <h2 className="text-xl font-semibold flex items-center gap-2">
+        <LuMegaphone className="text-purple-500" size={24} />
+        Advertisement Links
+      </h2>
 
       <input
         name="noticeLinks"

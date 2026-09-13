@@ -7,10 +7,30 @@ export type Json =
   | Json[];
 
 export type Database = {
-  // Allows to automatically instantiate createClient with right options
-  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
-  __InternalSupabase: {
-    PostgrestVersion: "14.1";
+  graphql_public: {
+    Tables: {
+      [_ in never]: never;
+    };
+    Views: {
+      [_ in never]: never;
+    };
+    Functions: {
+      graphql: {
+        Args: {
+          extensions?: Json;
+          operationName?: string;
+          query?: string;
+          variables?: Json;
+        };
+        Returns: Json;
+      };
+    };
+    Enums: {
+      [_ in never]: never;
+    };
+    CompositeTypes: {
+      [_ in never]: never;
+    };
   };
   public: {
     Tables: {
@@ -20,10 +40,8 @@ export type Database = {
           content: string;
           created_at: string;
           id: string;
-          read_time: number | null;
           slug: string;
           title: string;
-          type: string | null;
           updated_at: string;
         };
         Insert: {
@@ -31,10 +49,8 @@ export type Database = {
           content: string;
           created_at?: string;
           id?: string;
-          read_time?: number | null;
           slug: string;
           title: string;
-          type?: string | null;
           updated_at?: string;
         };
         Update: {
@@ -42,10 +58,8 @@ export type Database = {
           content?: string;
           created_at?: string;
           id?: string;
-          read_time?: number | null;
           slug?: string;
           title?: string;
-          type?: string | null;
           updated_at?: string;
         };
         Relationships: [
@@ -144,9 +158,92 @@ export type Database = {
           },
         ];
       };
+      job_eligibility_criteria: {
+        Row: {
+          created_at: string;
+          degree_id: number | null;
+          exp_years_required: number;
+          functional_area_id: number | null;
+          group_id: number;
+          id: string;
+          job_id: string;
+          qualification_level_id: number;
+          required_certification_ids: number[];
+          role_name: string | null;
+          specialization_id: number | null;
+          updated_at: string;
+        };
+        Insert: {
+          created_at?: string;
+          degree_id: number | null;
+          exp_years_required?: number;
+          functional_area_id?: number | null;
+          group_id: number;
+          id?: string;
+          job_id: string;
+          qualification_level_id: number;
+          required_certification_ids?: number[];
+          role_name?: string | null;
+          specialization_id?: number | null;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          degree_id?: number | null;
+          exp_years_required?: number;
+          functional_area_id?: number | null;
+          group_id?: number;
+          id?: string;
+          job_id?: string;
+          qualification_level_id?: number;
+          required_certification_ids?: number[];
+          role_name?: string | null;
+          specialization_id?: number | null;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "job_eligibility_criteria_degree_id_fkey";
+            columns: ["degree_id"];
+            isOneToOne: false;
+            referencedRelation: "master_degrees";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "job_eligibility_criteria_functional_area_id_fkey";
+            columns: ["functional_area_id"];
+            isOneToOne: false;
+            referencedRelation: "master_functional_areas";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "job_eligibility_criteria_job_id_fkey";
+            columns: ["job_id"];
+            isOneToOne: false;
+            referencedRelation: "jobs";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "job_eligibility_criteria_qualification_level_id_fkey";
+            columns: ["qualification_level_id"];
+            isOneToOne: false;
+            referencedRelation: "master_qualification_levels";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "job_eligibility_criteria_specialization_id_fkey";
+            columns: ["specialization_id"];
+            isOneToOne: false;
+            referencedRelation: "master_specializations";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       jobs: {
         Row: {
           advertisement_url: Json;
+          age_max_gen: number | null;
+          age_min: number | null;
           application_fee: number;
           apply_url: Json;
           category: string;
@@ -157,19 +254,19 @@ export type Database = {
           is_active: boolean;
           keywords: string[];
           last_date: string;
-          min_qualification: string;
-          min_qualification_rank: number;
           overview: string;
           salary_max: number | null;
           salary_min: number | null;
+          sector_id: number | null;
           slug: string;
           source_website: string;
-          state: string;
-          sub_category: string;
+          state_id: number | null;
           title: string;
         };
         Insert: {
           advertisement_url?: Json;
+          age_max_gen?: number | null;
+          age_min?: number | null;
           application_fee: number;
           apply_url: Json;
           category: string;
@@ -180,19 +277,19 @@ export type Database = {
           is_active?: boolean;
           keywords: string[];
           last_date: string;
-          min_qualification: string;
-          min_qualification_rank: number;
           overview: string;
           salary_max?: number | null;
           salary_min?: number | null;
+          sector_id?: number | null;
           slug: string;
           source_website: string;
-          state: string;
-          sub_category: string;
+          state_id?: number | null;
           title: string;
         };
         Update: {
           advertisement_url?: Json;
+          age_max_gen?: number | null;
+          age_min?: number | null;
           application_fee?: number;
           apply_url?: Json;
           category?: string;
@@ -203,15 +300,13 @@ export type Database = {
           is_active?: boolean;
           keywords?: string[];
           last_date?: string;
-          min_qualification?: string;
-          min_qualification_rank?: number;
           overview?: string;
           salary_max?: number | null;
           salary_min?: number | null;
+          sector_id?: number | null;
           slug?: string;
           source_website?: string;
-          state?: string;
-          sub_category?: string;
+          state_id?: number | null;
           title?: string;
         };
         Relationships: [
@@ -220,6 +315,20 @@ export type Database = {
             columns: ["department_id"];
             isOneToOne: false;
             referencedRelation: "departments";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "jobs_sector_id_fkey";
+            columns: ["sector_id"];
+            isOneToOne: false;
+            referencedRelation: "master_sectors";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "jobs_state_id_fkey";
+            columns: ["state_id"];
+            isOneToOne: false;
+            referencedRelation: "states";
             referencedColumns: ["id"];
           },
         ];
@@ -296,6 +405,139 @@ export type Database = {
         };
         Relationships: [];
       };
+      master_category_reservations: {
+        Row: {
+          category_code: string;
+          id: number;
+          relaxation_years: number;
+        };
+        Insert: {
+          category_code: string;
+          id: number;
+          relaxation_years?: number;
+        };
+        Update: {
+          category_code?: string;
+          id?: number;
+          relaxation_years?: number;
+        };
+        Relationships: [];
+      };
+      master_certifications: {
+        Row: {
+          id: number;
+          name: string;
+        };
+        Insert: {
+          id?: number;
+          name: string;
+        };
+        Update: {
+          id?: number;
+          name?: string;
+        };
+        Relationships: [];
+      };
+      master_degrees: {
+        Row: {
+          id: number;
+          name: string;
+          qualification_level_id: number;
+        };
+        Insert: {
+          id?: number;
+          name: string;
+          qualification_level_id: number;
+        };
+        Update: {
+          id?: number;
+          name?: string;
+          qualification_level_id?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "master_degrees_qualification_level_id_fkey";
+            columns: ["qualification_level_id"];
+            isOneToOne: false;
+            referencedRelation: "master_qualification_levels";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      master_functional_areas: {
+        Row: {
+          id: number;
+          name: string;
+        };
+        Insert: {
+          id?: number;
+          name: string;
+        };
+        Update: {
+          id?: number;
+          name?: string;
+        };
+        Relationships: [];
+      };
+      master_qualification_levels: {
+        Row: {
+          id: number;
+          name: string;
+        };
+        Insert: {
+          id: number;
+          name: string;
+        };
+        Update: {
+          id?: number;
+          name?: string;
+        };
+        Relationships: [];
+      };
+      master_sectors: {
+        Row: {
+          id: number;
+          legacy_key: string;
+          name: string;
+        };
+        Insert: {
+          id: number;
+          legacy_key: string;
+          name: string;
+        };
+        Update: {
+          id?: number;
+          legacy_key?: string;
+          name?: string;
+        };
+        Relationships: [];
+      };
+      master_specializations: {
+        Row: {
+          degree_id: number | null;
+          id: number;
+          name: string;
+        };
+        Insert: {
+          degree_id?: number | null;
+          id?: number;
+          name: string;
+        };
+        Update: {
+          degree_id?: number | null;
+          id?: number;
+          name?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "master_specializations_degree_id_fkey";
+            columns: ["degree_id"];
+            isOneToOne: false;
+            referencedRelation: "master_degrees";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       notifications: {
         Row: {
           created_at: string | null;
@@ -350,35 +592,60 @@ export type Database = {
       profiles: {
         Row: {
           avatar_url: string | null;
+          category_id: number | null;
+          certification_ids: number[] | null;
           created_at: string;
-          email: string;
-          id: string;
-          name: string | null;
-          role: string;
+          date_of_birth: string | null;
           state_id: number | null;
+          email: string;
+          gender: string | null;
+          id: string;
+          is_pwd: boolean | null;
+          name: string | null;
+          phone_number: string | null;
+          role: string;
           updated_at: string;
         };
         Insert: {
           avatar_url?: string | null;
+          category_id?: number | null;
+          certification_ids?: number[] | null;
           created_at?: string;
-          email: string;
-          id: string;
-          name?: string | null;
-          role?: string;
+          date_of_birth?: string | null;
           state_id?: number | null;
+          email: string;
+          gender?: string | null;
+          id: string;
+          is_pwd?: boolean | null;
+          name?: string | null;
+          phone_number?: string | null;
+          role?: string;
           updated_at?: string;
         };
         Update: {
           avatar_url?: string | null;
+          category_id?: number | null;
+          certification_ids?: number[] | null;
           created_at?: string;
-          email?: string;
-          id?: string;
-          name?: string | null;
-          role?: string;
+          date_of_birth?: string | null;
           state_id?: number | null;
+          email?: string;
+          gender?: string | null;
+          id?: string;
+          is_pwd?: boolean | null;
+          name?: string | null;
+          phone_number?: string | null;
+          role?: string;
           updated_at?: string;
         };
         Relationships: [
+          {
+            foreignKeyName: "profiles_category_id_fkey";
+            columns: ["category_id"];
+            isOneToOne: false;
+            referencedRelation: "master_category_reservations";
+            referencedColumns: ["id"];
+          },
           {
             foreignKeyName: "profiles_state_id_fkey";
             columns: ["state_id"];
@@ -442,25 +709,64 @@ export type Database = {
         };
         Relationships: [];
       };
+      user_experiences: {
+        Row: {
+          created_at: string | null;
+          exp_years: number;
+          functional_area_id: number;
+          id: string;
+          user_id: string;
+        };
+        Insert: {
+          created_at?: string | null;
+          exp_years?: number;
+          functional_area_id: number;
+          id?: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string | null;
+          exp_years?: number;
+          functional_area_id?: number;
+          id?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "user_experiences_functional_area_id_fkey";
+            columns: ["functional_area_id"];
+            isOneToOne: false;
+            referencedRelation: "master_functional_areas";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "user_experiences_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       user_preferences: {
         Row: {
           alert_frequency: string;
-          categories: string[];
           created_at: string;
+          preferred_sector_ids: number[] | null;
           updated_at: string;
           user_id: string;
         };
         Insert: {
           alert_frequency?: string;
-          categories?: string[];
           created_at?: string;
+          preferred_sector_ids?: number[] | null;
           updated_at?: string;
           user_id: string;
         };
         Update: {
           alert_frequency?: string;
-          categories?: string[];
           created_at?: string;
+          preferred_sector_ids?: number[] | null;
           updated_at?: string;
           user_id?: string;
         };
@@ -469,6 +775,68 @@ export type Database = {
             foreignKeyName: "user_preferences_user_id_fkey";
             columns: ["user_id"];
             isOneToOne: true;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      user_qualifications: {
+        Row: {
+          created_at: string;
+          degree_id: number | null;
+          id: string;
+          passing_year: number | null;
+          qualification_level_id: number;
+          specialization_id: number | null;
+          updated_at: string;
+          user_id: string;
+        };
+        Insert: {
+          created_at?: string;
+          degree_id?: number | null;
+          id?: string;
+          passing_year?: number | null;
+          qualification_level_id: number;
+          specialization_id?: number | null;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          degree_id?: number | null;
+          id?: string;
+          passing_year?: number | null;
+          qualification_level_id?: number;
+          specialization_id?: number | null;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "user_qualifications_degree_id_fkey";
+            columns: ["degree_id"];
+            isOneToOne: false;
+            referencedRelation: "master_degrees";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "user_qualifications_qualification_level_id_fkey";
+            columns: ["qualification_level_id"];
+            isOneToOne: false;
+            referencedRelation: "master_qualification_levels";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "user_qualifications_specialization_id_fkey";
+            columns: ["specialization_id"];
+            isOneToOne: false;
+            referencedRelation: "master_specializations";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "user_qualifications_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
             referencedRelation: "profiles";
             referencedColumns: ["id"];
           },
@@ -491,6 +859,20 @@ export type Database = {
           slug: string;
           title: string;
           user_id: string;
+        }[];
+      };
+      get_personalised_jobs: {
+        Args: { current_user_id: string };
+        Returns: {
+          edu_fit_score: number;
+          home_state_boost_score: number;
+          id: string;
+          job_origin: string;
+          last_date: string;
+          sector_pref_score: number;
+          spec_precision_score: number;
+          title: string;
+          total_relevance_score: number;
         }[];
       };
       latest_job_per_state: {
@@ -632,6 +1014,9 @@ export type CompositeTypes<
     : never;
 
 export const Constants = {
+  graphql_public: {
+    Enums: {},
+  },
   public: {
     Enums: {},
   },

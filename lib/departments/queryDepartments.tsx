@@ -1,6 +1,6 @@
 import { SupabaseClient } from "@supabase/supabase-js";
 
-import { Database } from "@/database.types";
+import { Database } from "@/types/database.types";
 
 export async function queryDepartments(supabase: SupabaseClient<Database>) {
   let query = supabase

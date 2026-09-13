@@ -24,14 +24,14 @@ export async function fetchJobBySlug({
       source_website,
       created_at,
       is_active,
-      sub_category,
-      min_qualification,
-      state,
       salary_min,
       salary_max,
       departments (
         name,
         image_url
+      ),
+      states (
+        name
       )`,
     )
     .eq("slug", slug)
@@ -40,7 +40,9 @@ export async function fetchJobBySlug({
 
   if (error || !data) return null;
 
-  const mapped = mapJobDetails(data as Parameters<typeof mapJobDetails>[0]);
+  const mapped = mapJobDetails(
+    data as unknown as Parameters<typeof mapJobDetails>[0],
+  );
 
   return { ...mapped, isSaved: false };
 }

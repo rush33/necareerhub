@@ -1,8 +1,8 @@
 import {
   AdvertisementsJson,
-  DbJob,
   DbJobCardRow,
   DbJobDetails,
+  DbJobInsert,
 } from "@/types/db";
 import {
   JobCardProps,
@@ -23,12 +23,16 @@ export function mapToJobCardWithAuth(
     ? job.departments[0]
     : job.departments;
 
+  const stateName = Array.isArray(job.states)
+    ? job.states[0]?.name
+    : job.states?.name;
+
   return {
     id: job.id,
     slug: job.slug,
     title: job.title,
     category: job.category,
-    state: job.state,
+    state: stateName ?? "All India",
     lastDate: job.last_date,
     isActive: job.is_active,
     isLoggedIn,
@@ -52,6 +56,10 @@ export function mapJobDetails(data: DbJobDetails): JobDetails {
     ? (data.advertisement_url as LabelledLink[])
     : [];
 
+  const stateName = Array.isArray(data.states)
+    ? data.states[0]?.name
+    : data.states?.name;
+
   return {
     id: data.id,
     slug: data.slug,
@@ -66,23 +74,33 @@ export function mapJobDetails(data: DbJobDetails): JobDetails {
     createdAt: data.created_at,
     departmentName: data.departments?.name ?? "",
     departmentLogo: data.departments?.image_url ?? "",
-    minQualification: data.min_qualification,
-    state: data.state,
-    subCategory: data.sub_category,
     isSaved: (data.saved_jobs?.length ?? 0) > 0,
     salaryMax: data.salary_max ?? undefined,
     salaryMin: data.salary_min ?? undefined,
   };
 }
 
-export function mapJobToDb(job: JobPayload): Omit<DbJob, "id"> {
+export function mapJobToDb(job: JobPayload): Omit<DbJobInsert, "id"> {
   return {
-    ...job,
-    salary_min: job.salary_min ?? null,
-    salary_max: job.salary_max ?? null,
-    apply_url: job.apply_url as AdvertisementsJson,
+    title: job.title,
+    category: job.category,
+    overview: job.overview,
+    description: job.description,
+    last_date: job.last_date,
     advertisement_url: job.advertisement_url as AdvertisementsJson,
+    source_website: job.source_website,
+    keywords: job.keywords,
+    department_id: job.department_id,
     created_at: new Date().toISOString(),
     is_active: true,
+    application_fee: job.application_fee,
+    slug: job.slug,
+    apply_url: job.apply_url as AdvertisementsJson,
+    salary_min: job.salary_min ?? null,
+    salary_max: job.salary_max ?? null,
+    sector_id: job.sector_id ?? null,
+    age_min: job.age_min ?? null,
+    age_max_gen: job.age_max_gen ?? null,
+    state_id: job.state_id ?? null,
   };
 }

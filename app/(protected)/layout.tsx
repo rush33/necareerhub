@@ -3,9 +3,9 @@ import type { ReactNode } from "react";
 import { redirect } from "next/navigation";
 
 import { createServerSupabaseClient } from "@/lib/supabase/server";
-import Footer from "@/components/heroui/Footer";
 import Header from "@/components/heroui/Header";
 import BottomNavbar from "@/components/heroui/BottomNavbar";
+import Footer from "@/components/heroui/Footer";
 
 export default async function ProtectedLayout({
   children,
@@ -31,12 +31,12 @@ export default async function ProtectedLayout({
       <div className="relative z-10 flex min-h-screen flex-col">
         <Header />
 
-        <main className="container mx-auto max-w-7xl px-6 pt-8 pb-16 md:pb-0 flex-grow">
+        <main className="container mx-auto max-w-7xl px-6 pt-8 pb-16 lg:pb-0 flex-grow">
           {children}
         </main>
       </div>
-      <BottomNavbar />
       <Footer />
+      <BottomNavbar />
     </div>
   );
 }

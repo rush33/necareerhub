@@ -55,8 +55,13 @@ export async function generateMetadata({
   };
 }
 
-export default async function JobDetailPage({ params }: JobPageProps) {
+export default async function JobDetailPage({
+  params,
+  searchParams,
+}: JobPageProps) {
   const { slug } = await params;
+  const searchParamsResolved = searchParams ? await searchParams : undefined;
+  const roleName = searchParamsResolved?.role || undefined;
 
   const job = await getJob(slug);
 
@@ -67,9 +72,6 @@ export default async function JobDetailPage({ params }: JobPageProps) {
   const expiryDate = job.lastDate
     ? new Date(job.lastDate).toISOString()
     : new Date("2099-12-31").toISOString();
-  const isPanIndia = job.state === "all";
-  const stateName = getStateName(job.state as StateKey) ?? job.state;
-  const mappedCredential = mapQualificationToGoogleEnum(job.minQualification);
   const cleanDescription = stripHtmlToText(job.description);
   const hasVisibleSalary = Boolean(job.salaryMin && job.salaryMax);
 
@@ -91,24 +93,6 @@ export default async function JobDetailPage({ params }: JobPageProps) {
       ...(job.sourceWebsite ? { sameAs: job.sourceWebsite } : {}),
       ...(job.departmentLogo ? { logo: job.departmentLogo } : {}),
     },
-    ...(isPanIndia
-      ? {
-          jobLocationType: "TELECOMMUTE",
-          applicantLocationRequirements: {
-            "@type": "Country",
-            name: "India",
-          },
-        }
-      : {
-          jobLocation: {
-            "@type": "Place",
-            address: {
-              "@type": "PostalAddress",
-              addressRegion: stateName,
-              addressCountry: "IN",
-            },
-          },
-        }),
     ...(hasVisibleSalary
       ? {
           baseSalary: {
@@ -123,14 +107,6 @@ export default async function JobDetailPage({ params }: JobPageProps) {
           },
         }
       : {}),
-    ...(mappedCredential
-      ? {
-          educationRequirements: {
-            "@type": "EducationalOccupationalCredential",
-            credentialCategory: mappedCredential,
-          },
-        }
-      : {}),
   };
 
   return (
@@ -139,7 +115,10 @@ export default async function JobDetailPage({ params }: JobPageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         type="application/ld+json"
       />
-      <JobDetails isLoggedIn={false} job={{ ...job, isSaved: false }} />
+      <JobDetails
+        isLoggedIn={false}
+        job={{ ...job, roleName, isSaved: false }}
+      />
       <div className="mt-5 md:mb-10 min-h-[280px] w-full block overflow-hidden">
         <AdBanner key={`${slug}-bottom`} />
       </div>
