@@ -14,15 +14,16 @@ import {
 
 import OnboardingBottomBar from "@/components/onboarding/OnboardingBottomBar";
 
-import EmptyFinishState from "./EmptyFinishState";
 import SwipeActionButtons from "./SwipeActionButtons";
 import SwipeJobCard from "./SwipeJobCard";
 
 const SWIPE_THRESHOLD = 110;
 
-export default function FinishClient({ initialCards }: FinishClientProps) {
+export default function FinishClient({
+  initialCards,
+  hasError = false,
+}: FinishClientProps) {
   const [cards, setCards] = useState<FinishJobCard[]>(initialCards);
-  const [error, setError] = useState("");
   const [isPending, startTransition] = useTransition();
   const [isAnimatingAway, setIsAnimatingAway] = useState(false);
 
@@ -92,8 +93,7 @@ export default function FinishClient({ initialCards }: FinishClientProps) {
   }
 
   function handleFinish() {
-    setError("");
-    startTransition(async () => {
+    startTransition(() => {
       window.location.href = "/jobs-for-you";
     });
   }
@@ -112,7 +112,7 @@ export default function FinishClient({ initialCards }: FinishClientProps) {
               <h1 className="text-4xl font-black leading-[1] tracking-[-0.05em] text-slate-900 dark:text-[#f2efff] md:text-5xl">
                 Your feed is ready.
               </h1>
-              <p className="mx-auto max-w-[340px] text-sm leading-6 text-slate-600 dark:text-[#c8bdd5] md:max-w-xl md:text-base">
+              <p className="mx-auto max-w-[340px] text-sm text-slate-600 dark:text-[#c8bdd5] md:max-w-xl md:text-base">
                 Get jobs matched to your qualification, category, and age —
                 updated as new ones are posted.
               </p>
@@ -134,7 +134,18 @@ export default function FinishClient({ initialCards }: FinishClientProps) {
                 }}
               >
                 {visibleCards.length === 0 ? (
-                  <EmptyFinishState />
+                  <div className="flex h-full w-full flex-col items-center justify-center px-6 text-center">
+                    <h2 className="text-xl font-black tracking-[-0.03em] text-slate-900 dark:text-white">
+                      {hasError
+                        ? "We couldn't load your matches."
+                        : "No matching jobs right now."}
+                    </h2>
+                    <p className="mt-2 max-w-[280px] text-sm leading-relaxed text-slate-500 dark:text-[#c0b4ce] md:text-base">
+                      {hasError
+                        ? "You can continue to your jobs and check your matches there."
+                        : "Don't worry — new jobs are added regularly. You can continue and explore all available jobs."}
+                    </p>
+                  </div>
                 ) : (
                   <AnimatePresence initial={false}>
                     {visibleCards
@@ -178,14 +189,6 @@ export default function FinishClient({ initialCards }: FinishClientProps) {
             </motion.div>
           </div>
         </div>
-
-        {error && (
-          <div className="mx-6 mt-2 rounded-2xl border border-red-500/20 bg-red-500/10 p-4 md:mx-auto md:w-full md:max-w-2xl">
-            <p className="text-sm font-medium text-red-600 dark:text-red-300 md:text-base">
-              {error}
-            </p>
-          </div>
-        )}
 
         <OnboardingBottomBar
           isCompact

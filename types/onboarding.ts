@@ -75,6 +75,7 @@ export type FinishJobCard = {
 
 export interface FinishClientProps {
   initialCards: FinishJobCard[];
+  hasError?: boolean;
 }
 
 export type SwipeActionButtonsProps = {

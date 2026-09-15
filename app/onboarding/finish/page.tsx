@@ -9,9 +9,6 @@ import FinishClient from "./FinishClient";
 export const metadata = { title: "Onboarding Finish" };
 
 export default async function OnboardingFinishPage() {
-  console.log(
-    "Server-side: [/onboarding/finish] Loading finish onboarding page...",
-  );
   const supabase = await createServerSupabaseClient();
 
   const {
@@ -20,21 +17,9 @@ export default async function OnboardingFinishPage() {
   } = await supabase.auth.getUser();
 
   if (authError || !user) {
-    console.error(
-      "Server-side: [/onboarding/finish] Authentication failed or session missing:",
-      authError,
-    );
     redirect("/login");
   }
 
-  console.log(
-    "Server-side: [/onboarding/finish] Authenticated user ID verified:",
-    user.id,
-  );
-
-  console.log(
-    "Server-side: [/onboarding/finish] Triggering get_personalised_jobs RPC with user ID...",
-  );
   const { data: matchedRows, error: rpcError } = await (supabase as any).rpc(
     "get_eligible_jobs_mvp",
     {
@@ -43,20 +28,12 @@ export default async function OnboardingFinishPage() {
   );
 
   if (rpcError) {
-    console.error(
-      "Server-side: [/onboarding/finish] RPC get_personalised_jobs returned error:",
-      rpcError,
-    );
-  } else {
-    console.log(
-      "Server-side: [/onboarding/finish] RPC get_personalised_jobs returned row count:",
-      matchedRows?.length,
-    );
+    return <FinishClient hasError initialCards={[]} />;
   }
 
   const matchedCards: FinishJobCard[] = [];
 
-  if (!rpcError && matchedRows && matchedRows.length > 0) {
+  if (matchedRows && matchedRows.length > 0) {
     const jobIds = (matchedRows as any[]).map((r: any) => r.id);
 
     const { data: detailedJobs, error: dbError } = await supabase
@@ -79,14 +56,14 @@ export default async function OnboardingFinishPage() {
       .in("id", jobIds);
 
     if (dbError) {
-      console.error(
-        "Server-side: [/onboarding/finish] Failed to fetch job details from database:",
-        dbError,
-      );
+      return <FinishClient hasError initialCards={[]} />;
     }
 
     (matchedRows as any[]).forEach((r: any) => {
       const details = detailedJobs?.find((j) => j.id === r.id);
+
+      if (!details) return;
+
       const salaryMin = details?.salary_min;
       const salaryMax = details?.salary_max;
 
