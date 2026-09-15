@@ -112,7 +112,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
           setUser({
             id: session.user.id,
-            name: session.user.user_metadata?.name?.split(" ")[0] || "Profile",
+            name:
+              session.user.user_metadata?.full_name?.split(" ")[0] || "User",
             avatar: session.user.user_metadata?.avatar_url || "",
             role: profile?.role || "user",
           });

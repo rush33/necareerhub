@@ -347,12 +347,12 @@ export default function QualificationForm() {
           initial={{ opacity: 0, y: 15 }}
           transition={{ duration: 0.4, ease: "easeOut" }}
         >
-          <h1 className="text-4xl font-black leading-[1] tracking-[-0.05em] text-slate-900 dark:text-[#ece9ff] md:text-5xl">
+          <h1 className="text-4xl font-black leading-[1.2] tracking-[-0.05em] text-slate-900 dark:text-[#ece9ff] md:text-5xl">
             What have you
             <br />
             studied?
           </h1>
-          <p className="mx-auto max-w-2xl text-lg leading-8 text-slate-600 dark:text-[#c5bdd6]">
+          <p className="mx-auto max-w-2xl text-sm text-slate-600 dark:text-[#c5bdd6] md:text-base">
             Add all your qualifications. We&apos;ll match you only to jobs you
             are eligible for.
           </p>
@@ -473,7 +473,7 @@ export default function QualificationForm() {
 
           {/* Actions & Errors */}
           <button
-            className="mt-8 flex h-14 w-full items-center justify-center gap-3 rounded-full border border-[#9d31bd] bg-[#9d31bd]/[0.02] text-sm font-bold tracking-[0.08em] text-[#9d31bd] transition hover:bg-[#9d31bd]/5 dark:border-[#ad68cc] dark:bg-[#d98cff]/[0.02] dark:text-[#f2bcff] dark:hover:bg-[#d98cff]/5"
+            className="mt-8 flex h-14 w-full items-center justify-center gap-3 rounded-full border border-[#9d31bd] bg-[#9d31bd]/[0.02] text-sm font-bold tracking-[0.08em] text-[#9d31bd] transition hover:bg-[#9d31bd]/5 dark:border-[#ad68cc] dark:bg-[#d98cff]/[0.02] dark:text-[#f2bcff] dark:hover:bg-[#d98cff]/5 md:text-base"
             disabled={isPending}
             type="button"
             onClick={addQualification}
@@ -484,20 +484,18 @@ export default function QualificationForm() {
 
           {error && (
             <div className="mt-8 rounded-2xl border border-red-500/20 bg-red-500/10 p-4">
-              <p className="text-sm font-medium text-red-600 dark:text-red-300">
+              <p className="text-sm font-medium text-red-600 dark:text-red-300 md:text-base">
                 {error}
               </p>
             </div>
           )}
         </motion.div>
-        <div className="border-2 border-red-500">
-          <OnboardingBottomBar
-            backHref="/onboarding/profile"
-            isDisabled={isPending}
-            isLoading={isPending}
-            onNextClick={handleNextClick}
-          />
-        </div>
+        <OnboardingBottomBar
+          backHref="/onboarding/profile"
+          isDisabled={isPending}
+          isLoading={isPending}
+          onNextClick={handleNextClick}
+        />
       </div>
 
       <Modal
@@ -537,13 +535,13 @@ export default function QualificationForm() {
           {(onClose) => (
             <>
               <ModalHeader className="flex flex-col gap-1 pr-10">
-                <span className="text-xl font-bold tracking-tight">
+                <span className="text-2xl font-bold tracking-tight">
                   Have you added all your qualifications?
                 </span>
               </ModalHeader>
 
               <ModalBody>
-                <p className="text-sm leading-6 text-slate-600 dark:text-[#c5bdd6]">
+                <p className="text-base text-slate-600 dark:text-[#c5bdd6] md:text-base">
                   Make sure you’ve added every qualification you have, from
                   Class 10 onwards for best results.
                 </p>

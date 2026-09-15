@@ -191,13 +191,13 @@ export default function PreferencesForm() {
               initial={{ opacity: 0, y: 15 }}
               transition={{ duration: 0.4, ease: "easeOut" }}
             >
-              <h1 className="text-4xl md:text-5xl font-black leading-[1] tracking-[-0.05em] text-slate-900 dark:text-[#ece9ff]">
+              <h1 className="text-3xl md:text-4xl font-black leading-[1] tracking-[-0.05em] text-slate-900 dark:text-[#ece9ff]">
                 What kind of job
                 <br />
                 are you going for?
               </h1>
 
-              <p className="max-w-[320px] md:max-w-xl md:mx-auto text-lg leading-9 text-slate-600 dark:text-[#c3b8d2]">
+              <p className="mx-auto max-w-[320px] text-sm text-slate-600 dark:text-[#c3b8d2] md:max-w-xl md:text-base">
                 We&apos;ll show you jobs that match. Pick your top sectors.
               </p>
             </motion.div>
@@ -247,8 +247,8 @@ export default function PreferencesForm() {
                       <span
                         className="
               line-clamp-2
-              text-[11px] font-bold uppercase
-              leading-5 tracking-[0.14em]
+              text-[10px] font-bold uppercase
+              leading-5 tracking-[0.14em] md:text-xs
               break-words
             "
                         title={sector.name}
@@ -263,7 +263,7 @@ export default function PreferencesForm() {
             {/* Error Banner */}
             {error && (
               <div className="rounded-2xl border border-red-500/20 bg-red-500/10 p-4">
-                <p className="text-sm text-red-600 dark:text-red-300 font-medium">
+                <p className="text-sm font-medium text-red-600 dark:text-red-300 md:text-base">
                   {error}
                 </p>
               </div>

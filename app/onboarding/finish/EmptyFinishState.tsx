@@ -4,7 +4,7 @@ export default function EmptyFinishState() {
       <h2 className="text-xl font-black tracking-[-0.03em] text-slate-900 dark:text-white">
         Preparing Matches
       </h2>
-      <p className="mt-2 max-w-[220px] text-xs leading-relaxed text-slate-500 dark:text-[#c0b4ce]">
+      <p className="mt-2 max-w-[220px] text-sm leading-relaxed text-slate-500 dark:text-[#c0b4ce] md:text-base">
         We are analyzing available posts. Tap below to see all matching
         vacancies.
       </p>

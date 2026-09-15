@@ -14,6 +14,7 @@ export default function OnboardingBottomBar({
   backHref,
   nextHref,
   nextText,
+  formId,
   isDisabled = false,
   isLoading = false,
   isSubmit = false,
@@ -29,12 +30,12 @@ export default function OnboardingBottomBar({
     NEXT_BUTTON_STYLE,
     nextText
       ? isCompact
-        ? "h-14 rounded-full"
-        : "h-16 rounded-full"
+        ? "h-12 rounded-full"
+        : "h-14 rounded-full"
       : "h-16 w-16 min-w-0 rounded-full flex items-center justify-center",
     isFullWidth && "w-full",
     nextText &&
-      (isFullWidth || isCentered ? (isCompact ? "px-8" : "px-10") : "px-8"),
+      (isFullWidth || isCentered ? (isCompact ? "px-6" : "px-8") : "px-6"),
   );
 
   const renderNextButton = () => {
@@ -42,6 +43,7 @@ export default function OnboardingBottomBar({
       return (
         <Button
           className={nextButtonStyles}
+          form={formId}
           isDisabled={isDisabled}
           isLoading={isLoading}
           type={isSubmit ? "submit" : "button"}
@@ -49,7 +51,7 @@ export default function OnboardingBottomBar({
         >
           {!isLoading &&
             (nextText ? (
-              <div className="flex items-center gap-4">
+              <div className="flex items-center gap-3">
                 <span
                   className={clsx(
                     "font-bold uppercase tracking-[0.22em]",
@@ -61,7 +63,7 @@ export default function OnboardingBottomBar({
                 <span
                   className={clsx(
                     "leading-none",
-                    isCompact ? "text-2xl" : "text-3xl",
+                    isCompact ? "text-lg" : "text-xl",
                   )}
                 >
                   →
@@ -78,6 +80,7 @@ export default function OnboardingBottomBar({
       <Button
         as="a"
         className={nextButtonStyles}
+        form={formId}
         href={nextHref}
         isDisabled={isDisabled}
         isLoading={isLoading}
@@ -121,7 +124,7 @@ export default function OnboardingBottomBar({
         <div className="pointer-events-auto flex flex-col items-center">
           {renderNextButton()}
           {nextSubText && (
-            <p className="mt-3 text-center text-xs text-slate-400 dark:text-[#b9b2ce]">
+            <p className="mt-3 text-center text-[10px] md:text-xs text-slate-400 dark:text-[#b9b2ce] ">
               {nextSubText}
             </p>
           )}
@@ -142,7 +145,7 @@ export default function OnboardingBottomBar({
         <div className="mx-auto flex w-full max-w-md md:max-w-4xl flex-col items-center justify-between px-6 [&>*]:pointer-events-auto">
           {renderNextButton()}
           {nextSubText && (
-            <p className="mt-4 text-center text-xs leading-7 text-slate-400 dark:text-[#9d93ab]">
+            <p className="text-center text-[10px] md:text-xs leading-7 text-slate-400 dark:text-[#9d93ab]">
               {nextSubText}
             </p>
           )}
