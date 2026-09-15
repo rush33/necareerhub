@@ -248,7 +248,7 @@ export default function PreferencesForm() {
                         className="
               line-clamp-2
               text-[10px] font-bold uppercase
-              leading-5 tracking-[0.14em] md:text-base
+              leading-5 tracking-[0.14em] md:text-xs
               break-words
             "
                         title={sector.name}

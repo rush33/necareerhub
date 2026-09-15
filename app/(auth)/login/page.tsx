@@ -38,7 +38,7 @@ export default function LoginPage() {
             animate={{ y: [0, -12, 0] }}
             className="w-full"
             transition={{
-              duration: 1,
+              duration: 2,
               repeat: Infinity,
               ease: "easeInOut",
             }}

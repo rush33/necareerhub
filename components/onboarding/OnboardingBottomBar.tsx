@@ -124,7 +124,7 @@ export default function OnboardingBottomBar({
         <div className="pointer-events-auto flex flex-col items-center">
           {renderNextButton()}
           {nextSubText && (
-            <p className="mt-3 text-center text-[10px] md:text-base text-slate-400 dark:text-[#b9b2ce] ">
+            <p className="mt-3 text-center text-[10px] md:text-xs text-slate-400 dark:text-[#b9b2ce] ">
               {nextSubText}
             </p>
           )}
@@ -145,7 +145,7 @@ export default function OnboardingBottomBar({
         <div className="mx-auto flex w-full max-w-md md:max-w-4xl flex-col items-center justify-between px-6 [&>*]:pointer-events-auto">
           {renderNextButton()}
           {nextSubText && (
-            <p className="text-center text-[10px] md:text-base leading-7 text-slate-400 dark:text-[#9d93ab]">
+            <p className="text-center text-[10px] md:text-xs leading-7 text-slate-400 dark:text-[#9d93ab]">
               {nextSubText}
             </p>
           )}
