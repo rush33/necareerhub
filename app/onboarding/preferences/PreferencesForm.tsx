@@ -191,7 +191,7 @@ export default function PreferencesForm() {
               initial={{ opacity: 0, y: 15 }}
               transition={{ duration: 0.4, ease: "easeOut" }}
             >
-              <h1 className="text-4xl md:text-5xl font-black leading-[1] tracking-[-0.05em] text-slate-900 dark:text-[#ece9ff]">
+              <h1 className="text-3xl md:text-4xl font-black leading-[1] tracking-[-0.05em] text-slate-900 dark:text-[#ece9ff]">
                 What kind of job
                 <br />
                 are you going for?
@@ -247,7 +247,7 @@ export default function PreferencesForm() {
                       <span
                         className="
               line-clamp-2
-              text-sm font-bold uppercase
+              text-[10px] font-bold uppercase
               leading-5 tracking-[0.14em] md:text-base
               break-words
             "
