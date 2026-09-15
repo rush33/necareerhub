@@ -105,6 +105,7 @@ export interface OnboardingBottomBarProps {
   backHref?: string;
   nextHref?: string;
   nextText?: string;
+  formId?: string;
   isDisabled?: boolean;
   isLoading?: boolean;
   isSubmit?: boolean;
