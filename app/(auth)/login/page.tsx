@@ -28,15 +28,23 @@ export default function LoginPage() {
               </span>{" "}
               apply to.
             </h1>
-            <p className="text-base md:text-xl text-slate-600 dark:text-[#cabfd8] md:max-w-md">
+            <p className="text-sm md:text-base text-slate-600 dark:text-[#cabfd8] md:max-w-md">
               We find jobs you&apos;re eligible for and remind you before last
               date.
             </p>
           </motion.div>
 
-          <div className="w-full">
+          <motion.div
+            animate={{ y: [0, -12, 0] }}
+            className="w-full"
+            transition={{
+              duration: 1,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+          >
             <DemoMatchedCard setShowLogin={setShowLogin} />
-          </div>
+          </motion.div>
         </div>
 
         {/* Right column: LoginCard, desktop only */}

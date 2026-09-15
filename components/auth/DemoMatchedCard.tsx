@@ -2,8 +2,6 @@
 
 import { motion } from "framer-motion";
 import { Card } from "@heroui/card";
-import { Button } from "@heroui/button";
-import { LuArrowRight, LuBell } from "react-icons/lu";
 import { Dispatch, SetStateAction } from "react";
 
 import { LogoAvatar } from "../heroui/LogoAvatar";
@@ -43,6 +41,10 @@ export default function DemoMatchCard({
         <span className="absolute -top-2 right-0 shrink-0 inline-flex items-center rounded-[28px] bg-emerald-50 border border-emerald-200 text-emerald-700 px-2 py-0.5 text-xs md:text-sm font-medium dark:bg-[#052e24] dark:border-emerald-400/25 dark:text-emerald-300">
           95% Match
         </span>
+
+        <span className="absolute -top-2 left-0 shrink-0 inline-flex items-center rounded-[28px]  border-rose-300/40 bg-rose-50 px-2.5 py-1 text-xs md:text-sm font-medium text-rose-700 dark:border-rose-400/20 dark:bg-rose-500/10 dark:text-rose-300">
+          Example Match
+        </span>
         <div className="space-y-4">
           {/* Top Section: Logo (left), Title and Match Badge (right) */}
           <div className="flex gap-4 items-start">
@@ -57,50 +59,29 @@ export default function DemoMatchCard({
 
             <div className="min-w-0 flex-1 space-y-1.5">
               <div className="flex items-start justify-between gap-2">
-                <h3 className="break-words text-lg md:text-lg font-semibold leading-snug text-slate-900 dark:text-white group-hover:text-[#9d31bd] dark:group-hover:text-[#dca0f2] transition-colors">
+                <h3 className="break-words text-base md:text-lg font-semibold leading-snug text-slate-900 dark:text-white group-hover:text-[#9d31bd] dark:group-hover:text-[#dca0f2] transition-colors">
                   {EXAMPLE_JOB.title}
                 </h3>
               </div>
 
-              <p className="break-words text-sm md:text-sm text-slate-500 dark:text-[#c1b5ce]">
+              <p className="break-words text-xs md:text-sm text-slate-500 dark:text-[#c1b5ce]">
                 {EXAMPLE_JOB.departmentName}
               </p>
             </div>
           </div>
 
           {/* Badges Row (Salary and Last Date) */}
-          <div className="flex flex-nowrap gap-2 pt-1">
-            <span className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-rose-300/40 bg-rose-50 px-2.5 py-1 text-xs md:text-sm font-medium text-rose-700 dark:border-rose-400/20 dark:bg-rose-500/10 dark:text-rose-300">
+          <div className="flex flex-wrap gap-2">
+            <span className="shrink-0 items-center rounded-full border border-rose-300/40 bg-rose-50 px-2.5 py-1 text-xs md:text-sm font-medium text-rose-700 dark:border-rose-400/20 dark:bg-rose-500/10 dark:text-rose-300">
               Last Date: 24 October 2026
             </span>
 
-            <span className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-green-400/30 bg-green-100 px-2.5 py-1 text-xs md:text-sm font-medium text-green-800 dark:border-green-400/30 dark:bg-green-400/10 dark:text-green-300">
+            <span className="shrink-0 items-center rounded-full border border-green-400/30 bg-green-100 px-2.5 py-1 text-xs md:text-sm font-medium text-green-800 dark:border-green-400/30 dark:bg-green-400/10 dark:text-green-300">
               Pay: ₹42,000 - ₹90,000
             </span>
-          </div>
-        </div>
-
-        {/* Actions (Save and Details) */}
-        <div className="border-slate-100 dark:border-white/20 mt-2">
-          <div className="mt-2.5 grid grid-cols-2 gap-2">
-            <Button
-              className="h-8.5 w-full rounded-2xl border border-[#9d31bd]/45 bg-[#9d31bd]/10 text-[#9d31bd] dark:border-[#e79cff]/55 dark:bg-[#e79cff]/15 dark:text-[#e79cff] text-xs md:text-sm"
-              endContent={<LuBell />}
-              radius="md"
-              variant="flat"
-              onClick={() => setShowLogin(true)}
-            >
-              Last Date Reminder
-            </Button>
-
-            <Button
-              className="h-8.5 w-full rounded-2xl text-xs font-medium shadow-[0_3px_8px_rgba(157,49,189,0.14)] md:text-sm"
-              color="primary"
-              endContent={<LuArrowRight />}
-              onClick={() => setShowLogin(true)}
-            >
-              View Details
-            </Button>
+            <span className="shrink-0 items-center rounded-full border border-yellow-400/30 bg-yellow-100 px-2.5 py-1 text-xs md:text-sm font-medium text-yellow-800 dark:border-yellow-400/30 dark:bg-yellow-400/10 dark:text-yellow-300">
+              Get Reminder
+            </span>
           </div>
         </div>
       </Card>
