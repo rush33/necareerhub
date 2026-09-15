@@ -162,7 +162,7 @@ export default function FunctionalAreaForm() {
           transition={{ duration: 0.4, ease: "easeOut" }}
         >
           <div className="space-y-6">
-            <h1 className="text-4xl font-black leading-[0.95] tracking-[-0.05em] text-slate-900 dark:text-[#ece9ff]">
+            <h1 className="text-4xl font-black leading-[1.1] tracking-[-0.05em] text-slate-900 dark:text-[#ece9ff]">
               Tell us about your
               <br />{" "}
               <span className="bg-gradient-to-r from-[#9d31bd] to-[#d98cff] dark:from-[#d98cff] dark:to-[#f0a3ff] bg-clip-text text-transparent">
@@ -170,7 +170,7 @@ export default function FunctionalAreaForm() {
               </span>
             </h1>
 
-            <p className="max-w-[320px] text-sm leading-[2rem] text-slate-600 dark:text-[#c5bdd6] md:max-w-md md:text-base">
+            <p className="max-w-[320px] text-sm text-slate-600 dark:text-[#c5bdd6] md:max-w-md md:text-base">
               Some jobs require prior experience. We&apos;ll only show you the
               ones you qualify for.
             </p>
@@ -184,7 +184,11 @@ export default function FunctionalAreaForm() {
           initial={{ opacity: 0, y: 20 }}
           transition={{ duration: 0.4, delay: 0.15, ease: "easeOut" }}
         >
-          <form className="space-y-14" onSubmit={onSubmit}>
+          <form
+            className="space-y-14"
+            id="functional-area-form"
+            onSubmit={onSubmit}
+          >
             {/* Years */}
             <div className="space-y-5">
               <p className="text-xs font-bold uppercase tracking-[0.08em] text-slate-500 dark:text-[#c7bfd2]">
@@ -240,6 +244,7 @@ export default function FunctionalAreaForm() {
           </form>
         </motion.div>
         <OnboardingBottomBar
+          formId="functional-area-form"
           isSubmit
           backHref="/onboarding/experience"
           isDisabled={isPending || !years || !selectedFunctionalAreaId}

@@ -138,13 +138,13 @@ export default function ContactForm() {
               initial={{ opacity: 0, y: 15 }}
               transition={{ duration: 0.4, ease: "easeOut" }}
             >
-              <h1 className="text-4xl md:text-5xl font-black leading-[1.02] tracking-[-0.05em] text-slate-900 dark:text-[#ece9ff]">
+              <h1 className="text-4xl md:text-5xl font-black leading-[1.1] tracking-[-0.05em] text-slate-900 dark:text-[#ece9ff]">
                 Get alerts on
                 <br />
                 WhatsApp.
               </h1>
 
-              <p className="mx-auto max-w-[340px] text-sm leading-9 text-slate-600 dark:text-[#c3b8d2] md:max-w-xl md:text-base">
+              <p className="mx-auto text-sm  text-slate-600 dark:text-[#c3b8d2] md:max-w-xl md:text-base">
                 We&apos;ll message you the moment your admit card drops, a
                 result is out, or a matched job is posted. No spam — only what
                 matters.
@@ -158,12 +158,12 @@ export default function ContactForm() {
               initial={{ opacity: 0, y: 20 }}
               transition={{ duration: 0.4, delay: 0.15, ease: "easeOut" }}
             >
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#9d31bd] dark:text-[#e4a7ff]">
+              <p className="text-[10px] md:text-xs font-bold uppercase tracking-[0.22em] text-[#9d31bd] dark:text-[#e4a7ff]">
                 WhatsApp Number
               </p>
 
               <div className="flex items-end gap-4 border-b border-slate-300 dark:border-[#6f5b79] pb-5">
-                <span className="pb-1 text-2xl text-slate-500 dark:text-[#d5c6de] select-none">
+                <span className="pb-1 text-xl md:text-2xl text-slate-500 dark:text-[#d5c6de] select-none">
                   +91
                 </span>
 
@@ -174,7 +174,7 @@ export default function ContactForm() {
                     inputWrapper:
                       "!bg-transparent shadow-none border-0 px-0 h-auto min-h-0",
                     input:
-                      "text-4xl font-black tracking-[-0.05em] text-slate-900 dark:text-[#f2efff] placeholder:text-slate-300 dark:placeholder:text-[#6f5b79]/60",
+                      "text-3xl md:text-4xl font-black tracking-[-0.05em] text-slate-900 dark:text-[#f2efff] placeholder:text-slate-300 dark:placeholder:text-[#6f5b79]/60",
                   }}
                   disabled={isPending}
                   inputMode="numeric"
@@ -199,10 +199,10 @@ export default function ContactForm() {
           </div>
         )}
 
-        <div className="mx-6 md:mx-auto md:w-full md:max-w-2xl">
+        <div className="mx-4 md:mx-auto md:w-full md:max-w-2xl">
           <Checkbox
             classNames={{
-              label: "text-sm md:text-base",
+              label: "text-xs md:text-base",
             }}
             isSelected={hasAgreedToTerms}
             onValueChange={setHasAgreedToTerms}

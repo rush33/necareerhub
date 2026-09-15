@@ -197,7 +197,7 @@ export default function PreferencesForm() {
                 are you going for?
               </h1>
 
-              <p className="mx-auto max-w-[320px] text-sm leading-9 text-slate-600 dark:text-[#c3b8d2] md:max-w-xl md:text-base">
+              <p className="mx-auto max-w-[320px] text-sm text-slate-600 dark:text-[#c3b8d2] md:max-w-xl md:text-base">
                 We&apos;ll show you jobs that match. Pick your top sectors.
               </p>
             </motion.div>

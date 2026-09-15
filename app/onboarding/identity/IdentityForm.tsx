@@ -341,7 +341,7 @@ export default function IdentityForm() {
           initial={{ opacity: 0, y: 15 }}
           transition={{ duration: 0.4, ease: "easeOut" }}
         >
-          <h1 className="text-4xl font-black leading-[0.95] tracking-[-0.05em] text-slate-900 dark:text-[#ece9ff] md:text-5xl">
+          <h1 className="text-4xl font-black leading-[1.2] tracking-[-0.05em] text-slate-900 dark:text-[#ece9ff] md:text-5xl">
             Let&apos;s make sure you{" "}
             <span className="text-[#9d31bd] dark:text-[#e79cff]">
               don&apos;t
@@ -349,7 +349,7 @@ export default function IdentityForm() {
             miss out.
           </h1>
 
-          <p className="max-w-md text-sm leading-8 text-slate-600 dark:text-[#c5bdd6] md:text-base">
+          <p className="max-w-md text-sm text-slate-600 dark:text-[#c5bdd6] md:text-base">
             This helps us unlock reserved vacancies and age-relaxed jobs for
             you.
           </p>
@@ -358,11 +358,11 @@ export default function IdentityForm() {
         {/* Form */}
         <motion.div
           animate={{ opacity: 1, y: 0 }}
-          className="mt-10"
+          className="mt-10 pb-20"
           initial={{ opacity: 0, y: 20 }}
           transition={{ duration: 0.4, delay: 0.15, ease: "easeOut" }}
         >
-          <form className="space-y-12" onSubmit={onSubmit}>
+          <form className="space-y-12" id="identity-form" onSubmit={onSubmit}>
             {/* Category */}
             <div className="space-y-5">
               <p className="text-xs font-bold uppercase tracking-[0.08em] text-slate-500 dark:text-[#c7bfd2]">
@@ -490,6 +490,7 @@ export default function IdentityForm() {
         <OnboardingBottomBar
           isSubmit
           backHref="/onboarding/qualification"
+          formId="identity-form"
           isDisabled={
             isPending || selectedCategoryId == null || !dobValidation.isValid
           }

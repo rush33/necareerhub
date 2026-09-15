@@ -48,7 +48,7 @@ export default function ExperienceForm() {
     <div className="text-slate-900 dark:text-white">
       <div className="mx-auto flex w-full max-w-md md:max-w-4xl flex-col">
         {/* Cards */}
-        <div className="flex-1 space-y-5 md:space-y-0 md:grid md:grid-cols-2 md:gap-6 overflow-y-auto px-5 pb-36 md:pb-16 pt-10 md:pt-16">
+        <div className="flex-1 space-y-5 md:space-y-0 md:grid md:grid-cols-2 md:gap-6 overflow-y-auto px-5 pb-42 md:pb-16 pt-10 md:pt-16">
           {EXPERIENCE_LEVELS.map((item, index) => {
             const isSelected = selectedLevel === item.title;
 
@@ -122,7 +122,7 @@ export default function ExperienceForm() {
                   <div className="relative flex min-h-[40vh] flex-col justify-center px-7 py-12">
                     <h2
                       className={`
-                        text-4xl font-black tracking-[-0.05em]
+                        text-3xl md:text-4xl font-black tracking-[-0.05em]
                         transition-colors duration-300
                         ${isSelected ? "text-white" : "text-[#ece9ff]"}
                       `}
@@ -132,7 +132,7 @@ export default function ExperienceForm() {
 
                     <p
                       className={`
-                        mt-5 max-w-[320px] text-sm leading-9 md:text-base
+                        mt-5 max-w-[320px] text-sm md:text-base
                         transition-colors duration-300
                         ${isSelected ? "text-[#f4e8f7]" : "text-[#d1c7de]"}
                       `}

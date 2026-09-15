@@ -178,13 +178,13 @@ export default function CertificationsForm() {
               initial={{ opacity: 0, y: 15 }}
               transition={{ duration: 0.4, ease: "easeOut" }}
             >
-              <h1 className="text-4xl md:text-5xl font-black leading-[1] tracking-[-0.05em] text-slate-900 dark:text-[#ece9ff]">
+              <h1 className="text-4xl md:text-5xl font-black leading-[1.2] tracking-[-0.05em] text-slate-900 dark:text-[#ece9ff]">
                 Any extra
                 <br />
                 certifications?
               </h1>
 
-              <p className="mx-auto max-w-[320px] text-sm leading-9 text-slate-600 dark:text-[#c3b8d2] md:max-w-xl md:text-base">
+              <p className="mx-auto max-w-[320px] text-sm text-slate-600 dark:text-[#c3b8d2] md:max-w-xl md:text-base">
                 These unlock jobs with specific skill requirements.
               </p>
             </motion.div>
@@ -230,7 +230,7 @@ export default function CertificationsForm() {
                 </div>
               </div>
 
-              <p className="mx-auto cursor-pointer text-center text-sm leading-9 text-slate-600 underline dark:text-[#c3b8d2] md:text-base">
+              <p className="mx-auto cursor-pointer text-center text-sm text-slate-600 underline dark:text-[#c3b8d2] md:text-base">
                 <a href="/onboarding/preferences">Skip</a>
               </p>
             </motion.div>

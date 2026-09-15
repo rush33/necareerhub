@@ -347,12 +347,12 @@ export default function QualificationForm() {
           initial={{ opacity: 0, y: 15 }}
           transition={{ duration: 0.4, ease: "easeOut" }}
         >
-          <h1 className="text-4xl font-black leading-[1] tracking-[-0.05em] text-slate-900 dark:text-[#ece9ff] md:text-5xl">
+          <h1 className="text-4xl font-black leading-[1.2] tracking-[-0.05em] text-slate-900 dark:text-[#ece9ff] md:text-5xl">
             What have you
             <br />
             studied?
           </h1>
-          <p className="mx-auto max-w-2xl text-sm leading-8 text-slate-600 dark:text-[#c5bdd6] md:text-base">
+          <p className="mx-auto max-w-2xl text-sm text-slate-600 dark:text-[#c5bdd6] md:text-base">
             Add all your qualifications. We&apos;ll match you only to jobs you
             are eligible for.
           </p>
@@ -490,14 +490,12 @@ export default function QualificationForm() {
             </div>
           )}
         </motion.div>
-        <div className="border-2 border-red-500">
-          <OnboardingBottomBar
-            backHref="/onboarding/profile"
-            isDisabled={isPending}
-            isLoading={isPending}
-            onNextClick={handleNextClick}
-          />
-        </div>
+        <OnboardingBottomBar
+          backHref="/onboarding/profile"
+          isDisabled={isPending}
+          isLoading={isPending}
+          onNextClick={handleNextClick}
+        />
       </div>
 
       <Modal
@@ -537,13 +535,13 @@ export default function QualificationForm() {
           {(onClose) => (
             <>
               <ModalHeader className="flex flex-col gap-1 pr-10">
-                <span className="text-xl font-bold tracking-tight">
+                <span className="text-2xl font-bold tracking-tight">
                   Have you added all your qualifications?
                 </span>
               </ModalHeader>
 
               <ModalBody>
-                <p className="text-sm leading-6 text-slate-600 dark:text-[#c5bdd6] md:text-base">
+                <p className="text-base text-slate-600 dark:text-[#c5bdd6] md:text-base">
                   Make sure you’ve added every qualification you have, from
                   Class 10 onwards for best results.
                 </p>
