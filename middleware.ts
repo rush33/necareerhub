@@ -91,13 +91,22 @@ export default async function middleware(req: NextRequest) {
   // 3️⃣ Onboarding state — read from app_metadata (JWT), no DB query
   // ─────────────────────────────────────────────
   const onboardingComplete = user.app_metadata?.onboarding_complete === true;
+  const jobRecsProfileStatus = user.app_metadata?.job_recs_profile_status as
+    | string
+    | undefined;
+  const isLegacyGrandfathered = jobRecsProfileStatus === "needs_upgrade";
+
+  // combined gate: either fully onboarded OR a legacy user pending the
+  // non-blocking job-recs upgrade nudge — both should pass the middleware gate
+  const hasPassedOnboarding = onboardingComplete || isLegacyGrandfathered;
+
   const nextStep = user.app_metadata?.next_step as string | undefined;
 
   // ─────────────────────────────────────────────
   // 4️⃣ Prevent logged-in users visiting login
   // ─────────────────────────────────────────────
   if (pathname.startsWith("/login")) {
-    if (!onboardingComplete) {
+    if (!hasPassedOnboarding) {
       return NextResponse.redirect(
         new URL(`/onboarding/${resolveTargetStep(nextStep)}`, req.url),
       );
@@ -109,7 +118,7 @@ export default async function middleware(req: NextRequest) {
   // ─────────────────────────────────────────────
   // 5️⃣ Step enforcement — resume from last saved step
   // ─────────────────────────────────────────────
-  if (!onboardingComplete && !pathname.startsWith("/onboarding")) {
+  if (!hasPassedOnboarding && !pathname.startsWith("/onboarding")) {
     const targetPath = `/onboarding/${resolveTargetStep(nextStep)}`;
 
     return NextResponse.redirect(new URL(targetPath, req.url));
@@ -117,6 +126,8 @@ export default async function middleware(req: NextRequest) {
 
   // ─────────────────────────────────────────────
   // 6️⃣ Fully onboarded → block onboarding pages
+  // (raw onboardingComplete only — legacy needs_upgrade users
+  // must still be allowed IN to voluntarily finish the upgrade)
   // ─────────────────────────────────────────────
   if (
     onboardingComplete &&
