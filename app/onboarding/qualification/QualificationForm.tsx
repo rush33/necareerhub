@@ -361,7 +361,7 @@ export default function QualificationForm() {
         {/* Dynamic Form Area */}
         <motion.div
           animate={{ opacity: 1, y: 0 }}
-          className="w-full flex flex-col"
+          className="w-full flex flex-col pb-20"
           initial={{ opacity: 0, y: 20 }}
           transition={{ duration: 0.4, delay: 0.15, ease: "easeOut" }}
         >
@@ -489,14 +489,15 @@ export default function QualificationForm() {
               </p>
             </div>
           )}
-
+        </motion.div>
+        <div className="border-2 border-red-500">
           <OnboardingBottomBar
             backHref="/onboarding/profile"
             isDisabled={isPending}
             isLoading={isPending}
             onNextClick={handleNextClick}
           />
-        </motion.div>
+        </div>
       </div>
 
       <Modal
