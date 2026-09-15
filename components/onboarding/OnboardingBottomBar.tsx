@@ -25,7 +25,7 @@ export default function OnboardingBottomBar({
   bottomOffsetClass = "bottom-8",
 }: OnboardingBottomBarProps) {
   const nextButtonStyles = clsx(
-    "hover:opacity-90 transition font-bold",
+    "hover:opacity-90 transition font-bold ",
     NEXT_BUTTON_STYLE,
     nextText
       ? isCompact
@@ -176,11 +176,17 @@ export default function OnboardingBottomBar({
         ) : backHref ? (
           <a
             className="
-      flex h-16 w-16 items-center justify-center
-      rounded-full border-2 border-[#9d31bd] dark:border-[#e79cff]
-      text-[#9d31bd] dark:text-[#e79cff]
-      transition hover:bg-[#9d31bd]/5 dark:hover:bg-[#e79cff]/10
-    "
+    flex h-16 w-16 items-center justify-center
+    rounded-full
+    border-2 border-slate-300 dark:border-white/15
+    bg-white dark:bg-[#111116]
+    text-slate-600 dark:text-slate-400
+    shadow-sm dark:shadow-black/20
+    transition
+    hover:border-[#9d31bd]/40 dark:hover:border-[#e79cff]/30
+    hover:bg-slate-50 dark:hover:bg-white/[0.05]
+    hover:text-[#9d31bd] dark:hover:text-[#e79cff]
+  "
             href={backHref}
           >
             <LuArrowLeft className="h-7 w-7" />

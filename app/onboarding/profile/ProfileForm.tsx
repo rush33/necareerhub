@@ -191,17 +191,16 @@ export default function ProfileForm() {
                 </p>
               </div>
             )}
-
-            <OnboardingBottomBar
-              isCentered
-              isSubmit
-              isDisabled={isPending}
-              isLoading={isPending}
-              nextHref="/onboarding/qualification"
-              nextText="Continue"
-            />
           </form>
         </motion.div>
+        <OnboardingBottomBar
+          isCentered
+          isSubmit
+          isDisabled={isPending}
+          isLoading={isPending}
+          nextHref="/onboarding/qualification"
+          nextText="Continue"
+        />
       </div>
     </div>
   );

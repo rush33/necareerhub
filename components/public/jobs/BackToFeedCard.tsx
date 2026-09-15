@@ -11,7 +11,7 @@ import { jobCard } from "@/components/heroui/primitives";
 import { useAuth } from "@/components/auth/AuthProvider";
 
 const BackToFeedCard = () => {
-  const { user } = useAuth();
+  const { user, jobRecsProfileStatus } = useAuth();
   const { eligibleJobsCount, isEligibleJobsCountLoading } = useEligibleJobs();
   const [displayCount, setDisplayCount] = useState<number>(0);
 
@@ -63,7 +63,7 @@ const BackToFeedCard = () => {
               </p>
 
               <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
-                {user?.id ? (
+                {user?.id && jobRecsProfileStatus !== "needs_upgrade" ? (
                   <span
                     aria-live="polite"
                     className="text-5xl md:text-6xl font-black leading-none tracking-tight text-slate-900 dark:text-white"
@@ -108,7 +108,9 @@ const BackToFeedCard = () => {
           href={user?.id ? "/jobs-for-you" : "/login"}
           size="md"
         >
-          {user?.id ? "View My Jobs →" : "Unlock eligible jobs"}
+          {user?.id && jobRecsProfileStatus !== "needs_upgrade"
+            ? "View My Jobs →"
+            : "Unlock eligible jobs"}
         </Button>
       </div>
     </Card>

@@ -12,10 +12,13 @@ import {
 import { createClient } from "@/lib/supabase/client";
 import { AuthState, SessionUser } from "@/types/job";
 
+type JobRecsProfileStatus = "needs_upgrade" | "complete" | null;
+
 type AuthContextValue = {
   isAuthenticated: AuthState;
   user: SessionUser;
   onboardingComplete: boolean;
+  jobRecsProfileStatus: JobRecsProfileStatus;
   logout: () => Promise<void>;
 };
 
@@ -73,6 +76,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<SessionUser>(null);
   const [onboardingComplete, setOnboardingComplete] = useState(false);
   const supabase = useMemo(() => createClient(), []);
+  const [jobRecsProfileStatus, setJobRecsProfileStatus] =
+    useState<JobRecsProfileStatus>(null);
 
   useEffect(() => {
     let mounted = true;
@@ -90,6 +95,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
       setOnboardingComplete(
         session?.user?.app_metadata?.onboarding_complete === true,
+      );
+
+      setJobRecsProfileStatus(
+        (session?.user?.app_metadata
+          ?.job_recs_profile_status as JobRecsProfileStatus) ?? null,
       );
 
       if (session?.user) {
@@ -150,6 +160,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       isAuthenticated,
       user,
       onboardingComplete,
+      jobRecsProfileStatus,
       logout: async () => {
         await supabase.auth.signOut();
         clearNechAuthCookie();
@@ -157,9 +168,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setIsAuthenticated(false);
         setUser(null);
         setOnboardingComplete(false);
+        setJobRecsProfileStatus(null);
       },
     }),
-    [isAuthenticated, user, supabase],
+    [isAuthenticated, user, onboardingComplete, jobRecsProfileStatus, supabase],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

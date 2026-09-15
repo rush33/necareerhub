@@ -22,7 +22,7 @@ export const CompleteOnboarding = () => (
         href="/onboarding"
         radius="lg"
       >
-        Complete My Profile
+        Get Eligible Jobs
       </Button>
     </section>
   </YellowBanner>

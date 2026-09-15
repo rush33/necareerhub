@@ -484,20 +484,17 @@ export default function IdentityForm() {
                 </p>
               </div>
             )}
-
-            {/* Bottom Navigation */}
-            <OnboardingBottomBar
-              isSubmit
-              backHref="/onboarding/qualification"
-              isDisabled={
-                isPending ||
-                selectedCategoryId == null ||
-                !dobValidation.isValid
-              }
-              isLoading={isPending}
-            />
           </form>
         </motion.div>
+        {/* Bottom Navigation */}
+        <OnboardingBottomBar
+          isSubmit
+          backHref="/onboarding/qualification"
+          isDisabled={
+            isPending || selectedCategoryId == null || !dobValidation.isValid
+          }
+          isLoading={isPending}
+        />
       </div>
     </div>
   );

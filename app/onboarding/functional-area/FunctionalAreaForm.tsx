@@ -237,14 +237,14 @@ export default function FunctionalAreaForm() {
             )}
 
             {/* Reusable Bottom Bar */}
-            <OnboardingBottomBar
-              isSubmit
-              backHref="/onboarding/experience"
-              isDisabled={isPending || !years || !selectedFunctionalAreaId}
-              isLoading={isPending}
-            />
           </form>
         </motion.div>
+        <OnboardingBottomBar
+          isSubmit
+          backHref="/onboarding/experience"
+          isDisabled={isPending || !years || !selectedFunctionalAreaId}
+          isLoading={isPending}
+        />
       </div>
     </div>
   );
