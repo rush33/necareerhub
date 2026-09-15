@@ -75,6 +75,7 @@ export type FinishJobCard = {
 
 export interface FinishClientProps {
   initialCards: FinishJobCard[];
+  hasError?: boolean;
 }
 
 export type SwipeActionButtonsProps = {
@@ -105,6 +106,7 @@ export interface OnboardingBottomBarProps {
   backHref?: string;
   nextHref?: string;
   nextText?: string;
+  formId?: string;
   isDisabled?: boolean;
   isLoading?: boolean;
   isSubmit?: boolean;

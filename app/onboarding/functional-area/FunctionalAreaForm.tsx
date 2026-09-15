@@ -162,7 +162,7 @@ export default function FunctionalAreaForm() {
           transition={{ duration: 0.4, ease: "easeOut" }}
         >
           <div className="space-y-6">
-            <h1 className="text-4xl font-black leading-[0.95] tracking-[-0.05em] text-slate-900 dark:text-[#ece9ff]">
+            <h1 className="text-4xl font-black leading-[1.1] tracking-[-0.05em] text-slate-900 dark:text-[#ece9ff]">
               Tell us about your
               <br />{" "}
               <span className="bg-gradient-to-r from-[#9d31bd] to-[#d98cff] dark:from-[#d98cff] dark:to-[#f0a3ff] bg-clip-text text-transparent">
@@ -170,7 +170,7 @@ export default function FunctionalAreaForm() {
               </span>
             </h1>
 
-            <p className="max-w-[320px] md:max-w-md text-lg leading-[2rem] text-slate-600 dark:text-[#c5bdd6]">
+            <p className="max-w-[320px] text-sm text-slate-600 dark:text-[#c5bdd6] md:max-w-md md:text-base">
               Some jobs require prior experience. We&apos;ll only show you the
               ones you qualify for.
             </p>
@@ -184,7 +184,11 @@ export default function FunctionalAreaForm() {
           initial={{ opacity: 0, y: 20 }}
           transition={{ duration: 0.4, delay: 0.15, ease: "easeOut" }}
         >
-          <form className="space-y-14" onSubmit={onSubmit}>
+          <form
+            className="space-y-14"
+            id="functional-area-form"
+            onSubmit={onSubmit}
+          >
             {/* Years */}
             <div className="space-y-5">
               <p className="text-xs font-bold uppercase tracking-[0.08em] text-slate-500 dark:text-[#c7bfd2]">
@@ -198,7 +202,7 @@ export default function FunctionalAreaForm() {
                   inputWrapper:
                     "!bg-transparent shadow-none border-0 border-b border-slate-300 dark:border-[#5d516e] rounded-none px-0 data-[hover=true]:bg-transparent group-data-[focus=true]:bg-transparent group-data-[focus=true]:border-[#9d31bd] dark:group-data-[focus=true]:border-[#d98cff]",
                   input:
-                    "text-lg text-slate-950 dark:text-[#f5f2ff] placeholder:text-slate-400 dark:placeholder:text-[#7c7392]",
+                    "text-sm text-slate-950 dark:text-[#f5f2ff] placeholder:text-slate-400 dark:placeholder:text-[#7c7392] md:text-base",
                 }}
                 disabled={isPending}
                 maxLength={2}
@@ -230,7 +234,7 @@ export default function FunctionalAreaForm() {
             {/* Error Banner */}
             {error && (
               <div className="rounded-2xl border border-red-500/20 bg-red-500/10 p-4">
-                <p className="text-sm text-red-600 dark:text-red-300 font-medium">
+                <p className="text-sm font-medium text-red-600 dark:text-red-300 md:text-base">
                   {error}
                 </p>
               </div>
@@ -240,6 +244,7 @@ export default function FunctionalAreaForm() {
           </form>
         </motion.div>
         <OnboardingBottomBar
+          formId="functional-area-form"
           isSubmit
           backHref="/onboarding/experience"
           isDisabled={isPending || !years || !selectedFunctionalAreaId}

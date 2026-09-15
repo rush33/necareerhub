@@ -18,7 +18,7 @@ export default function JobsForYouEmptyState({
           <span className="text-[#9d31bd] dark:text-[#dca0f2]">{userName}</span>
         </h1>
 
-        <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-slate-600 dark:text-slate-400 md:text-base">
+        <p className="mx-auto mt-2 max-w-lg text-xs leading-relaxed text-slate-600 dark:text-slate-400 md:text-base">
           We checked your qualification, age, and state against every open
           posting — nothing matches exactly today. New jobs get added daily, so
           it&apos;s worth checking back.
