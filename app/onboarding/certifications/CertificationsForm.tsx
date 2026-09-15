@@ -184,7 +184,7 @@ export default function CertificationsForm() {
                 certifications?
               </h1>
 
-              <p className="mx-auto max-w-[320px] md:max-w-xl text-lg leading-9 text-slate-600 dark:text-[#c3b8d2]">
+              <p className="mx-auto max-w-[320px] text-sm leading-9 text-slate-600 dark:text-[#c3b8d2] md:max-w-xl md:text-base">
                 These unlock jobs with specific skill requirements.
               </p>
             </motion.div>
@@ -209,7 +209,7 @@ export default function CertificationsForm() {
                         className={`
                           flex h-14 items-center justify-center
                           rounded-full border
-                          px-4 text-center text-sm font-medium
+                          px-4 text-center text-sm font-medium md:text-base
                           transition
                           ${
                             isSelected
@@ -230,7 +230,7 @@ export default function CertificationsForm() {
                 </div>
               </div>
 
-              <p className="cursor-pointer mx-auto text-center text-sm leading-9 text-slate-600 underline dark:text-[#c3b8d2]">
+              <p className="mx-auto cursor-pointer text-center text-sm leading-9 text-slate-600 underline dark:text-[#c3b8d2] md:text-base">
                 <a href="/onboarding/preferences">Skip</a>
               </p>
             </motion.div>
@@ -240,7 +240,7 @@ export default function CertificationsForm() {
         {/* Error Banner */}
         {error && (
           <div className="mx-6 mt-2 rounded-2xl border border-red-500/20 bg-red-500/10 p-4 md:mx-auto md:w-full md:max-w-4xl">
-            <p className="text-sm text-red-600 dark:text-red-300 font-medium">
+            <p className="text-sm font-medium text-red-600 dark:text-red-300 md:text-base">
               {error}
             </p>
           </div>

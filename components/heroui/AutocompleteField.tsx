@@ -39,9 +39,9 @@ const AutocompleteField = ({
           base: "w-full",
           mainWrapper: "w-full",
           inputWrapper:
-            "!bg-transparent shadow-none border-0 border-b border-slate-300 dark:border-[#5d516e] rounded-none px-0 data-[hover=true]:bg-transparent group-data-[focus=true]:bg-transparent group-data-[focus=true]:border-[#9d31bd] dark:group-data-[focus=true]:border-[#d98cff] h-10 min-h-10",
+            "!bg-transparent shadow-none border-0 border-b border-slate-300 dark:border-[#5d516e] rounded-none px-0 data-[hover=true]:bg-transparent group-data-[focus=true]:bg-transparent group-data-[focus=true]:border-[#9d31bd] dark:group-data-[focus=true]:border-[#d98cff] h-10 min-h-10 text-sm md:text-base",
           input:
-            "text-lg text-slate-950 dark:text-[#f5f2ff] placeholder:text-slate-400 dark:placeholder:text-[#7c7392] px-0",
+            "text-lg text-slate-950 dark:text-[#f5f2ff] placeholder:text-slate-400 dark:placeholder:text-[#7c7392] px-0 text-sm md:text-base",
           label: "hidden",
           innerWrapper: "px-0",
         },

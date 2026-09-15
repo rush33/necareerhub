@@ -170,7 +170,7 @@ export default function FunctionalAreaForm() {
               </span>
             </h1>
 
-            <p className="max-w-[320px] md:max-w-md text-lg leading-[2rem] text-slate-600 dark:text-[#c5bdd6]">
+            <p className="max-w-[320px] text-sm leading-[2rem] text-slate-600 dark:text-[#c5bdd6] md:max-w-md md:text-base">
               Some jobs require prior experience. We&apos;ll only show you the
               ones you qualify for.
             </p>
@@ -198,7 +198,7 @@ export default function FunctionalAreaForm() {
                   inputWrapper:
                     "!bg-transparent shadow-none border-0 border-b border-slate-300 dark:border-[#5d516e] rounded-none px-0 data-[hover=true]:bg-transparent group-data-[focus=true]:bg-transparent group-data-[focus=true]:border-[#9d31bd] dark:group-data-[focus=true]:border-[#d98cff]",
                   input:
-                    "text-lg text-slate-950 dark:text-[#f5f2ff] placeholder:text-slate-400 dark:placeholder:text-[#7c7392]",
+                    "text-sm text-slate-950 dark:text-[#f5f2ff] placeholder:text-slate-400 dark:placeholder:text-[#7c7392] md:text-base",
                 }}
                 disabled={isPending}
                 maxLength={2}
@@ -230,7 +230,7 @@ export default function FunctionalAreaForm() {
             {/* Error Banner */}
             {error && (
               <div className="rounded-2xl border border-red-500/20 bg-red-500/10 p-4">
-                <p className="text-sm text-red-600 dark:text-red-300 font-medium">
+                <p className="text-sm font-medium text-red-600 dark:text-red-300 md:text-base">
                   {error}
                 </p>
               </div>

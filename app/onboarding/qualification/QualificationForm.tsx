@@ -352,7 +352,7 @@ export default function QualificationForm() {
             <br />
             studied?
           </h1>
-          <p className="mx-auto max-w-2xl text-lg leading-8 text-slate-600 dark:text-[#c5bdd6]">
+          <p className="mx-auto max-w-2xl text-sm leading-8 text-slate-600 dark:text-[#c5bdd6] md:text-base">
             Add all your qualifications. We&apos;ll match you only to jobs you
             are eligible for.
           </p>
@@ -473,7 +473,7 @@ export default function QualificationForm() {
 
           {/* Actions & Errors */}
           <button
-            className="mt-8 flex h-14 w-full items-center justify-center gap-3 rounded-full border border-[#9d31bd] bg-[#9d31bd]/[0.02] text-sm font-bold tracking-[0.08em] text-[#9d31bd] transition hover:bg-[#9d31bd]/5 dark:border-[#ad68cc] dark:bg-[#d98cff]/[0.02] dark:text-[#f2bcff] dark:hover:bg-[#d98cff]/5"
+            className="mt-8 flex h-14 w-full items-center justify-center gap-3 rounded-full border border-[#9d31bd] bg-[#9d31bd]/[0.02] text-sm font-bold tracking-[0.08em] text-[#9d31bd] transition hover:bg-[#9d31bd]/5 dark:border-[#ad68cc] dark:bg-[#d98cff]/[0.02] dark:text-[#f2bcff] dark:hover:bg-[#d98cff]/5 md:text-base"
             disabled={isPending}
             type="button"
             onClick={addQualification}
@@ -484,7 +484,7 @@ export default function QualificationForm() {
 
           {error && (
             <div className="mt-8 rounded-2xl border border-red-500/20 bg-red-500/10 p-4">
-              <p className="text-sm font-medium text-red-600 dark:text-red-300">
+              <p className="text-sm font-medium text-red-600 dark:text-red-300 md:text-base">
                 {error}
               </p>
             </div>
@@ -543,7 +543,7 @@ export default function QualificationForm() {
               </ModalHeader>
 
               <ModalBody>
-                <p className="text-sm leading-6 text-slate-600 dark:text-[#c5bdd6]">
+                <p className="text-sm leading-6 text-slate-600 dark:text-[#c5bdd6] md:text-base">
                   Make sure you’ve added every qualification you have, from
                   Class 10 onwards for best results.
                 </p>

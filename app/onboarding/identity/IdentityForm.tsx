@@ -349,7 +349,7 @@ export default function IdentityForm() {
             miss out.
           </h1>
 
-          <p className="max-w-md text-lg leading-8 text-slate-600 dark:text-[#c5bdd6]">
+          <p className="max-w-md text-sm leading-8 text-slate-600 dark:text-[#c5bdd6] md:text-base">
             This helps us unlock reserved vacancies and age-relaxed jobs for
             you.
           </p>
@@ -377,7 +377,7 @@ export default function IdentityForm() {
                     <button
                       key={cat.id}
                       className={clsx(
-                        "flex h-12 items-center justify-center rounded-full border text-base font-medium transition",
+                        "flex h-12 items-center justify-center rounded-full border text-sm font-medium transition md:text-base",
                         isSelected
                           ? "border-[#9d31bd] bg-[#9d31bd]/10 text-[#9d31bd] dark:border-[#e79cff] dark:bg-[#e79cff]/10 dark:text-[#f3c0ff]"
                           : "border-slate-200 bg-slate-50 text-slate-700 dark:border-white/10 dark:bg-white/[0.03] dark:text-[#e8e2f1]",
@@ -479,7 +479,7 @@ export default function IdentityForm() {
             {/* Error */}
             {error && (
               <div className="rounded-2xl border border-red-500/20 bg-red-500/10 p-4">
-                <p className="text-sm font-medium text-red-600 dark:text-red-300">
+                <p className="text-sm font-medium text-red-600 dark:text-red-300 md:text-base">
                   {error}
                 </p>
               </div>

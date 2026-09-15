@@ -130,7 +130,7 @@ export default function ProfileForm() {
               </span>
             </h1>
 
-            <p className="max-w-[320px] md:max-w-md text-lg leading-[2rem] text-slate-600 dark:text-[#c5bdd6]">
+            <p className="max-w-[320px] md:max-w-md text-sm md:text-base leading-[2rem] text-slate-600 dark:text-[#c5bdd6]">
               Your journey begins with identity. Tell us who you are and where
               you&apos;re building your future.
             </p>
@@ -157,7 +157,7 @@ export default function ProfileForm() {
                   inputWrapper:
                     "!bg-transparent shadow-none border-0 border-b border-slate-300 dark:border-[#5d516e] rounded-none px-0 data-[hover=true]:bg-transparent group-data-[focus=true]:bg-transparent group-data-[focus=true]:border-[#9d31bd] dark:group-data-[focus=true]:border-[#d98cff]",
                   input:
-                    "text-lg text-slate-950 dark:text-[#f5f2ff] placeholder:text-slate-400 dark:placeholder:text-[#7c7392]",
+                    "text-sm md:text-base text-slate-950 dark:text-[#f5f2ff] placeholder:text-slate-400 dark:placeholder:text-[#7c7392]",
                 }}
                 defaultValue={nameDefault}
                 disabled={isPending}
@@ -193,6 +193,7 @@ export default function ProfileForm() {
             )}
           </form>
         </motion.div>
+
         <OnboardingBottomBar
           isCentered
           isSubmit

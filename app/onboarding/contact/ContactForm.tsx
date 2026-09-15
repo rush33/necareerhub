@@ -144,7 +144,7 @@ export default function ContactForm() {
                 WhatsApp.
               </h1>
 
-              <p className="max-w-[340px] md:max-w-xl md:mx-auto text-lg leading-9 text-slate-600 dark:text-[#c3b8d2]">
+              <p className="mx-auto max-w-[340px] text-sm leading-9 text-slate-600 dark:text-[#c3b8d2] md:max-w-xl md:text-base">
                 We&apos;ll message you the moment your admit card drops, a
                 result is out, or a matched job is posted. No spam — only what
                 matters.
@@ -193,7 +193,7 @@ export default function ContactForm() {
         {/* Error Banner */}
         {error && (
           <div className="mx-6 mt-2 rounded-2xl border border-red-500/20 bg-red-500/10 p-4 md:mx-auto md:w-full md:max-w-2xl">
-            <p className="text-sm text-red-600 dark:text-red-300 font-medium">
+            <p className="text-sm font-medium text-red-600 dark:text-red-300 md:text-base">
               {error}
             </p>
           </div>
@@ -202,7 +202,7 @@ export default function ContactForm() {
         <div className="mx-6 md:mx-auto md:w-full md:max-w-2xl">
           <Checkbox
             classNames={{
-              label: "text-sm",
+              label: "text-sm md:text-base",
             }}
             isSelected={hasAgreedToTerms}
             onValueChange={setHasAgreedToTerms}

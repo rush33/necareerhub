@@ -112,7 +112,7 @@ export default function FinishClient({ initialCards }: FinishClientProps) {
               <h1 className="text-4xl font-black leading-[1] tracking-[-0.05em] text-slate-900 dark:text-[#f2efff] md:text-5xl">
                 Your feed is ready.
               </h1>
-              <p className="mx-auto max-w-[340px] text-base leading-6 text-slate-600 dark:text-[#c8bdd5] md:max-w-xl">
+              <p className="mx-auto max-w-[340px] text-sm leading-6 text-slate-600 dark:text-[#c8bdd5] md:max-w-xl md:text-base">
                 Get jobs matched to your qualification, category, and age —
                 updated as new ones are posted.
               </p>
@@ -181,7 +181,7 @@ export default function FinishClient({ initialCards }: FinishClientProps) {
 
         {error && (
           <div className="mx-6 mt-2 rounded-2xl border border-red-500/20 bg-red-500/10 p-4 md:mx-auto md:w-full md:max-w-2xl">
-            <p className="text-sm font-medium text-red-600 dark:text-red-300">
+            <p className="text-sm font-medium text-red-600 dark:text-red-300 md:text-base">
               {error}
             </p>
           </div>

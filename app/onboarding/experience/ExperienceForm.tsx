@@ -132,7 +132,7 @@ export default function ExperienceForm() {
 
                     <p
                       className={`
-                        mt-5 max-w-[320px] text-lg leading-9
+                        mt-5 max-w-[320px] text-sm leading-9 md:text-base
                         transition-colors duration-300
                         ${isSelected ? "text-[#f4e8f7]" : "text-[#d1c7de]"}
                       `}
@@ -149,7 +149,7 @@ export default function ExperienceForm() {
         {/* Error Banner */}
         {error && (
           <div className="mx-6 mt-2 rounded-2xl border border-red-500/20 bg-red-500/10 p-4 md:mx-auto md:w-full md:max-w-4xl">
-            <p className="text-sm text-red-600 dark:text-red-300 font-medium">
+            <p className="text-sm font-medium text-red-600 dark:text-red-300 md:text-base">
               {error}
             </p>
           </div>
