@@ -54,7 +54,11 @@ export async function saveContact(
     const { error: adminError } = await supabaseAdmin.auth.admin.updateUserById(
       userId,
       {
-        app_metadata: { onboarding_complete: true },
+        app_metadata: {
+          onboarding_complete: true,
+          next_step: null,
+          job_recs_profile_status: "complete",
+        },
       },
     );
 
