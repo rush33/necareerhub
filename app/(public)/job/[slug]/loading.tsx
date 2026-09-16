@@ -12,7 +12,7 @@ export default function Loading() {
         </div>
 
         {/* Job title card */}
-        <div className="border border-default-200 rounded-xl p-4 bg-content1">
+        <div className="border border-default-200 rounded-[22px] p-4 bg-content1">
           <div className="relative">
             {/* Title (leave space for logo like real UI) */}
             <div className="pr-20 space-y-2">
@@ -71,7 +71,7 @@ export default function Loading() {
         </div>
 
         {/* Rest stays same (already solid) */}
-        <div className="border border-default-200 rounded-xl p-4 bg-content1">
+        <div className="border border-default-200 rounded-[22px] p-4 bg-content1">
           <div className="text-default-700 leading-relaxed space-y-4">
             <div className="space-y-2">
               <Skeleton className="h-4 w-full rounded-md" />
@@ -115,7 +115,7 @@ export default function Loading() {
 
       {/* Sidebar unchanged */}
       <aside className="hidden lg:block sticky top-36 h-fit">
-        <div className="border border-default-200 rounded-xl p-6 bg-content1 space-y-4">
+        <div className="border border-default-200 rounded-[22px] p-6 bg-content1 space-y-4">
           <Skeleton className="h-6 w-40 rounded-md" />
 
           <div className="flex flex-wrap gap-3">

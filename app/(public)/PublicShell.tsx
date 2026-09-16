@@ -21,7 +21,7 @@ export default function PublicShell({ children }: { children: ReactNode }) {
         <Header />
 
         <main
-          className={`container mx-auto max-w-7xl px-6 pt-4 flex-grow ${
+          className={`container mx-auto max-w-7xl px-3 pt-4 flex-grow ${
             isAuthenticated === true ? "pb-16 lg:pb-0" : ""
           }`}
         >

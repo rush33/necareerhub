@@ -34,7 +34,7 @@ export default function JobHeader({
 
   return (
     <Card
-      className="border border-slate-300 dark:border-white/20 rounded-[28px] px-6 pt-6 pb-2 bg-content1 backdrop-blur-md"
+      className="border border-slate-300 dark:border-white/20 rounded-[22px] px-3 pt-4 pb-1 bg-content1 backdrop-blur-md"
       shadow="none"
     >
       <div className="relative">
