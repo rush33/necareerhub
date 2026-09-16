@@ -61,7 +61,7 @@ export default function JobDescription({ content }: JobDescriptionProps) {
 
   return (
     <Card
-      className="border border-slate-300 dark:border-white/20 rounded-[22px] p-3 bg-content1 backdrop-blur-md"
+      className="border border-slate-300 dark:border-white/20 rounded-[22px] p-3 md:p-5 bg-content1 backdrop-blur-md"
       shadow="none"
     >
       <div className="text-default-700 leading-relaxed">
