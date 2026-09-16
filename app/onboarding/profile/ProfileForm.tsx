@@ -3,22 +3,36 @@
 import { useEffect, useState, useTransition } from "react";
 import { Input } from "@heroui/input";
 import { Skeleton } from "@heroui/skeleton";
+import {
+  Modal,
+  ModalContent,
+  ModalHeader,
+  ModalBody,
+  ModalFooter,
+} from "@heroui/modal";
+import { Button } from "@heroui/button";
 import { motion } from "framer-motion";
+import { useRouter } from "next/navigation";
 
 import AutocompleteField from "@/components/heroui/AutocompleteField";
 import OnboardingBottomBar from "@/components/onboarding/OnboardingBottomBar";
 import { STATES } from "@/lib/constants/states";
 import { ActionResult } from "@/types/actions";
 import { createClient } from "@/lib/supabase/client";
+import { useAuth } from "@/components/auth/AuthProvider";
 
 import { saveProfile } from "./actions";
+import { LuCircleCheck, LuSparkles } from "react-icons/lu";
 
 export default function ProfileForm() {
+  const router = useRouter();
+  const { jobRecsProfileStatus } = useAuth();
   const [error, setError] = useState("");
   const [selectedStateId, setSelectedStateId] = useState("");
   const [nameDefault, setNameDefault] = useState("");
   const [isFetching, setIsFetching] = useState(true);
   const [isPending, startTransition] = useTransition();
+  const [showUpgradeModal, setShowUpgradeModal] = useState(false);
 
   useEffect(() => {
     async function loadData() {
@@ -54,6 +68,14 @@ export default function ProfileForm() {
 
     loadData();
   }, []);
+
+  // Show the "what's new" modal once, only for legacy users being funneled
+  // through this page for the new job-matching feature — not fresh signups.
+  useEffect(() => {
+    if (jobRecsProfileStatus !== "needs_upgrade") return;
+
+    setShowUpgradeModal(true);
+  }, [jobRecsProfileStatus]);
 
   const stateOptions = STATES.map((s) => ({
     value: s.id.toString(),
@@ -112,6 +134,72 @@ export default function ProfileForm() {
 
   return (
     <div className="text-slate-900 dark:text-white">
+      <Modal
+        hideCloseButton
+        backdrop="opaque"
+        isOpen={showUpgradeModal}
+        placement="center"
+        onOpenChange={setShowUpgradeModal}
+      >
+        <ModalContent className="mx-4 rounded-2xl">
+          {(onClose) => (
+            <>
+              <ModalHeader className="flex flex-col items-start gap-2 px-7 pt-7 text-left">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#9d31bd] dark:text-[#e79cff]">
+                  NE Career Hub 2.0 is Here!
+                </span>
+
+                <p className="text-2xl font-bold tracking-tight text-slate-900 dark:text-[#ece9ff]">
+                  Find jobs you&apos;re actually eligible for.
+                </p>
+              </ModalHeader>
+
+              <ModalBody className="px-7">
+                <p className="text-sm leading-6 text-slate-600 dark:text-[#c5bdd6]">
+                  Add a few details and we&apos;ll find eligible jobs that match
+                  your qualifications, age, and experience.
+                </p>
+
+                <ul className="mt-4 flex flex-col gap-3">
+                  <li className="flex items-start gap-3 text-sm text-slate-600 dark:text-slate-300">
+                    <LuCircleCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#9d31bd] dark:text-[#e79cff]" />
+                    Only show jobs you qualify for
+                  </li>
+
+                  <li className="flex items-start gap-3 text-sm text-slate-600 dark:text-slate-300">
+                    <LuCircleCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#9d31bd] dark:text-[#e79cff]" />
+                    Get new matching jobs as they&apos;re posted
+                  </li>
+
+                  <li className="flex items-start gap-3 text-sm text-slate-600 dark:text-slate-300">
+                    <LuCircleCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#9d31bd] dark:text-[#e79cff]" />
+                    Takes about 2 minutes to set up
+                  </li>
+                </ul>
+              </ModalBody>
+
+              <ModalFooter className="flex flex-col gap-2 px-7 pb-7">
+                <Button
+                  className="w-full rounded-xl font-semibold"
+                  color="primary"
+                  onPress={onClose}
+                >
+                  Get Eligible Jobs
+                </Button>
+
+                <Button
+                  className="w-full font-medium text-slate-500 dark:text-[#c5bdd6]"
+                  variant="light"
+                  onPress={() => router.push("/")}
+                >
+                  Browse all jobs instead
+                </Button>
+              </ModalFooter>
+            </>
+          )}
+        </ModalContent>
+      </Modal>
+
       <div className="mx-auto flex w-full max-w-md md:max-w-2xl flex-col px-4 pb-10 pt-10 md:pt-16">
         {/* Hero */}
         <motion.div
