@@ -2,9 +2,15 @@ import { Button } from "@heroui/button";
 import { Card } from "@heroui/card";
 import Link from "next/link";
 import React from "react";
-import { LuMapPin } from "react-icons/lu";
+import { LuMapPin, LuSparkles, LuCircleCheck } from "react-icons/lu";
 
 import { STATES } from "@/lib/constants/states";
+
+const PERKS = [
+  "Matched to your qualification, age & state automatically",
+  "New eligible jobs land in your feed the moment they're posted",
+  "No more scrolling through postings you don't qualify for",
+];
 
 const JobsForYouUpgradeEmptyState = () => {
   return (
@@ -15,8 +21,8 @@ const JobsForYouUpgradeEmptyState = () => {
         </h1>
 
         <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-slate-600 dark:text-slate-400 md:text-base">
-          We match every open posting to your qualification, age, and state —
-          automatically.
+          You&apos;re one of the first to get early access — but your feed is
+          empty until you finish setting it up.
         </p>
       </div>
 
@@ -25,12 +31,24 @@ const JobsForYouUpgradeEmptyState = () => {
 
         <div className="space-y-2">
           <p className="text-xl font-bold tracking-tight text-slate-800 dark:text-[#ece9ff]">
-            2 minutes to your matching feed
+            2 minutes to your matching jobs
           </p>
           <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-500 dark:text-slate-400 md:text-base">
             Add a few details, get jobs picked for you.
           </p>
         </div>
+
+        <ul className="mx-auto flex max-w-md flex-col gap-2.5 text-left">
+          {PERKS.map((perk) => (
+            <li
+              key={perk}
+              className="flex items-start gap-2.5 text-sm text-slate-600 dark:text-slate-300"
+            >
+              <LuCircleCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#9d31bd] dark:text-[#e79cff]" />
+              {perk}
+            </li>
+          ))}
+        </ul>
 
         <div className="flex flex-col justify-center gap-3 pt-2 sm:flex-row">
           <Button
@@ -39,7 +57,7 @@ const JobsForYouUpgradeEmptyState = () => {
             color="primary"
             href="/onboarding/profile"
           >
-            Set Up Job Matching
+            Unlock My Job Matches
           </Button>
           <Button
             as="a"
