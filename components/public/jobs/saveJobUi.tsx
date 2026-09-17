@@ -40,9 +40,8 @@ export function useJobSaveState({
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    if (loading) return;
     setIsSaved(saved);
-  }, [saved, loading]);
+  }, [saved]);
 
   const toggleSave = async () => {
     if (!isLoggedIn) {
