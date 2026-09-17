@@ -1,7 +1,7 @@
 "use client";
 
-import { BookmarkIcon as NotSavedIcon } from "@heroicons/react/24/outline";
-import { BookmarkIcon as SavedIcon } from "@heroicons/react/24/solid";
+import { BellAlertIcon as NotSavedIcon } from "@heroicons/react/24/outline";
+import { BellAlertIcon as SavedIcon } from "@heroicons/react/24/solid";
 import { addToast } from "@heroui/toast";
 import { motion } from "framer-motion";
 import Link from "next/link";
@@ -19,9 +19,9 @@ export function AnimatedBookmark({ saved }: { saved: boolean }) {
       transition={{ type: "spring", stiffness: 500, damping: 22 }}
     >
       {saved ? (
-        <SavedIcon className="h-5 w-5 text-yellow-400" />
+        <SavedIcon className="h-4 w-4 text-yellow-400" />
       ) : (
-        <NotSavedIcon className="h-5 w-5" />
+        <NotSavedIcon className="h-4 w-4" />
       )}
     </motion.div>
   );
@@ -84,7 +84,7 @@ export function useJobSaveState({
       if (result) {
         addToast({
           title: "Job saved",
-          description: "You can find it in your saved jobs",
+          description: "You will get a reminder before last date",
           color: "success",
           variant: "flat",
         });

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Button } from "@heroui/button";
-import { LuBookmark, LuBookmarkCheck, LuArrowRight } from "react-icons/lu";
+import { LuBell, LuBellRing, LuArrowRight } from "react-icons/lu";
 
 import { useJobSaveState } from "./saveJobUi";
 
@@ -34,8 +34,14 @@ export default function MatchedJobCardActions({
   return (
     <div className="mt-2.5 grid grid-cols-2 gap-2">
       <Button
-        className="h-8.5 w-full rounded-2xl border border-[#9d31bd]/45 bg-[#9d31bd]/10 text-sm text-[#9d31bd] dark:border-[#df9af6]/55 dark:bg-[#df9af6]/15 dark:text-[#f3d0ff]"
-        endContent={isSaved ? <LuBookmarkCheck /> : <LuBookmark />}
+        className={
+          isSaved
+            ? "h-8.5 w-full rounded-2xl border border-yellow-400/55 bg-yellow-400/10 text-sm text-yellow-400 dark:border-yellow-400/60 dark:bg-yellow-400/15 dark:text-yellow-300"
+            : "h-8.5 w-full rounded-2xl border border-[#9d31bd]/45 bg-[#9d31bd]/10 text-sm text-[#9d31bd] dark:border-[#df9af6]/55 dark:bg-[#df9af6]/15 dark:text-[#f3d0ff]"
+        }
+        endContent={
+          isSaved ? <LuBellRing className="text-yellow-400" /> : <LuBell />
+        }
         isDisabled={loading}
         radius="md"
         variant="flat"
