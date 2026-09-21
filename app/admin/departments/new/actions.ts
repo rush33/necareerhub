@@ -16,7 +16,7 @@ const r2 = new S3Client({
   },
 });
 
-export async function createDepartment(formData: FormData) {
+export async function createDepartment(prevState: any, formData: FormData) {
   const name = formData.get("name") as string;
   const logoFile = formData.get("logo") as File;
 
