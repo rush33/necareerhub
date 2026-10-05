@@ -30,7 +30,7 @@ const JobSaveButton = ({
         variant="bordered"
         onPress={toggleSave}
       >
-        Save
+        {isSaved ? "" : "Remind Me"}
         <AnimatedBookmark saved={isSaved} />
       </Button>
     );
@@ -38,14 +38,14 @@ const JobSaveButton = ({
 
   return (
     <Button
-      aria-label="Save Job"
+      aria-label="Get Reminder"
       className={`text-sm relative overflow-hidden border  font-semibold border-slate-300 dark:border-white/20 rounded-2xl w-full ${isSaved ? savedStyles : ""}`}
       endContent={<AnimatedBookmark saved={isSaved} />}
       isDisabled={loading}
       variant="bordered"
       onPress={toggleSave}
     >
-      {isSaved ? "Saved" : "Save Job"}
+      {isSaved ? "Reminder Set" : "Get Reminder"}
     </Button>
   );
 };

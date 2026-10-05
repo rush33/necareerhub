@@ -10,7 +10,10 @@ import { createDepartment } from "./actions";
 
 export default function NewDepartmentPage() {
   const fileRef = useRef<HTMLInputElement>(null);
-  const [state, formAction] = useActionState<any, FormData>(createDepartment, null);
+  const [state, formAction] = useActionState<any, FormData>(
+    createDepartment,
+    null,
+  );
 
   return (
     <div className="flex flex-col items-center justify-start pt-12">
