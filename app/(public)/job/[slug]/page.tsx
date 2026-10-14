@@ -7,12 +7,12 @@ import { cache } from "react";
 
 import JobDetails from "@/components/public/jobs/JobDetails";
 import { fetchJobBySlug } from "@/lib/jobs/job-detail";
-import { JobPageProps, StateKey } from "@/types/job";
+import { JobPageProps } from "@/types/job";
 import { generateExcerpt } from "@/lib/seo/seo";
-import { getStateName, mapQualificationToGoogleEnum } from "@/utils/helpers";
+// import { getStateName, mapQualificationToGoogleEnum } from "@/utils/helpers";
 import AdBanner from "@/components/public/banner/AdBanner";
 import { getJobSlugs } from "@/lib/jobs/jobs";
-import { stripHtmlToText } from "@/utils/html";
+// import { stripHtmlToText } from "@/utils/html";
 
 const getJob = cache(async (slug: string) => {
   return fetchJobBySlug({ slug });
@@ -68,53 +68,53 @@ export default async function JobDetailPage({
   if (!job) notFound();
 
   // Schema for Google Jobs
-  const postedDate = new Date(job.createdAt).toISOString();
-  const expiryDate = job.lastDate
-    ? new Date(job.lastDate).toISOString()
-    : new Date("2099-12-31").toISOString();
-  const cleanDescription = stripHtmlToText(job.description);
-  const hasVisibleSalary = Boolean(job.salaryMin && job.salaryMax);
+  // const postedDate = new Date(job.createdAt).toISOString();
+  // const expiryDate = job.lastDate
+  //   ? new Date(job.lastDate).toISOString()
+  //   : new Date("2099-12-31").toISOString();
+  // const cleanDescription = stripHtmlToText(job.description);
+  // const hasVisibleSalary = Boolean(job.salaryMin && job.salaryMax);
 
-  const jsonLd = {
-    "@context": "https://schema.org/",
-    "@type": "JobPosting",
-    title: job.title,
-    description: cleanDescription,
-    url: `https://necareerhub.in/job/${job.slug}`,
-    datePosted: postedDate,
-    validThrough: expiryDate,
+  // const jsonLd = {
+  //   "@context": "https://schema.org/",
+  //   "@type": "JobPosting",
+  //   title: job.title,
+  //   description: cleanDescription,
+  //   url: `https://necareerhub.in/job/${job.slug}`,
+  //   datePosted: postedDate,
+  //   validThrough: expiryDate,
 
-    employmentType:
-      job.category === "Government" ? "FULL_TIME" : ["FULL_TIME", "CONTRACTOR"],
+  //   employmentType:
+  //     job.category === "Government" ? "FULL_TIME" : ["FULL_TIME", "CONTRACTOR"],
 
-    hiringOrganization: {
-      "@type": "Organization",
-      name: job.departmentName,
-      ...(job.sourceWebsite ? { sameAs: job.sourceWebsite } : {}),
-      ...(job.departmentLogo ? { logo: job.departmentLogo } : {}),
-    },
-    ...(hasVisibleSalary
-      ? {
-          baseSalary: {
-            "@type": "MonetaryAmount",
-            currency: "INR",
-            value: {
-              "@type": "QuantitativeValue",
-              minValue: job.salaryMin,
-              maxValue: job.salaryMax,
-              unitText: "MONTH",
-            },
-          },
-        }
-      : {}),
-  };
+  //   hiringOrganization: {
+  //     "@type": "Organization",
+  //     name: job.departmentName,
+  //     ...(job.sourceWebsite ? { sameAs: job.sourceWebsite } : {}),
+  //     ...(job.departmentLogo ? { logo: job.departmentLogo } : {}),
+  //   },
+  //   ...(hasVisibleSalary
+  //     ? {
+  //         baseSalary: {
+  //           "@type": "MonetaryAmount",
+  //           currency: "INR",
+  //           value: {
+  //             "@type": "QuantitativeValue",
+  //             minValue: job.salaryMin,
+  //             maxValue: job.salaryMax,
+  //             unitText: "MONTH",
+  //           },
+  //         },
+  //       }
+  //     : {}),
+  // };
 
   return (
     <main>
-      <script
+      {/* <script
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         type="application/ld+json"
-      />
+      /> */}
       <JobDetails
         isLoggedIn={false}
         job={{ ...job, roleName, isSaved: false }}
